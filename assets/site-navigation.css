@@ -29,7 +29,7 @@
     outline-offset: 3px;
 }
 
-#ast-mobile-site-navigation .menu-link {
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
     background-color: transparent;
     color: #fefefe;
     text-decoration-line: underline;
@@ -39,17 +39,17 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-#ast-mobile-site-navigation .menu-link[aria-current="page"],
-#ast-mobile-site-navigation .menu-link:active,
-#ast-mobile-site-navigation .menu-link:focus-visible {
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link[aria-current="page"],
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:active,
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible {
     text-decoration-color: currentColor;
 }
 
-#ast-mobile-site-navigation .menu-link:active {
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:active {
     text-decoration-thickness: 2px;
 }
 
-#ast-mobile-site-navigation .menu-link:focus-visible {
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible {
     outline: 2px solid #fefefe;
     outline-offset: -4px;
 }
@@ -59,7 +59,7 @@
         background-color: rgb(255 255 255 / 8%);
     }
 
-    #ast-mobile-site-navigation .menu-link:hover {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:hover {
         text-decoration-color: currentColor;
     }
 }
@@ -69,7 +69,7 @@
         transition: background-color 140ms ease-out;
     }
 
-    #ast-mobile-site-navigation .menu-link {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
         transition: text-decoration-color 140ms ease-out;
     }
 
@@ -90,7 +90,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     #ast-mobile-header .ast-button-wrap .menu-toggle,
-    #ast-mobile-site-navigation .menu-link {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
         transition: none;
     }
 }
