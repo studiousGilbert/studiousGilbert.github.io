@@ -1,6 +1,10 @@
 {%- assign rows = site.data.videos | where: 'page', include.page_name -%}
 {%- assign entry = rows | where: 'slot', include.slot | first -%}
 {%- assign url = entry.url | strip | split: '#' | first -%}
+{%- assign url_prefix = url | slice: 0, 2 -%}
+{%- if url_prefix == '//' -%}
+  {%- assign url = url | prepend: 'https:' -%}
+{%- endif -%}
 {%- assign address = url | split: '://' -%}
 {%- assign scheme = address | first -%}
 {%- assign location = address | last | split: '?' -%}
@@ -8,6 +12,8 @@
 {%- assign host = segments[0] | downcase -%}
 {%- assign provider = '' -%}
 {%- assign video_id = '' -%}
+{%- assign part = '1' -%}
+{%- assign cid = '' -%}
 
 {%- if address.size == 2 -%}
   {%- if scheme == 'https' or scheme == 'http' -%}
@@ -30,6 +36,26 @@
           {%- when 'embed', 'shorts', 'live' -%}
             {%- assign video_id = segments[2] -%}
         {%- endcase -%}
+      {%- when 'bilibili.com', 'www.bilibili.com', 'm.bilibili.com', 'player.bilibili.com' -%}
+        {%- if host == 'player.bilibili.com' and segments[1] == 'player.html' -%}
+          {%- assign provider = 'Bilibili' -%}
+        {%- elsif host != 'player.bilibili.com' and segments[1] == 'video' -%}
+          {%- assign provider = 'Bilibili' -%}
+          {%- assign video_id = segments[2] -%}
+        {%- endif -%}
+        {%- if provider == 'Bilibili' -%}
+          {%- assign parameters = location[1] | split: '&' -%}
+          {%- for parameter in parameters -%}
+            {%- assign pair = parameter | split: '=' -%}
+            {%- if pair[0] == 'bvid' and host == 'player.bilibili.com' -%}
+              {%- assign video_id = pair[1] -%}
+            {%- elsif pair[0] == 'cid' -%}
+              {%- assign cid = pair[1] -%}
+            {%- elsif pair[0] == 'p' -%}
+              {%- assign part = pair[1] -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
       {%- when 'vimeo.com', 'www.vimeo.com' -%}
         {%- if segments.size == 2 -%}
           {%- assign provider = 'Vimeo' -%}
@@ -54,6 +80,22 @@
     {%- endif -%}
     {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=1&rel=0&playsinline=0' -%}
   {%- endif -%}
+{%- elsif provider == 'Bilibili' -%}
+  {%- assign id_prefix = video_id | slice: 0, 2 -%}
+  {%- assign encoded_id = video_id | url_encode -%}
+  {%- if video_id.size == 12 and id_prefix == 'BV' and video_id == encoded_id -%}
+    {%- assign part_number = part | plus: 0 -%}
+    {%- assign canonical_part = part_number | append: '' -%}
+    {%- if part_number < 1 or canonical_part != part -%}
+      {%- assign part = '1' -%}
+    {%- endif -%}
+    {%- assign embed_url = 'https://player.bilibili.com/player.html?bvid=' | append: video_id | append: '&p=' | append: part | append: '&autoplay=0' -%}
+    {%- assign cid_number = cid | plus: 0 -%}
+    {%- assign canonical_cid = cid_number | append: '' -%}
+    {%- if cid_number > 0 and canonical_cid == cid -%}
+      {%- assign embed_url = embed_url | append: '&cid=' | append: cid -%}
+    {%- endif -%}
+  {%- endif -%}
 {%- elsif provider == 'Vimeo' -%}
   {%- assign numeric_id = video_id | plus: 0 -%}
   {%- assign canonical_id = numeric_id | append: '' -%}
@@ -62,11 +104,7 @@
   {%- endif -%}
 {%- endif -%}
 
-{%- if url == 'https://www.xinpianchang.com/a11998617' -%}
-<a class="restricted-video" href="https://www.xinpianchang.com/a11998617">View on Xinpianchang</a>
-{%- elsif url == 'https://www.zcool.com.cn/work/ZNjA3NzQ2NTY=.html' -%}
-<a class="restricted-video" href="https://www.zcool.com.cn/work/ZNjA3NzQ2NTY=.html">View on ZCOOL</a>
-{%- elsif provider == 'Vimeo' and video_id == '779526468' -%}
+{%- if provider == 'Vimeo' and video_id == '779526468' -%}
 <a class="restricted-video" href="https://vimeo.com/779526468">View on Vimeo</a>
 {%- elsif embed_url != '' -%}
 <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="elementor-video-iframe"{% unless include.slot == '1' %} loading="lazy"{% endunless %} referrerpolicy="strict-origin-when-cross-origin" src="{{ embed_url | escape }}" title="{{ include.page_name | escape }} video {{ include.slot | escape }} – {{ provider }}"></iframe>
