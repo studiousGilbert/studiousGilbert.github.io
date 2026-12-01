@@ -62,7 +62,11 @@
   {%- endif -%}
 {%- endif -%}
 
-{%- if provider == 'Vimeo' and video_id == '779526468' -%}
+{%- if url == 'https://www.xinpianchang.com/a11998617' -%}
+<a class="restricted-video" href="https://www.xinpianchang.com/a11998617">View on Xinpianchang</a>
+{%- elsif url == 'https://www.zcool.com.cn/work/ZNjA3NzQ2NTY=.html' -%}
+<a class="restricted-video" href="https://www.zcool.com.cn/work/ZNjA3NzQ2NTY=.html">View on ZCOOL</a>
+{%- elsif provider == 'Vimeo' and video_id == '779526468' -%}
 <a class="restricted-video" href="https://vimeo.com/779526468">View on Vimeo</a>
 {%- elsif embed_url != '' -%}
 <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="elementor-video-iframe"{% unless include.slot == '1' %} loading="lazy"{% endunless %} referrerpolicy="strict-origin-when-cross-origin" src="{{ embed_url | escape }}" title="{{ include.page_name | escape }} video {{ include.slot | escape }} – {{ provider }}"></iframe>
