@@ -30,18 +30,28 @@
 }
 
 #ast-mobile-site-navigation .menu-link {
+    background-color: transparent;
+    color: #fefefe;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
     -webkit-tap-highlight-color: transparent;
 }
 
+#ast-mobile-site-navigation .menu-link[aria-current="page"],
+#ast-mobile-site-navigation .menu-link:active,
+#ast-mobile-site-navigation .menu-link:focus-visible {
+    text-decoration-color: currentColor;
+}
+
 #ast-mobile-site-navigation .menu-link:active {
-    background-color: rgb(255 255 255 / 16%);
-    color: #fefefe;
+    text-decoration-thickness: 2px;
 }
 
 #ast-mobile-site-navigation .menu-link:focus-visible {
     outline: 2px solid #fefefe;
     outline-offset: -4px;
-    color: #fefefe;
 }
 
 @media (hover: hover) {
@@ -49,16 +59,18 @@
         background-color: rgb(255 255 255 / 8%);
     }
 
-    #ast-mobile-site-navigation .menu-link:hover:not(:active) {
-        background-color: rgb(255 255 255 / 8%);
-        color: #fefefe;
+    #ast-mobile-site-navigation .menu-link:hover {
+        text-decoration-color: currentColor;
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    #ast-mobile-header .ast-button-wrap .menu-toggle,
-    #ast-mobile-site-navigation .menu-link {
+    #ast-mobile-header .ast-button-wrap .menu-toggle {
         transition: background-color 140ms ease-out;
+    }
+
+    #ast-mobile-site-navigation .menu-link {
+        transition: text-decoration-color 140ms ease-out;
     }
 
     .ast-main-header-nav-open #ast-mobile-header .ast-mobile-header-content {
