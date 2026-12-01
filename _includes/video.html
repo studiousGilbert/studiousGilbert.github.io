@@ -1,0 +1,71 @@
+{%- assign rows = site.data.videos | where: 'page', include.page_name -%}
+{%- assign entry = rows | where: 'slot', include.slot | first -%}
+{%- assign url = entry.url | strip | split: '#' | first -%}
+{%- assign address = url | split: '://' -%}
+{%- assign scheme = address | first -%}
+{%- assign location = address | last | split: '?' -%}
+{%- assign segments = location[0] | split: '/' -%}
+{%- assign host = segments[0] | downcase -%}
+{%- assign provider = '' -%}
+{%- assign video_id = '' -%}
+
+{%- if address.size == 2 -%}
+  {%- if scheme == 'https' or scheme == 'http' -%}
+    {%- case host -%}
+      {%- when 'youtu.be' -%}
+        {%- assign provider = 'YouTube' -%}
+        {%- assign video_id = segments[1] -%}
+      {%- when 'youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com' -%}
+        {%- assign provider = 'YouTube' -%}
+        {%- case segments[1] -%}
+          {%- when 'watch' -%}
+            {%- assign parameters = location[1] | split: '&' -%}
+            {%- for parameter in parameters -%}
+              {%- assign pair = parameter | split: '=' -%}
+              {%- if pair[0] == 'v' -%}
+                {%- assign video_id = pair[1] -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- when 'embed', 'shorts', 'live' -%}
+            {%- assign video_id = segments[2] -%}
+        {%- endcase -%}
+      {%- when 'vimeo.com', 'www.vimeo.com' -%}
+        {%- if segments.size == 2 -%}
+          {%- assign provider = 'Vimeo' -%}
+          {%- assign video_id = segments[1] -%}
+        {%- endif -%}
+      {%- when 'player.vimeo.com' -%}
+        {%- if segments.size == 3 and segments[1] == 'video' -%}
+          {%- assign provider = 'Vimeo' -%}
+          {%- assign video_id = segments[2] -%}
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign embed_url = '' -%}
+{%- if provider == 'YouTube' -%}
+  {%- assign encoded_id = video_id | url_encode -%}
+  {%- if video_id.size == 11 and video_id == encoded_id -%}
+    {%- assign youtube_host = 'www.youtube.com' -%}
+    {%- if host == 'www.youtube-nocookie.com' -%}
+      {%- assign youtube_host = host -%}
+    {%- endif -%}
+    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=1&rel=0&playsinline=0' -%}
+  {%- endif -%}
+{%- elsif provider == 'Vimeo' -%}
+  {%- assign numeric_id = video_id | plus: 0 -%}
+  {%- assign canonical_id = numeric_id | append: '' -%}
+  {%- if numeric_id > 0 and canonical_id == video_id -%}
+    {%- assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?autopause=0&loop=0&muted=0&title=1&portrait=1&byline=1' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if provider == 'Vimeo' and video_id == '779526468' -%}
+<a class="restricted-video" href="https://vimeo.com/779526468">View on Vimeo</a>
+{%- elsif embed_url != '' -%}
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="elementor-video-iframe"{% unless include.slot == '1' %} loading="lazy"{% endunless %} referrerpolicy="strict-origin-when-cross-origin" src="{{ embed_url | escape }}" title="{{ include.page_name | escape }} video {{ include.slot | escape }} – {{ provider }}"></iframe>
+{%- else -%}
+<span role="status">Video unavailable</span>
+{%- endif -%}

@@ -1,0 +1,15 @@
+# Change a portfolio video
+
+1. Open [videos.csv](https://github.com/studiousGilbert/studiousGilbert.github.io/blob/main/_data/videos.csv) in GitHub and click the **pencil**.
+2. Find the row using the **page**, **slot** (its position on that page), or **title**. For example, `Commercials,1` is the first video on the home page.
+3. Replace the **last column** on that row with the new public YouTube or Vimeo URL. Update the **title** if you want. The title only helps you find the row later. Keep the page, slot number, and other rows as they are.
+4. Click **Commit changes**. Commit to `main` or merge the proposed change if GitHub opens a pull request. GitHub Pages rebuilds automatically. Open the site after the Pages deployment finishes to check the new video.
+
+Use a video that permits embedding. Regular YouTube watch links, YouTube share links, Shorts, and public Vimeo links work. Use the direct video link, without any private access token. Public videos have a fixed position in the design, so changing the link does not move or resize a slot.
+
+If a title contains a comma, keep that title in double quotes. For example:
+
+```csv
+page,slot,title,url
+Commercials,1,"Campaign name, 30 seconds",https://www.youtube.com/watch?v=Qv9T7aJQnBk
+```
