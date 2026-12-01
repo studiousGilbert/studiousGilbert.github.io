@@ -35,11 +35,13 @@
 
 #ast-mobile-site-navigation .menu-link:active {
     background-color: rgb(255 255 255 / 16%);
+    color: #fefefe;
 }
 
 #ast-mobile-site-navigation .menu-link:focus-visible {
     outline: 2px solid #fefefe;
     outline-offset: -4px;
+    color: #fefefe;
 }
 
 @media (hover: hover) {
@@ -49,6 +51,7 @@
 
     #ast-mobile-site-navigation .menu-link:hover:not(:active) {
         background-color: rgb(255 255 255 / 8%);
+        color: #fefefe;
     }
 }
 
