@@ -1,0 +1,81 @@
+#ast-mobile-header .ast-button-wrap .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background-color: transparent;
+    color: #fefefe;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#ast-mobile-header .ast-button-wrap .menu-toggle[aria-expanded="true"] {
+    background-color: rgb(255 255 255 / 12%);
+}
+
+#ast-mobile-header .ast-button-wrap .menu-toggle:active {
+    background-color: rgb(255 255 255 / 20%);
+}
+
+#ast-mobile-header .ast-button-wrap .menu-toggle:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+#ast-mobile-header .ast-button-wrap .menu-toggle:focus-visible {
+    outline: 2px solid #fefefe;
+    outline-offset: 3px;
+}
+
+#ast-mobile-site-navigation .menu-link {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#ast-mobile-site-navigation .menu-link:active {
+    background-color: rgb(255 255 255 / 16%);
+}
+
+#ast-mobile-site-navigation .menu-link:focus-visible {
+    outline: 2px solid #fefefe;
+    outline-offset: -4px;
+}
+
+@media (hover: hover) {
+    #ast-mobile-header .ast-button-wrap .menu-toggle:hover:not(:active):not([aria-expanded="true"]) {
+        background-color: rgb(255 255 255 / 8%);
+    }
+
+    #ast-mobile-site-navigation .menu-link:hover:not(:active) {
+        background-color: rgb(255 255 255 / 8%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #ast-mobile-header .ast-button-wrap .menu-toggle,
+    #ast-mobile-site-navigation .menu-link {
+        transition: background-color 140ms ease-out;
+    }
+
+    .ast-main-header-nav-open #ast-mobile-header .ast-mobile-header-content {
+        animation: mobile-menu-open 150ms ease-out;
+    }
+
+    @keyframes mobile-menu-open {
+        from {
+            opacity: .82;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ast-mobile-header .ast-button-wrap .menu-toggle,
+    #ast-mobile-site-navigation .menu-link {
+        transition: none;
+    }
+}
