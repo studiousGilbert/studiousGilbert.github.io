@@ -4,19 +4,6 @@
 }
 
 @media (max-width: 767px) {
-    #post-28 {
-        padding-block: 1.5rem 3rem;
-    }
-
-    #post-28 .entry-header {
-        max-width: 34rem;
-        margin: 0 auto 1.25rem;
-    }
-
-    #post-28 .entry-title {
-        margin: 0;
-    }
-
     .about-intro {
         max-width: 34rem;
         margin-inline: auto;
