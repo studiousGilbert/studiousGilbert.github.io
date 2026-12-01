@@ -40,6 +40,12 @@
 </head>
 
 <body class="wp-singular page-template-default page page-id-30 wp-theme-astra ast-desktop ast-plain-container ast-no-sidebar astra-4.3.0 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-kit-6 elementor-page elementor-page-30" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<script>
+// Apply Astra's mobile header layout before the first paint.
+if (window.matchMedia("(max-width: 921px)").matches) {
+    document.body.classList.replace("ast-desktop", "ast-header-break-point");
+}
+</script>
 
 <a class="skip-link screen-reader-text" href="#content" role="link" title="Skip to content">
         Skip to content</a>

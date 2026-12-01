@@ -38,6 +38,12 @@
 <style>.restricted-video{display:grid;height:100%;place-items:center;color:inherit;background:#111}</style></head>
 
 <body class="home wp-singular page-template-default page page-id-25 wp-theme-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.3.0 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header elementor-default elementor-kit-6 elementor-page elementor-page-25" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage">
+<script>
+// Apply Astra's mobile header layout before the first paint.
+if (window.matchMedia("(max-width: 921px)").matches) {
+    document.body.classList.replace("ast-desktop", "ast-header-break-point");
+}
+</script>
 
 <a class="skip-link screen-reader-text" href="#content" role="link" title="Skip to content">
         Skip to content</a>
