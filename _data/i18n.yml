@@ -14,6 +14,7 @@ en:
   code: en
   html_lang: en
   hreflang: en
+  og_locale: en_US
   label: EN
   prefix: ""
   role: Composer & producer
@@ -47,7 +48,7 @@ en:
     text: Email me directly. I work in Korean, Chinese, and English.
     cta: Start a project
   work:
-    title: Simon Ton, composer and producer
+    title: Simon Ton, composer and producer for K-pop, commercials, and games
     description: "Simon Ton is a composer and producer working between Seoul and Beijing, writing for SUGA of BTS, SUHO of EXO, Samsung, Riot Games, and China’s #1 animated series of 2025."
     h1: Music for SUGA, SUHO, Samsung, and Riot Games.
     lead: "I’m a composer and producer working between Seoul and Beijing, writing for K-pop artists, global campaigns, and games. I also composed music for China’s #1 animated series of 2025."
@@ -78,7 +79,7 @@ en:
       unpacked: { title: Galaxy Unpacked trailers, desc: "Invites for the January 2024 and 2025 launch events", count: 2 trailers }
       aito: { title: AITO M7, desc: "Launch campaign in China", count: 2 commercials }
   games:
-    title: Games · Simon Ton
+    title: Game music · Simon Ton
     description: "Themes, soundtracks, and cinematic music by Simon Ton for League of Legends: Wild Rift, Tribes 3: Rivals, and more."
     h1: Games
     lead: "I write themes, soundtracks, and cinematic music for games, including Riot Games’ League of Legends: Wild Rift and Hi-Rez Studios’ Tribes 3: Rivals."
@@ -132,6 +133,7 @@ ko:
   code: ko
   html_lang: ko
   hreflang: ko
+  og_locale: ko_KR
   label: 한국어
   prefix: /ko
   role: 작곡가 겸 프로듀서
@@ -165,7 +167,7 @@ ko:
     text: 이메일로 바로 연락해 주세요. 한국어, 중국어, 영어로 소통할 수 있습니다.
     cta: 프로젝트 문의
   work:
-    title: "사이먼 톤 | 작곡가 겸 프로듀서"
+    title: "사이먼 톤(Simon Ton) | K-pop·광고·게임 음악 작곡가 겸 프로듀서"
     description: 작곡가 겸 프로듀서 사이먼 톤입니다. 서울과 베이징을 오가며 BTS 슈가, EXO 수호, 삼성, 라이엇 게임즈와 작업했고, 2025년 중국 애니메이션 1위 〈범인수선전〉의 음악에도 참여했습니다.
     h1: 슈가, 수호, 삼성, 라이엇 게임즈와 음악을 만들어 왔습니다.
     lead: 서울과 베이징을 오가며 활동하는 작곡가 겸 프로듀서입니다. K-pop 아티스트, 글로벌 캠페인, 게임 음악을 만들고 있으며, 2025년 중국 애니메이션 1위 〈범인수선전〉의 음악 작업에도 참여했습니다.
@@ -196,7 +198,7 @@ ko:
       unpacked: { title: "Galaxy Unpacked 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
       aito: { title: AITO M7, desc: "중국 시장 론칭 캠페인", count: 광고 2편 }
   games:
-    title: "게임 | 사이먼 톤"
+    title: "게임 음악 | 사이먼 톤"
     description: "〈리그 오브 레전드: 와일드 리프트〉, 〈Tribes 3: Rivals〉 등 사이먼 톤의 게임 테마곡·사운드트랙·시네마틱 음악 작업."
     h1: 게임
     lead: "라이엇 게임즈의 〈리그 오브 레전드: 와일드 리프트〉, Hi-Rez Studios의 〈Tribes 3: Rivals〉 등 여러 게임의 테마곡과 사운드트랙, 시네마틱 음악을 만들었습니다."
@@ -250,6 +252,7 @@ zh:
   code: zh
   html_lang: zh-Hans
   hreflang: zh-Hans
+  og_locale: zh_CN
   label: 中文
   prefix: /zh
   role: 作曲家、音乐制作人
@@ -283,7 +286,7 @@ zh:
     text: 欢迎直接发邮件给我，中文、韩语、英语均可沟通。
     cta: 洽谈合作
   work:
-    title: "Simon Ton | 作曲家、音乐制作人"
+    title: "Simon Ton | 作曲家、音乐制作人 · K-pop、广告与游戏音乐"
     description: Simon Ton，往返首尔与北京两地的作曲家、音乐制作人。代表作有三星 × SUGA Galaxy Z Fold5 广告、帝亚吉欧 × SUHO DRINKiQ MV、《英雄联盟手游》活动 CG，以及动画《凡人修仙传》的音乐。
     h1: 为 SUGA、SUHO、三星与拳头游戏创作音乐。
     lead: 我是作曲家、音乐制作人，往返首尔与北京两地，主要为 K-pop 艺人、全球品牌广告和游戏创作、制作音乐。2025 年国产动画排名第一的《凡人修仙传》，我也参与了音乐创作。
@@ -297,7 +300,7 @@ zh:
     immortal:
       label: 代表配乐
       title: 《凡人修仙传》
-      native: A Record of a Mortal’s Journey to Immortality
+      native: Fánrén Xiūxiān Zhuàn
       stats:
         - { n: "第一", label: "2025 年国产动画排名" }
         - { n: "435 亿", label: "累计播放量" }
@@ -314,7 +317,7 @@ zh:
       unpacked: { title: "Galaxy Unpacked 预告片", desc: "2024 年 1 月与 2025 年 1 月新品发布会邀请函", count: "2 支预告片" }
       aito: { title: 问界 M7, desc: "新车上市推广", count: 2 支广告片 }
   games:
-    title: "游戏 | Simon Ton"
+    title: "游戏音乐 | Simon Ton"
     description: "Simon Ton 为《英雄联盟手游》《Tribes 3: Rivals》等游戏创作的主题曲、游戏原声和 CG 配乐。"
     h1: 游戏
     lead: "我为拳头游戏的《英雄联盟手游》、Hi-Rez Studios 的《Tribes 3: Rivals》等游戏创作主题曲、原声音乐和 CG 配乐。"
@@ -368,6 +371,7 @@ ja:
   code: ja
   html_lang: ja
   hreflang: ja
+  og_locale: ja_JP
   label: 日本語
   prefix: /ja
   role: 作曲家・プロデューサー
@@ -401,7 +405,7 @@ ja:
     text: ご連絡はメールでお気軽にどうぞ。やり取りは韓国語・中国語・英語で承ります。
     cta: 制作のご相談
   work:
-    title: "サイモン・トン｜作曲家・プロデューサー"
+    title: "サイモン・トン（Simon Ton）｜K-POP・CM・ゲーム音楽の作曲家・プロデューサー"
     description: ソウルと北京を拠点に活動する作曲家・プロデューサー、サイモン・トン。BTSのSUGA、EXOのSUHOが出演する広告やMVをはじめ、サムスン、ライアットゲームズ、中国アニメ『凡人修仙伝』などの音楽を手がけています。
     h1: SUGA、SUHOの出演作から、ライアットゲームズ、サムスンまで。
     lead: ソウルと北京を拠点に、K-POPアーティストの作品やグローバルキャンペーン、ゲームの音楽を作曲・プロデュースしています。2025年に中国で年間No.1となったアニメシリーズの楽曲も手がけました。
@@ -432,7 +436,7 @@ ja:
       unpacked: { title: "Galaxy Unpackedトレーラー", desc: "2024年1月・2025年1月開催の新製品発表会の招待映像", count: "トレーラー2本" }
       aito: { title: AITO M7, desc: "中国市場向けのローンチキャンペーン", count: CM2本 }
   games:
-    title: "ゲーム｜サイモン・トン"
+    title: "ゲーム音楽｜サイモン・トン"
     description: "サイモン・トンが『リーグ・オブ・レジェンド：ワイルドリフト』『Tribes 3: Rivals』などのゲームで手がけたテーマ曲、サウンドトラック、シネマティック音楽。"
     h1: ゲーム
     lead: "ライアットゲームズの『リーグ・オブ・レジェンド：ワイルドリフト』やHi-Rez Studiosの『Tribes 3: Rivals』などで、テーマ曲やサウンドトラック、シネマティック映像の音楽を手がけてきました。"

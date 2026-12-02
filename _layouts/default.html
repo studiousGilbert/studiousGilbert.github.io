@@ -7,11 +7,12 @@
 {%- assign copy = t[ref] -%}
 {%- assign v = site.time | date: '%s' -%}
 {%- assign here = t.prefix | append: paths[ref] -%}
-{%- case t.code -%}
-  {%- when 'ko' -%}{%- assign og_locale = 'ko_KR' -%}
-  {%- when 'zh' -%}{%- assign og_locale = 'zh_CN' -%}
-  {%- when 'ja' -%}{%- assign og_locale = 'ja_JP' -%}
-  {%- else -%}{%- assign og_locale = 'en_US' -%}
+{%- assign og_locale = t.og_locale -%}
+{%- case ref -%}
+  {%- when 'about' -%}{%- assign page_type = 'ProfilePage' -%}
+  {%- when 'contact' -%}{%- assign page_type = 'ContactPage' -%}
+  {%- when 'work', 'games' -%}{%- assign page_type = 'CollectionPage' -%}
+  {%- else -%}{%- assign page_type = 'WebPage' -%}
 {%- endcase -%}
 <!DOCTYPE html>
 <html lang="{{ t.html_lang }}">
@@ -64,8 +65,15 @@
 <meta property="og:image" content="{{ site.url }}/assets/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simon Ton">
 <meta property="og:locale" content="{{ og_locale }}">
+{%- for code in i18n.langs %}{% if code != t.code %}{% assign l = i18n[code] %}
+<meta property="og:locale:alternate" content="{{ l.og_locale }}">
+{%- endif %}{% endfor %}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ copy.title | escape }}">
+<meta name="twitter:description" content="{{ copy.description | escape }}">
+<meta name="author" content="Simon Ton">
 <link rel="icon" href="/assets/media/icon-8eab7e4cc75632.png" sizes="32x32">
 <link rel="icon" href="/assets/media/icon-98c1903193eb7a.png" sizes="192x192">
 <link rel="icon" href="/assets/media/icon-483e8eafeca2e5.png" sizes="512x512">
@@ -75,7 +83,13 @@
 <link rel="stylesheet" href="/assets/css/site.css?v={{ v }}">
 <script defer src="/assets/js/site.js?v={{ v }}"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Simon Ton","jobTitle":"Composer and producer","url":"{{ site.url }}/","email":"mailto:simontonofficial@gmail.com","image":"{{ site.url }}/assets/media/simon-portrait-bw.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Berklee College of Music"},"workLocation":[{"@type":"Place","name":"Seoul"},{"@type":"Place","name":"Beijing"}]}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"{{ site.url }}/#simon","name":"Simon Ton","alternateName":["사이먼 톤","サイモン・トン"],"jobTitle":{{ t.role | jsonify }},"description":{{ t.work.description | jsonify }},"url":"{{ site.url }}{{ t.prefix }}/","email":"mailto:simontonofficial@gmail.com","image":"{{ site.url }}/assets/media/simon-portrait-bw.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Berklee College of Music","sameAs":"https://www.berklee.edu/"},"workLocation":[{"@type":"Place","name":"Seoul"},{"@type":"Place","name":"Beijing"}],"knowsLanguage":["ko","zh","en"],"knowsAbout":["Music composition","Music production","Orchestral scoring","Commercial music","Video game music","K-pop","Audio UX"]},
+{"@type":"WebSite","@id":"{{ site.url }}/#website","url":"{{ site.url }}/","name":"Simon Ton","inLanguage":[{% for code in i18n.langs %}"{{ i18n[code].html_lang }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"publisher":{"@id":"{{ site.url }}/#simon"}}
+{%- if ref != 'notfound' %},
+{"@type":"{{ page_type }}","@id":"{{ site.url }}{{ here }}#page","url":"{{ site.url }}{{ here }}","name":{{ copy.title | jsonify }},"description":{{ copy.description | jsonify }},"inLanguage":"{{ t.html_lang }}","isPartOf":{"@id":"{{ site.url }}/#website"},"{% if ref == 'about' %}mainEntity{% else %}about{% endif %}":{"@id":"{{ site.url }}/#simon"},"primaryImageOfPage":"{{ site.url }}/assets/media/og-image.jpg"}
+{%- endif %}
+]}
 </script>
 </head>
 <body class="page-{{ ref }}">

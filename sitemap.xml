@@ -1,2 +1,18 @@
-<?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://simonton.website/</loc></url><url><loc>https://simonton.website/games/</loc></url><url><loc>https://simonton.website/about/</loc></url><url><loc>https://simonton.website/contact/</loc></url></urlset>
+---
+layout: null
+---
+{%- assign i18n = site.data.i18n -%}
+{%- assign paths = i18n.paths -%}
+{%- assign pages = 'work,games,about,contact' | split: ',' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for key in pages %}{% for code in i18n.langs %}{% assign t = i18n[code] %}
+  <url>
+    <loc>{{ site.url }}{{ t.prefix }}{{ paths[key] }}</loc>
+    {%- for other in i18n.langs %}{% assign l = i18n[other] %}
+    <xhtml:link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}{{ l.prefix }}{{ paths[key] }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ paths[key] }}"/>
+  </url>
+{%- endfor %}{% endfor %}
+</urlset>
