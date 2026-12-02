@@ -174,7 +174,7 @@
     var toggleBtn = bar.querySelector('[data-pui="toggle"]');
     var muteBtn = bar.querySelector('[data-pui="mute"]');
     var lastTile = null, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
-    var WARM_MS = 3200;
+    var WARM_MS = 2000;
     var st = { playing: false, cur: 0, dur: 0, muted: false };
 
     // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
@@ -249,7 +249,7 @@
         cmd("playVideo");
         st.muted = false; st.playing = true;
       }
-      window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, 300);
+      window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, 150);
     };
     var open = function (tile) {
       var src = tile.getAttribute("data-embed");
