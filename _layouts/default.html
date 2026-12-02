@@ -120,7 +120,12 @@
 </header>
 
 <main id="main" tabindex="-1">
+{%- comment -%} Chinese titles quoted on other languages' pages are marked as Chinese, so they render in a Chinese font. {%- endcomment -%}
+{%- if t.code == 'zh' %}
 {{ content }}
+{%- else %}
+{{ content | replace: '凡人修仙传', '<span lang="zh-Hans">凡人修仙传</span>' | replace: '原力动画', '<span lang="zh-Hans">原力动画</span>' }}
+{%- endif %}
 </main>
 
 {%- unless page.band == false %}

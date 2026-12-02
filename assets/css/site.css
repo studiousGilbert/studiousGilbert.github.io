@@ -47,7 +47,8 @@
 }
 :lang(zh) {
   --sans: "Inter Tight", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --serif: "Playfair Display", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  /* A Song face where one with a real bold is installed (Mac); otherwise the system sans, never a faux-bold SimSun. */
+  --serif: "Playfair Display", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 :lang(ja) {
   --sans: "Inter Tight", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
