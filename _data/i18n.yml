@@ -65,7 +65,7 @@ en:
       stats:
         - { n: "#1", label: "animated series in China in 2025" }
         - { n: "43.5B", label: "total views" }
-        - { n: "9.4", label: "Douban’s top-rated animated series of 2025" }
+        - { n: "9.4", label: "Douban rating, the highest for an animated series in 2025" }
     selected: Selected work
     clients: Clients and artists
     all: All work
@@ -73,10 +73,10 @@ en:
     filters: { all: All, artists: Artists, samsung: Samsung, korea: Korean brands, china: China }
     series_label: Series
     series:
-      epic-tips: { title: Epic Tips, desc: "Commercials for Galaxy Z Flip5, Z Flip6, Z Fold6, and S24 Ultra", count: 5 commercials }
+      epic-tips: { title: Epic Tips, desc: "Feature tips for Galaxy Z Flip5, Z Flip6, Z Fold6, S24 Ultra, and Tab S9", count: 5 commercials }
       dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket, Ice Cream and Cone, Bread and Butter, and Amusement Park and Cotton Candy", count: 4 commercials }
       unpacked: { title: Galaxy Unpacked trailers, desc: "Invitations to the January 2024 and January 2025 launch keynotes", count: 2 trailers }
-      aito: { title: AITO M7, desc: "Launch commercials for the Chinese market", count: 2 commercials }
+      aito: { title: AITO M7, desc: "Launch campaign for the Chinese market", count: 2 commercials }
   games:
     title: Games · Simon Ton
     description: "Themes, soundtracks, and cinematic music by Simon Ton for League of Legends: Wild Rift, Tribes 3: Rivals, and more."
@@ -97,7 +97,7 @@ en:
       - "I composed music for A Record of a Mortal’s Journey to Immortality (凡人修仙传), China’s #1 animated series of 2025, with 43.5 billion total views and a 9.4 on Douban."
       - I write for advertising, games, animated series, film and television, and audio UX for apps and hardware, from orchestral scores to electronic and pop production.
       - I studied Contemporary Writing and Production at Berklee College of Music.
-    photo_alt: Simon Ton at a piano, holding a page of score
+    photo_alt: Simon Ton at a piano, holding a page of sheet music
     cta: Start a project
     does: What I do
     skills:
@@ -168,7 +168,7 @@ ko:
     title: "사이먼 톤 | 작곡가 겸 프로듀서"
     description: BTS 슈가·EXO 수호와 함께한 프로젝트부터 삼성, 라이엇 게임즈, 중국 애니메이션 〈범인수선전〉까지 음악 작업에 참여해 온 작곡가 겸 프로듀서 사이먼 톤. 서울과 베이징을 오가며 활동합니다.
     h1: 슈가·수호, 삼성, 라이엇 게임즈와 함께한 음악.
-    lead: 서울과 베이징을 오가며 활동하는 작곡가 겸 프로듀서입니다. K-pop 아티스트, 글로벌 캠페인, 게임 음악을 작곡하고 프로듀싱하며, 2025년 중국 1위 애니메이션 〈범인수선전〉의 음악 작업에도 참여했습니다.
+    lead: 서울과 베이징을 오가며 활동하는 작곡가 겸 프로듀서입니다. K-pop 아티스트와 글로벌 캠페인, 게임을 위한 음악을 작곡하고 프로듀싱하며, 2025년 중국 1위 애니메이션 〈범인수선전〉의 음악 작업에도 참여했습니다.
     cta: 프로젝트 문의
     portrait_alt: 사이먼 톤
     caption: 버클리 음악대학 · 컨템퍼러리 라이팅 앤 프로덕션
@@ -191,10 +191,10 @@ ko:
     filters: { all: 전체, artists: 아티스트, samsung: 삼성, korea: 국내 브랜드, china: 중국 }
     series_label: 시리즈
     series:
-      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5, Z Flip6, Z Fold6, S24 Ultra 광고", count: "광고 5편" }
+      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5, Z Flip6, Z Fold6, S24 Ultra, Tab S9", count: "광고 5편" }
       dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket, Ice Cream and Cone, Bread and Butter, Amusement Park and Cotton Candy", count: "광고 4편" }
-      unpacked: { title: "갤럭시 언팩 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
-      aito: { title: AITO M7, desc: "중국 시장 론칭 광고", count: 광고 2편 }
+      unpacked: { title: "Galaxy Unpacked 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
+      aito: { title: AITO M7, desc: "중국 시장 론칭 캠페인", count: 광고 2편 }
   games:
     title: "게임 | 사이먼 톤"
     description: "〈리그 오브 레전드: 와일드 리프트〉, 〈Tribes 3: Rivals〉 등 사이먼 톤의 게임 테마곡·사운드트랙·시네마틱 음악 작업."
@@ -231,7 +231,7 @@ ko:
     description: 작곡가 겸 프로듀서 사이먼 톤에게 프로젝트를 의뢰하세요. 아티스트 프로젝트, 캠페인, 게임 음악 문의는 simontonofficial@gmail.com으로 보내 주세요.
     label: 문의
     h1: 프로젝트 이야기를 들려주세요.
-    lead: 아티스트 프로젝트, 캠페인, 게임 관련 문의는 이메일로 직접 보내 주세요. 저와 에이전트가 빠르게 회신해 드리겠습니다. 서울과 베이징을 기반으로 활동합니다.
+    lead: 아티스트 프로젝트, 캠페인, 게임 관련 문의는 이메일로 직접 보내 주세요. 저와 에이전트가 빠르게 회신해 드리겠습니다. 서울과 베이징을 기반으로 활동하며, 한국어·중국어·영어로 소통할 수 있습니다.
     copy: 주소 복사
     copied: 복사 완료
     photo_alt: 어쿠스틱 기타를 든 사이먼 톤
@@ -286,7 +286,7 @@ zh:
     title: "Simon Ton | 作曲家、音乐制作人"
     description: Simon Ton，往返首尔与北京两地的作曲家、音乐制作人。代表作品包括三星 × SUGA Galaxy Z Fold5 广告、帝亚吉欧 × SUHO DRINKiQ MV、《英雄联盟手游》活动 CG，以及动画《凡人修仙传》音乐。
     h1: 为 SUGA、SUHO、三星与拳头游戏创作音乐。
-    lead: 我是作曲家、音乐制作人，往返首尔与北京两地。我为 K-pop 艺人、全球品牌广告和游戏作曲、制作，也为 2025 年中国排名第一的动画剧集《凡人修仙传》创作音乐。
+    lead: 我是作曲家、音乐制作人，往返首尔与北京两地。我为 K-pop 艺人、全球品牌广告和游戏作曲、制作，也曾为 2025 年中国排名第一的动画剧集《凡人修仙传》创作音乐。
     cta: 洽谈合作
     portrait_alt: Simon Ton
     caption: 伯克利音乐学院 · 当代写作与制作专业
@@ -309,15 +309,15 @@ zh:
     filters: { all: 全部, artists: 艺人, samsung: 三星, korea: 韩国品牌, china: 中国 }
     series_label: 系列作品
     series:
-      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6 和 S24 Ultra 广告片", count: "5 支广告片" }
+      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 Ultra 与 Tab S9", count: "5 支广告片" }
       dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket、Ice Cream and Cone、Bread and Butter、Amusement Park and Cotton Candy", count: "4 支广告片" }
-      unpacked: { title: "Galaxy Unpacked 预告片", desc: "2024 年 1 月与 2025 年 1 月新品发布会邀请视频", count: "2 支预告片" }
-      aito: { title: 问界 M7, desc: "新车上市广告片", count: 2 支广告片 }
+      unpacked: { title: "Galaxy Unpacked 预告片", desc: "2024 年 1 月与 2025 年 1 月新品发布会邀请函", count: "2 支预告片" }
+      aito: { title: 问界 M7, desc: "新车上市推广", count: 2 支广告片 }
   games:
     title: "游戏 | Simon Ton"
-    description: "Simon Ton 为《英雄联盟手游》《Tribes 3: Rivals》等游戏创作的主题音乐、游戏原声和 CG 配乐。"
+    description: "Simon Ton 为《英雄联盟手游》《Tribes 3: Rivals》等游戏创作的主题曲、游戏原声和 CG 配乐。"
     h1: 游戏
-    lead: "为拳头游戏《英雄联盟手游》、Hi-Rez Studios《Tribes 3: Rivals》等游戏创作主题音乐、游戏原声和 CG 配乐。"
+    lead: "我为拳头游戏的《英雄联盟手游》、Hi-Rez Studios 的《Tribes 3: Rivals》等游戏创作主题曲、游戏原声和 CG 配乐。"
     studio: 开发商
     work: 负责内容
     role: 职务
@@ -325,7 +325,7 @@ zh:
     band_title: 需要游戏配乐？欢迎来信。
   about:
     title: "关于 | Simon Ton"
-    description: Simon Ton，往返于首尔和北京的作曲家、音乐制作人，曾为 SUGA、SUHO、三星、拳头游戏等创作音乐。
+    description: Simon Ton，往返首尔与北京两地的作曲家、音乐制作人，曾为 SUGA、SUHO、三星、拳头游戏等创作音乐。
     label: 关于
     h1: 我是 Simon Ton，作曲家、音乐制作人，往返首尔与北京两地。
     bio:
@@ -339,7 +339,7 @@ zh:
     skills:
       - { name: 作曲, text: "为广告、MV 和游戏创作原创音乐。" }
       - { name: 音乐制作, text: "为艺人和品牌制作电子、流行音乐。" }
-      - { name: 管弦乐创作, text: "为新品发布、CG 动画和原声音乐创作管弦乐配乐。" }
+      - { name: 管弦乐创作, text: "为新品发布预告片、游戏 CG 和游戏原声创作管弦乐作品。" }
       - { name: 音频 UX, text: "为移动应用和硬件产品设计 UI 音效。" }
     credits: 代表作品
     credits_head: { project: 项目, client: 合作方, format: 类型 }
@@ -349,7 +349,7 @@ zh:
     description: 联系 Simon Ton 洽谈合作。如有艺人项目、广告或游戏音乐需求，请发邮件至 simontonofficial@gmail.com。
     label: 联系
     h1: 和我聊聊您的项目。
-    lead: 欢迎直接发邮件洽谈艺人项目、广告或游戏音乐合作，我和经纪人会尽快回复您。我常驻首尔与北京。
+    lead: 欢迎直接发邮件洽谈艺人项目、广告或游戏音乐合作，我和经纪人会尽快回复您。我常驻首尔与北京，可用中文、韩语、英语沟通。
     copy: 复制邮箱
     copied: 已复制
     photo_alt: 抱着木吉他的 Simon Ton
@@ -402,7 +402,7 @@ ja:
     cta: 制作のご相談
   work:
     title: "サイモン・トン｜作曲家・プロデューサー"
-    description: ソウルと北京を拠点に活動する作曲家・プロデューサー、サイモン・トン。BTSのSUGA、EXOのSUHOの出演作、サムスン、ライアットゲームズ、中国アニメ『凡人修仙伝』などの音楽を手がけています。
+    description: ソウルと北京を拠点に活動する作曲家・プロデューサー、サイモン・トン。BTSのSUGAやEXOのSUHOの出演作、サムスン、ライアットゲームズ、中国アニメ『凡人修仙伝』などの音楽を手がけています。
     h1: SUGA、SUHOの出演作から、ライアットゲームズ、サムスンまで。
     lead: ソウルと北京を拠点に活動する作曲家・プロデューサーです。K-POPアーティストやグローバルキャンペーン、ゲーム、さらに2025年に中国で年間No.1となったアニメシリーズまで、作曲・プロデュースを手がけています。
     cta: 制作のご相談
@@ -411,11 +411,11 @@ ja:
     facts:
       - { n: "47", label: "CM・MV・ゲーム音楽の制作実績" }
       - { n: "28", label: "サムスンの地域別14チャンネルで公開されたキャンペーン" }
-      - { n: "20", label: "BTSのSUGAからライアットゲームズまで、作品に携わったアーティスト・ブランド" }
+      - { n: "20", label: "BTSのSUGAからライアットゲームズまで、仕事をともにしたアーティスト・ブランド" }
     immortal:
       label: 代表作
       title: 『凡人修仙伝』
-      native: 凡人修仙传 ／ A Record of a Mortal’s Journey to Immortality
+      native: 凡人修仙传／A Record of a Mortal’s Journey to Immortality
       stats:
         - { n: "No.1", label: "2025年の中国アニメ作品" }
         - { n: "435億回", label: "累計再生回数" }
@@ -427,10 +427,10 @@ ja:
     filters: { all: すべて, artists: アーティスト, samsung: サムスン, korea: 韓国ブランド, china: 中国 }
     series_label: シリーズ
     series:
-      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 UltraのCM", count: "CM5本" }
+      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 Ultra、Tab S9", count: "CM5本" }
       dynamic-duo: { title: Dynamic Duo, desc: "「Picnic and Basket」「Ice Cream and Cone」「Bread and Butter」「Amusement Park and Cotton Candy」", count: "CM4本" }
       unpacked: { title: "Galaxy Unpackedトレーラー", desc: "2024年1月・2025年1月の新製品発表会に向けた招待状映像", count: "トレーラー2本" }
-      aito: { title: AITO M7, desc: "中国市場向けのローンチCM", count: CM2本 }
+      aito: { title: AITO M7, desc: "中国市場向けのローンチキャンペーン", count: CM2本 }
   games:
     title: "ゲーム｜サイモン・トン"
     description: "サイモン・トンが『リーグ・オブ・レジェンド：ワイルドリフト』『Tribes 3: Rivals』などのゲームで手がけたテーマ曲、サウンドトラック、シネマティック音楽。"
@@ -447,7 +447,7 @@ ja:
     label: プロフィール
     h1: ソウルと北京を行き来しながら活動する作曲家・プロデューサー、サイモン・トンです。
     bio:
-      - BTSのSUGAを起用したサムスンGalaxy Z Fold5のキャンペーン、EXOのSUHOが出演したディアジオのDRINKiQのMVで音楽を担当しました。そのほか、ライアットゲームズ、Hi-Rez Studios、LG、現代モービス、ファーウェイなどの案件を手がけています。
+      - BTSのSUGAを起用したサムスンGalaxy Z Fold5のキャンペーンや、EXOのSUHOが出演したディアジオDRINKiQのMVの音楽を担当しました。そのほか、ライアットゲームズ、Hi-Rez Studios、LG、現代モービス、ファーウェイなどの案件を手がけています。
       - "2025年に中国で年間No.1アニメとなった『凡人修仙伝』の楽曲を作曲しました。"
       - 広告、ゲーム、映画・テレビから、アプリやハードウェアのオーディオUXまで幅広く手がけています。スタイルもオーケストラからエレクトロニック、ポップまで多岐にわたります。
       - バークリー音楽大学でコンテンポラリー・ライティング＆プロダクションを専攻しました。
@@ -467,14 +467,14 @@ ja:
     description: 作曲家・プロデューサー、サイモン・トンへの音楽制作のご依頼・ご相談はこちら。アーティスト作品、広告キャンペーン、ゲームについては、simontonofficial@gmail.comまでお気軽にご連絡ください。
     label: お問い合わせ
     h1: プロジェクトのご相談をお待ちしています。
-    lead: アーティスト作品、広告キャンペーン、ゲームのご依頼・ご相談は、メールで直接お寄せください。私またはエージェントより、速やかにご連絡いたします。拠点はソウルと北京です。
+    lead: アーティスト作品、広告キャンペーン、ゲームのご依頼・ご相談は、メールで直接お寄せください。私またはエージェントより、速やかにご連絡いたします。拠点はソウルと北京で、韓国語・中国語・英語に対応しています。
     copy: アドレスをコピー
     copied: コピーしました
     photo_alt: アコースティックギターを持つサイモン・トン
     take_on: 対応分野
     kinds:
       - { name: アーティスト・レーベル, text: "リリース作品やMVの作曲・プロデュースを担当します。" }
-      - { name: 広告, text: "広告キャンペーン、新製品発表、ブランドムービーのオリジナル楽曲を制作します。" }
+      - { name: 広告, text: "CM、新製品発表会のトレーラー、アーティスト起用キャンペーンのオリジナル楽曲を制作します。" }
       - { name: ゲーム, text: "テーマ曲、サウンドトラック、シネマティック音楽を制作します。" }
   notfound:
     title: "ページが見つかりません｜サイモン・トン"
