@@ -453,7 +453,10 @@ html:has(.player[open]) { overflow: hidden; }
   ::view-transition-old(root) { animation: fade-out var(--t16) var(--move) both; }
   ::view-transition-new(root) { animation: fade-in var(--t8) var(--settle) 60ms both; }
   ::view-transition-group(site-header) { animation: none; }
-  ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
+  /* The header swaps in one frame: drawing the old and new headers together during the fade overlapped
+     their labels whenever the language changed. */
+  ::view-transition-old(site-header) { animation: none; opacity: 0; }
+  ::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
