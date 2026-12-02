@@ -234,8 +234,9 @@
     var muteBtn = bar.querySelector('[data-pui="mute"]');
     var lastTile = null, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
     var WARM_MS = 2000;
-    // Desktops and laptops only: phones stay on YouTube's own choice, which saves their data.
-    var hiresScreen = window.matchMedia("(hover: hover) and (pointer: fine)");
+    // A mouse-driven screen. The custom YouTube player, its overlay crop, and the 1080p frame are for these
+    // only; on phones and tablets YouTube's own player is better (see open()).
+    var mouseScreen = window.matchMedia("(hover: hover) and (pointer: fine)");
     var st = { playing: false, cur: 0, dur: 0, muted: false };
 
     // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
@@ -316,12 +317,14 @@
       var src = tile.getAttribute("data-embed");
       if (!src) { return false; }
       var provider = tile.getAttribute("data-provider");
-      var custom = provider === "YouTube";
+      // On touch screens YouTube plays in its own player: phones only start sound from a tap inside the
+      // video, so a muted warm-up that unmutes remotely ends paused, and the overlay crop reads as zoomed in.
+      var custom = provider === "YouTube" && mouseScreen.matches;
       frame.textContent = "";
       frame.classList.remove("is-playing");
       stage.classList.remove("is-paused", "is-muted", "ui-on", "ui-idle");
       stage.classList.toggle("is-custom", custom);
-      stage.classList.toggle("is-hires", custom && window.devicePixelRatio >= 1.5 && hiresScreen.matches);
+      stage.classList.toggle("is-hires", custom && window.devicePixelRatio >= 1.5);
       var vertical = tile.hasAttribute("data-vertical");
       stage.classList.toggle("is-vertical", vertical);
       stage.parentNode.classList.toggle("is-vertical", vertical);
@@ -343,6 +346,10 @@
       }
       var iframe = doc.createElement("iframe");
       if (custom) { src += "&origin=" + encodeURIComponent(location.origin); }
+      else if (provider === "YouTube") {
+        // YouTube's own controls, sound on, and full screen allowed.
+        src = src.replace("controls=0", "controls=1").replace("&mute=1", "").replace("&disablekb=1", "").replace("&fs=0", "&fs=1");
+      }
       iframe.src = src;
       iframe.title = (tile.getAttribute("data-client") || "") + ": " + (tile.getAttribute("data-credit") || "");
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -358,7 +365,13 @@
         });
       }
       window.clearTimeout(revealTimer);
-      revealTimer = window.setTimeout(function () { finishWarm(); }, custom ? 9000 : 1600);
+      revealTimer = window.setTimeout(function () { finishWarm(); }, custom ? 9000 : 5000);
+      // Players without the warm-up lift the still once they have loaded; the timer above is the fallback.
+      if (!custom) {
+        iframe.addEventListener("load", function () {
+          if (lastTile === tile && player.open) { window.setTimeout(finishWarm, 250); }
+        });
+      }
       blocked.hidden = true;
       reachable(provider).then(function (ok) {
         if (ok || !player.open || lastTile !== tile) { return; }
