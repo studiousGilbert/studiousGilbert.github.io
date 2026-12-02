@@ -49,7 +49,11 @@
   if ("IntersectionObserver" in window && !reduce.matches && counters.length) {
     // Quadratic ease-out over 2.4 s: each digit is readable on the way up, and it slows onto the figure.
     var ease = function (t) { return 1 - (1 - t) * (1 - t); };
-    var order = 0;
+    // Each figure's place within its own row (the facts, or the score card) sets its stagger.
+    var place = function (el) {
+      var group = el.closest("dl, .facts") || el.parentNode;
+      return Array.prototype.indexOf.call(group.querySelectorAll("[data-count]"), el);
+    };
     // Only the digits change, like an odometer: they sit in a box held at the final figure's width and
     // stay joined to their unit ("359억"), so the line wraps in the same place on every frame.
     var prepare = function (el) {
@@ -89,12 +93,11 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           co.unobserve(e.target);
-          var delay = 350 + Math.min(order, 3) * 180;
-          order += 1;
+          var delay = 120 + Math.min(place(e.target), 3) * 160;
           window.setTimeout(function () { run(e.target); }, delay);
         }
       });
-    }, { rootMargin: "0px 0px -12% 0px" });
+    }, { rootMargin: "0px 0px -4% 0px" });
     each(counters, function (el) { if (prepare(el)) { co.observe(el); } });
   }
 
