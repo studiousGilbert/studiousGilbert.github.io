@@ -232,7 +232,7 @@
     var track = player.querySelector('[data-pui="seek"]');
     var toggleBtn = bar.querySelector('[data-pui="toggle"]');
     var muteBtn = bar.querySelector('[data-pui="mute"]');
-    var lastTile = null, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
+    var lastTile = null, openedWithKeys = false, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
     var WARM_MS = 2000;
     // A mouse-driven screen. The custom YouTube player, its overlay crop, and the 1080p frame are for these
     // only; on phones and tablets YouTube's own player is better (see open()).
@@ -455,7 +455,10 @@
       stage.classList.remove("is-custom", "is-paused", "is-muted", "ui-on", "ui-idle");
       frame.textContent = "";
       yt = null;
-      if (lastTile) { lastTile.focus({ preventScroll: true }); }
+      // Keyboard users get focus back on the tile they opened. A tap or click does not: on touch screens the
+      // returned focus draws an outline around the tile, which looks like a glitch.
+      if (lastTile && openedWithKeys) { lastTile.focus({ preventScroll: true }); }
+      else if (doc.activeElement && doc.activeElement !== doc.body) { doc.activeElement.blur(); }
     });
     player.addEventListener("click", function (event) {
       if (event.target === player) { player.close(); }
@@ -471,6 +474,8 @@
       var tile = target.closest(".tile[data-embed]");
       var trigger = target.closest("[data-play-for]");
       if (trigger) { tile = doc.getElementById(trigger.getAttribute("data-play-for")); }
+      // A click with no pointer position (event.detail 0) came from Enter or Space on a focused tile.
+      openedWithKeys = event.detail === 0;
       if (tile && open(tile)) { event.preventDefault(); }
     });
   }
