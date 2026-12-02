@@ -193,14 +193,16 @@ main:focus { outline: none; }
 }
 .tile.tile-tall { aspect-ratio: auto; height: 100%; min-height: 320px; }
 .tile-media, .tile-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tile-media img { object-fit: cover; transition: transform var(--t8d) var(--settle), opacity var(--t16) linear; }
+/* Leaving a tile eases everything back rather than snapping: an ease-in-out return, 480 ms for the zoom
+   and 360 ms for the shade and credit. Arriving keeps its quicker ease-out, set in the hover rules. */
+.tile-media img { object-fit: cover; transition: transform var(--t4) var(--move), opacity var(--t8d) var(--move); }
 .tile-tall .tile-media img, .tile[data-dup] .tile-media img { object-position: 50% 25%; }
 /* The shade keeps the credit legible on any thumbnail: an eased scrim with no visible edge and, on
    devices that hover, a blur that fades up from the bottom so text burned into the thumbnail cannot
    compete with the credit. Both stop just above the credit (--text-h, measured in site.js), so faces
    higher in the frame stay clear. */
 .tile-shade {
-  position: absolute; inset: 0; opacity: 0; transition: opacity var(--t16) linear;
+  position: absolute; inset: 0; opacity: 0; transition: opacity var(--t8d) var(--move);
   background:
     linear-gradient(to top, rgba(8, 8, 9, .86) 0, rgba(8, 8, 9, .72) calc(var(--text-h, 110px) * .5), rgba(8, 8, 9, .5) var(--text-h, 110px), rgba(8, 8, 9, .16) calc(var(--text-h, 110px) + 20px), rgba(8, 8, 9, 0) calc(var(--text-h, 110px) + 44px)),
     rgba(8, 8, 9, .04);
@@ -217,7 +219,7 @@ main:focus { outline: none; }
 .tile-info {
   position: absolute; left: clamp(16px, 2vw, 28px); right: 84px; bottom: clamp(14px, 2vw, 26px);
   display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateX(-24px);
-  transition: opacity var(--t16) linear, transform var(--t8) var(--move);
+  transition: opacity var(--t8d) var(--move), transform var(--t8d) var(--move);
 }
 .tile-meta { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ec8a80; }
 .tile-client { font-size: clamp(17px, 1.6vw, 24px); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
@@ -226,7 +228,7 @@ main:focus { outline: none; }
   position: absolute; right: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px);
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
   border: 1px solid var(--accent-text); color: var(--ink); opacity: 0; transform: scale(.85);
-  transition: opacity var(--t16) linear, transform var(--t16) var(--move);
+  transition: opacity var(--t8d) var(--move), transform var(--t8d) var(--move);
 }
 .tile:active { transform: scale(.985); transition-duration: var(--t16); }
 .tile:focus-visible .tile-shade, .tile:focus-visible .tile-info, .tile:focus-visible .tile-play { opacity: 1; transform: none; }
@@ -240,7 +242,7 @@ main:focus { outline: none; }
   .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .tile:hover .tile-info { opacity: 1; transform: none; transition: opacity var(--t8) linear 40ms, transform var(--t8d) var(--settle) 40ms; }
   .tile:hover .tile-play { opacity: 1; transform: none; transition: opacity var(--t8) linear 80ms, transform var(--t8) var(--settle) 80ms; }
-  .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8d) var(--settle) 60ms; }
+  .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8d) var(--settle) 60ms, transform var(--t4) var(--move); }
 }
 @media (hover: none), (pointer: coarse) {
   .tile-shade, .tile-info, .tile-play { opacity: 1; transform: none; }
