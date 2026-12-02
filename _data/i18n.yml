@@ -1,7 +1,7 @@
 # Site copy in English, Korean, Chinese, and Japanese.
 # Simon speaks in the first person. Brand names, artists, and work titles stay as published.
 
-langs: [en, ko, zh, ja]
+langs: [ko, zh, ja, en]
 
 paths:
   work: /

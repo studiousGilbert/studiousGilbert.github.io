@@ -31,7 +31,9 @@ Commercials,1,Galaxy Z Flip5 launch,Samsung,"Galaxy Z Flip5 and Z Fold5: Foldabl
 
 Use a video that permits embedding: regular YouTube links, YouTube share links, Shorts, public Vimeo links, and Bilibili video or player URLs work. For Bilibili, paste the video URL or the URL inside the embed code’s `src` attribute, without any private access token.
 
-Video thumbnails come from `_data/video_details.json`. After adding a new video, run `node scripts/update-video-details.mjs` (Node 18 or later) and commit the result so its thumbnail appears; until then YouTube’s default thumbnail is used.
+Video thumbnails are saved on the site in `assets/media/thumbs/`, so they load even where YouTube or Bilibili are blocked (YouTube is blocked in mainland China). After adding a new video, run `node scripts/update-video-details.mjs` (Node 18 or later) and commit the result, including the new file in `assets/media/thumbs/`. Until then, the tile loads the thumbnail from the video platform. To fetch only missing thumbnails without looking every video up again, run `node scripts/update-video-details.mjs --thumbnails`.
+
+YouTube Shorts are listed by ID in `_data/shorts.yml`, so they play in a tall frame.
 
 # Change other content
 

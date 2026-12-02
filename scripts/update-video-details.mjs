@@ -7,6 +7,12 @@
 //
 // A video that cannot be looked up keeps its previous details, and the page falls back
 // to the title in _data/videos.csv.
+//
+// Each thumbnail is also saved to assets/media/thumbs/, and the tiles use that copy: YouTube's
+// and Bilibili's image servers are blocked in some regions (YouTube's in mainland China) and by
+// some privacy extensions. To fetch only missing thumbnails, without looking videos up again:
+//
+//   node scripts/update-video-details.mjs --thumbnails
 
 import fs from "node:fs";
 import path from "node:path";
@@ -15,6 +21,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const csvPath = path.join(root, "_data", "videos.csv");
 const outPath = path.join(root, "_data", "video_details.json");
+const thumbsDir = path.join(root, "assets", "media", "thumbs");
+const thumbnailsOnly = process.argv.includes("--thumbnails");
 
 const browserHeaders = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -124,6 +132,28 @@ async function bilibili(id) {
     };
 }
 
+// Saves a video's thumbnail beside the site and returns its path there, or keeps the previous
+// copy if the download fails. Bilibili serves a 1280 by 720 crop when asked for one.
+async function saveThumbnail(key, entry) {
+    if (!entry || !entry.thumbnail) return;
+    const file = key.replace(":", "-").replace(/[^A-Za-z0-9_-]/g, "_") + ".jpg";
+    const target = path.join(thumbsDir, file);
+    if (!fs.existsSync(target) || !thumbnailsOnly) {
+        const source = entry.thumbnail + (key.startsWith("bilibili:") ? "@1280w_720h_1c" : "");
+        try {
+            const bytes = Buffer.from(await (await get(source)).arrayBuffer());
+            if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error("not a JPEG");
+            fs.mkdirSync(thumbsDir, { recursive: true });
+            fs.writeFileSync(target, bytes);
+            console.log(`  saved assets/media/thumbs/${file}`);
+        } catch (error) {
+            console.warn(`  could not save the thumbnail for ${key}: ${error.message}`);
+            if (!fs.existsSync(target)) return;
+        }
+    }
+    entry.local = `/assets/media/thumbs/${file}`;
+}
+
 const lookups = { youtube, vimeo, bilibili };
 const previous = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, "utf8")) : {};
 const details = {};
@@ -135,6 +165,11 @@ for (const row of parseCsv(fs.readFileSync(csvPath, "utf8"))) {
     const key = `${video.provider}:${video.id}`;
     if (details[key]) continue;
     console.log(`${row.page} ${row.slot}: ${key}`);
+    if (thumbnailsOnly && previous[key]) {
+        details[key] = previous[key];
+        await saveThumbnail(key, details[key]);
+        continue;
+    }
     try {
         details[key] = await lookups[video.provider](video.id);
         details[key].title = details[key].title.replace(/\s+/g, " ").trim();
@@ -143,27 +178,46 @@ for (const row of parseCsv(fs.readFileSync(csvPath, "utf8"))) {
         console.warn(`  could not look up ${key}: ${error.message}`);
         if (previous[key]) details[key] = previous[key];
     }
+    await saveThumbnail(key, details[key]);
 }
 
 const sorted = Object.fromEntries(Object.keys(details).sort().map((key) => [key, details[key]]));
 fs.writeFileSync(outPath, JSON.stringify(sorted, null, 2) + "\n");
 console.log(`Wrote ${Object.keys(sorted).length} videos to ${path.relative(root, outPath)}${failures ? `, ${failures} lookups failed` : ""}.`);
 
-// Keep the title column in step with each video's real title. Only that column of a
-// row changes; rows that do not have the usual page,slot,title,url shape are left alone.
+// Keep the title column in step with each video's real title. Columns are found by name in the
+// header, and only the title field of a row changes; every other field keeps its exact text.
 const quote = (text) => (/[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text);
+const unquote = (field) => (field.startsWith('"') ? field.slice(1, -1).replace(/""/g, '"') : field);
+// Splits one CSV line into its fields as written, quotes included.
+const rawFields = (line) => {
+    const fields = [];
+    let field = "", quoted = false;
+    for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') { quoted = !quoted; field += c; }
+        else if (c === "," && !quoted) { fields.push(field); field = ""; }
+        else field += c;
+    }
+    fields.push(field);
+    return fields;
+};
 const csvText = fs.readFileSync(csvPath, "utf8");
 const newline = csvText.includes("\r\n") ? "\r\n" : "\n";
+const csvLines = csvText.split(/\r?\n/);
+const header = rawFields(csvLines[0]).map((h) => unquote(h).trim());
+const titleAt = header.indexOf("title"), urlAt = header.indexOf("url");
 let retitled = 0;
-const lines = csvText.split(/\r?\n/).map((line, index) => {
-    const match = index > 0 && line.match(/^([^,"]*),([^,"]*),("(?:[^"]|"")*"|[^"]*),((?:https?:)?\/\/[^,\s]+)$/);
-    if (!match) return line;
-    const video = identify(match[4]);
+const lines = csvLines.map((line, index) => {
+    if (index === 0 || titleAt < 0 || urlAt < 0 || !line.trim()) return line;
+    const fields = rawFields(line);
+    if (fields.length !== header.length) return line;
+    const video = identify(unquote(fields[urlAt]).trim());
     const title = video && details[`${video.provider}:${video.id}`]?.title;
-    const current = match[3].startsWith('"') ? match[3].slice(1, -1).replace(/""/g, '"') : match[3];
-    if (!title || title === current) return line;
+    if (!title || title === unquote(fields[titleAt])) return line;
     retitled++;
-    return [match[1], match[2], quote(title), match[4]].join(",");
+    fields[titleAt] = quote(title);
+    return fields.join(",");
 });
 if (retitled) {
     fs.writeFileSync(csvPath, lines.join(newline));

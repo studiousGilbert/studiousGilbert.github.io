@@ -127,6 +127,8 @@
   {%- assign watch_url = 'https://www.bilibili.com/video/' | append: video_id | append: '/' -%}
   {%- if thumbnail != '' -%}{%- assign thumbnail = thumbnail | append: '@1280w_720h_1c' -%}{%- endif -%}
 {%- endif -%}
+{%- comment -%} A copy saved by scripts/update-video-details.mjs loads even where the platform's images are blocked. {%- endcomment -%}
+{%- if details.local -%}{%- assign thumbnail = details.local -%}{%- endif -%}
 {%- assign image = include.image | default: entry.image | default: '' -%}
 {%- if image != '' -%}{%- assign thumbnail = '/assets/media/work/' | append: image -%}{%- endif -%}
 {%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
