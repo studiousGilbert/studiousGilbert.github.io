@@ -1,2 +1,5 @@
+url: https://simonton.website
 exclude:
   - README.md
+  - references/
+  - scripts/

@@ -1,0 +1,44 @@
+# Games page, in display order. Each entry points at a row in videos.csv (page + slot) for its video link.
+# work and role are shown in each language; studio and title stay as published.
+
+- page: Commercials
+  slot: "6"
+  title: "League of Legends: Wild Rift"
+  studio: Riot Games
+  image: wild-rift.jpg
+  work: { en: "Chroma Crash event cinematic and login screen music for China", ko: "중국 서비스용 Chroma Crash 이벤트 시네마틱과 로그인 화면 음악", zh: "中国区 Chroma Crash 活动 CG 和登录界面音乐", ja: "中国版「Chroma Crash」イベントシネマティックとログイン画面の音楽" }
+  role: { en: Composer, ko: "작곡", zh: "作曲", ja: "作曲" }
+
+- page: Games
+  slot: "3"
+  title: "Tribes 3: Rivals"
+  studio: Hi-Rez Studios
+  image: tribes-3.jpg
+  work: { en: Main menu music, ko: "메인 메뉴 음악", zh: "主菜单音乐", ja: "メインメニューBGM" }
+  role: { en: Composer, ko: "작곡", zh: "作曲", ja: "作曲" }
+
+- page: Games
+  slot: "1"
+  title: Dungeon Settlers
+  studio: CanOpener
+  image: dungeon-settlers.jpg
+  work: { en: Main theme, ko: "메인 테마", zh: "主题音乐", ja: "メインテーマ" }
+  role: { en: Composer, ko: "작곡", zh: "作曲", ja: "作曲" }
+
+- page: Games
+  slot: "2"
+  title: "RLLL: Tower of Choices"
+  subtitle: Rogue-like-like-like
+  studio: Team5D
+  image: rlll.jpg
+  work: { en: Official background music, ko: "공식 배경음악", zh: "官方背景音乐", ja: "公式BGM" }
+  role: { en: Composer, ko: "작곡", zh: "作曲", ja: "作曲" }
+
+- page: Games
+  slot: "4"
+  title: Duel Monsters VR
+  studio: DMVR Productions
+  image: duel-monsters-vr.jpg
+  work: { en: Full original soundtrack, ko: "오리지널 사운드트랙 전곡", zh: "完整原声配乐", ja: "オリジナルサウンドトラック全曲" }
+  role: { en: Composer, ko: "작곡", zh: "作曲", ja: "作曲" }
+

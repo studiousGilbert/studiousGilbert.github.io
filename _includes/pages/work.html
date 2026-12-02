@@ -1,0 +1,105 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign c = t.work -%}
+{%- assign work = site.data.videos | where: 'page', 'Commercials' -%}
+{%- assign f1 = work | where: 'featured', '1' | first -%}
+{%- assign f2 = work | where: 'featured', '2' | first -%}
+{%- assign f3 = work | where: 'featured', '3' | first -%}
+{%- assign f4 = work | where: 'featured', '4' | first -%}
+
+<section class="wrap hero">
+  <div class="hero-text">
+    <h1 class="display enter" style="--i:0">{{ c.h1 }}</h1>
+    <p class="lead enter" style="--i:1">{{ c.lead }}</p>
+    <div class="actions enter" style="--i:2">
+      <a class="btn btn-accent" href="{{ t.prefix }}{{ site.data.i18n.paths.contact }}">{{ c.cta }}</a>
+      <a class="text-link" href="mailto:simontonofficial@gmail.com">simontonofficial<wbr>@gmail.com</a>
+    </div>
+  </div>
+  <figure class="hero-portrait enter" style="--i:3">
+    <span class="lens"><img src="/assets/media/simon-portrait-bw.webp" alt="{{ c.portrait_alt }}" width="880" height="1168" fetchpriority="high"></span>
+    <figcaption>{{ c.caption }}</figcaption>
+  </figure>
+</section>
+
+<section class="wrap facts">
+  {%- for f in c.facts %}
+  <div class="fact" data-reveal style="--d:{{ forloop.index0 | times: 60 }}ms">
+    <span class="fact-n" data-count>{{ f.n }}</span>
+    <span class="fact-label">{{ f.label }}</span>
+  </div>
+  {%- endfor %}
+</section>
+
+<section class="wrap section" aria-labelledby="selected">
+  <div class="section-head">
+    <h2 id="selected" class="h2">{{ c.selected }}</h2>
+    <span class="label hover-hint">{{ c.hover_hint }}</span>
+  </div>
+  <div class="feat">
+    {% include tile.html entry=f1 class="tile-wide" eager=true %}
+    {% include tile.html entry=f2 class="tile-tall" eager=true %}
+  </div>
+  <div class="feat feat-even">
+    {% include tile.html entry=f3 class="tile-wide" %}
+    {% include tile.html entry=f4 class="tile-wide" %}
+  </div>
+</section>
+
+<section class="wrap section feature" aria-labelledby="feature-title">
+  <div class="feature-card" data-reveal>
+    <div class="feature-head">
+      <span class="label">{{ c.immortal.label }}</span>
+      <h2 id="feature-title" class="feature-title">{{ c.immortal.title }}</h2>
+      <span class="feature-native">{{ c.immortal.native }}</span>
+    </div>
+    <dl class="feature-stats">
+      {%- for s in c.immortal.stats %}
+      <div><dt>{{ s.label }}</dt><dd data-count>{{ s.n }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="clients">
+  <h2 id="clients" class="label">{{ c.clients }}</h2>
+  <p class="roster" data-reveal><span class="roster-artists">SUGA (BTS), SUHO (EXO), Chuu</span>, Samsung, Riot Games, SM Entertainment, Diageo, LG, Hyundai, Huawei, Hi-Rez, Harman Kardon, Kakao Mobility, YES24, Albamon, Samyang, Binggrae, Jack Link’s, SOCAR, AITO</p>
+</section>
+
+<section class="wrap section" aria-labelledby="all">
+  <div class="section-head">
+    <h2 id="all" class="h2">{{ c.all }}</h2>
+    <div class="chips" role="group" aria-label="{{ c.filter_label }}" data-filters>
+      {%- assign filters = 'all,artists,samsung,korea' | split: ',' -%}
+      {%- for key in filters %}
+      <button type="button" class="chip" data-filter="{{ key }}" aria-pressed="{% if key == 'all' %}true{% else %}false{% endif %}">{{ c.filters[key] }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+  <div class="grid" data-grid>
+    {%- for row in work %}
+      {%- if row.featured == '' and row.series == '' %}
+    {% include tile.html entry=row %}
+      {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap section series-list" aria-labelledby="series">
+  <h2 id="series" class="label">{{ c.series_label }}</h2>
+  {%- assign series_keys = 'epic-tips,dynamic-duo,unpacked,aito' | split: ',' -%}
+  {%- for key in series_keys %}
+  {%- assign s = c.series[key] %}
+  <details class="series" data-reveal>
+    <summary>
+      <span class="series-text"><span class="series-title">{{ s.title }}</span><span class="series-desc">{{ s.desc }} · {{ s.count }}</span></span>
+      <span class="series-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="grid series-grid">
+      {%- for row in work %}{% if row.series == key %}
+      {% include tile.html entry=row %}
+      {%- endif %}{% endfor %}
+    </div>
+  </details>
+  {%- endfor %}
+</section>

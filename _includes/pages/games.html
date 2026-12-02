@@ -1,0 +1,26 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign c = t.games -%}
+{%- assign lang = t.code -%}
+
+<section class="wrap page-head">
+  <h1 class="display enter" style="--i:0">{{ c.h1 }}</h1>
+  <p class="lead enter" style="--i:1">{{ c.lead }}</p>
+</section>
+
+<section class="wrap games">
+  {%- for g in site.data.games %}
+  {%- assign row = site.data.videos | where: 'page', g.page | where: 'slot', g.slot | first %}
+  <article class="game" data-reveal>
+    {% include tile.html entry=row image=g.image class="tile-game" plain=true id=g.image %}
+    <div class="game-credit">
+      <h2 class="game-title">{{ g.title }}{% if g.subtitle %} <span class="game-sub">{{ g.subtitle }}</span>{% endif %}</h2>
+      <dl class="credit-list">
+        <div><dt>{{ c.studio }}</dt><dd>{{ g.studio }}</dd></div>
+        <div><dt>{{ c.work }}</dt><dd>{{ g.work[lang] | default: g.work.en }}</dd></div>
+        <div><dt>{{ c.role }}</dt><dd>{{ g.role[lang] | default: g.role.en }}</dd></div>
+      </dl>
+      <a class="btn btn-line" href="#{{ g.image }}" data-play-for="{{ g.image }}"><svg width="11" height="12" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1.5l11 6.5-11 6.5z" fill="currentColor"/></svg>{{ c.play }}</a>
+    </div>
+  </article>
+  {%- endfor %}
+</section>

@@ -1,0 +1,33 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign c = t.contact -%}
+
+<section class="wrap contact">
+  <div class="contact-text">
+    <span class="label enter" style="--i:0">{{ c.label }}</span>
+    <h1 class="display enter" style="--i:0">{{ c.h1 }}</h1>
+    <p class="lead enter" style="--i:1">{{ c.lead }}</p>
+    <div class="contact-email enter" style="--i:2">
+      <a class="mail" href="mailto:simontonofficial@gmail.com">simontonofficial<wbr>@gmail.com</a>
+      <button class="btn btn-line copy" type="button" data-copy="simontonofficial@gmail.com" data-copied="{{ c.copied | escape }}" hidden>
+        <svg class="copy-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="done-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-copy-label aria-live="polite">{{ c.copy }}</span>
+      </button>
+    </div>
+  </div>
+  <figure class="contact-photo enter" style="--i:3">
+    <span class="lens"><img src="/assets/media/simon-guitar.webp" alt="{{ c.photo_alt }}" fetchpriority="high"></span>
+  </figure>
+</section>
+
+<section class="wrap section" aria-labelledby="take-on">
+  <h2 id="take-on" class="label">{{ c.take_on }}</h2>
+  <div class="kinds">
+    {%- for k in c.kinds %}
+    <div class="kind" data-reveal style="--d:{{ forloop.index0 | times: 60 }}ms">
+      <h3>{{ k.name }}</h3>
+      <p>{{ k.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

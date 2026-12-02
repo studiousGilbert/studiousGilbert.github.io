@@ -1,17 +1,41 @@
 # Change a portfolio video
 
 1. Open [videos.csv](https://github.com/studiousGilbert/studiousGilbert.github.io/blob/main/_data/videos.csv) in GitHub and click the **pencil**.
-2. Find the row using the **page**, **slot** (its position on that page), or **title**. For example, `Commercials,1` is the first video on the home page.
-3. Replace the **last column** on that row with the new public YouTube, Vimeo, or Bilibili URL. Update the **title** if you want. The title only helps you find the row later. Keep the page, slot number, and other rows as they are.
-4. Click **Commit changes**. Commit to `main` or merge the proposed change if GitHub opens a pull request. GitHub Pages rebuilds automatically. Open the site after the Pages deployment finishes to check the new video.
+2. Find the row using the **page**, **slot**, or **title**. For example, `Commercials,5` is SUHO’s DRINKiQ music video.
+3. Replace the **last column** on that row with the new public YouTube, Vimeo, or Bilibili URL. Keep the page and slot as they are.
+4. Update the credit columns so the tile names the new work (see below).
+5. Click **Commit changes**. Commit to `main`, or merge the proposed change if GitHub opens a pull request. GitHub Pages rebuilds automatically; check the site once the deployment finishes.
 
-Before a video is played, the page shows a copy of its player’s preview: title, channel, channel picture, and thumbnail. These come from `_data/video_details.json`. A new video shows the title from the CSV without a channel picture until someone runs `node scripts/update-video-details.mjs` (Node 18 or later) and commits the result.
+## What each column does
 
-Use a video that permits embedding. Regular YouTube watch links, YouTube share links, Shorts, public Vimeo links, and Bilibili video or player URLs work. For Bilibili, paste the video URL or the URL inside the embed code’s `src` attribute. Use the direct video link, without any private access token. Public videos have a fixed position in the design, so changing the link does not move or resize a slot.
+| Column | What it controls | Example |
+| --- | --- | --- |
+| `page` | `Commercials` (the Work page) or `Games` | `Commercials` |
+| `slot` | The row’s number within its page | `5` |
+| `title` | Only helps you find the row; not shown on the site | `[DIAGEO presents] SUHO …` |
+| `client` | The client or artist, in bold on the tile and in the player | `SUHO of EXO for Diageo` |
+| `credit` | The work’s name, under the client | `DRINKiQ: Savour Every Moment` |
+| `kind` | The format label. Use one of: `artist-mv`, `artist-campaign`, `game-cinematic`, `launch-trailer`, `global-launch`, `global-campaign`, `korea-campaign`, `china-launch`, `commercial`, `tv`, `game-music`, `game-soundtrack`. Each is translated in `_data/i18n.yml`. | `artist-mv` |
+| `category` | Which Work filter shows it: `artists`, `samsung`, or `korea` (`china` and `games` have no filter) | `artists` |
+| `series` | Groups a row into a folded series row instead of the main grid: `epic-tips`, `dynamic-duo`, `unpacked`, or `aito`. Leave empty otherwise. | |
+| `featured` | `1` to `4` puts the row in the large Selected work block, in that position. Leave empty otherwise. | `1` |
+| `image` | A still in `assets/media/work/` to use instead of the video’s own thumbnail. Leave empty to use the thumbnail. | `suho.jpg` |
+| `url` | The video link. Always the last column. | `https://www.youtube.com/watch?v=duztpH7AyBM` |
 
-If a title contains a comma, keep that title in double quotes. For example:
+Write client and credit in English; they stay in English on every language version. If a value contains a comma, keep it in double quotes:
 
 ```csv
-page,slot,title,url
-Commercials,1,"Campaign name, 30 seconds",https://www.youtube.com/watch?v=Qv9T7aJQnBk
+page,slot,title,client,credit,kind,category,series,featured,image,url
+Commercials,1,Galaxy Z Flip5 launch,Samsung,"Galaxy Z Flip5 and Z Fold5: Foldable for all emotions",global-launch,samsung,,,galaxy-z-flip5.jpg,https://www.youtube.com/watch?v=Qv9T7aJQnBk
 ```
+
+Use a video that permits embedding: regular YouTube links, YouTube share links, Shorts, public Vimeo links, and Bilibili video or player URLs work. For Bilibili, paste the video URL or the URL inside the embed code’s `src` attribute, without any private access token.
+
+Video thumbnails come from `_data/video_details.json`. After adding a new video, run `node scripts/update-video-details.mjs` (Node 18 or later) and commit the result so its thumbnail appears; until then YouTube’s default thumbnail is used.
+
+# Change other content
+
+- **Games page:** `_data/games.yml` (order, studio, work, and role in each language).
+- **About credits table:** `_data/credits.yml`.
+- **All page copy, in English, Korean, Chinese, and Japanese:** `_data/i18n.yml`. Simon speaks in the first person; lists use the serial comma in English.
+- **Accent colour:** `--accent` and `--accent-text` at the top of `assets/css/site.css`.

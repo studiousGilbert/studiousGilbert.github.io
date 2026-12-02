@@ -1,0 +1,11 @@
+# Selected credits on the About page. "kind" uses the keys under kinds in i18n.yml.
+- { project: "A Record of a Mortal’s Journey to Immortality (凡人修仙传)", client: "Animated series, China", kind: animated-series }
+- { project: "Savour Every Moment", client: "SUHO of EXO, for Diageo DRINKiQ", kind: artist-mv }
+- { project: "Multitasking with SUGA", client: "SUGA of BTS, for Samsung Galaxy Z Fold5", kind: artist-campaign }
+- { project: "Invitation for Galaxy Unpacked January 2025", client: "Samsung", kind: launch-trailer }
+- { project: "Wild Rift: Chroma Crash", client: "Riot Games", kind: game-cinematic }
+- { project: "Tribes 3: Rivals", client: "Hi-Rez Studios", kind: game-music }
+- { project: "Street Dancing Car", client: "Hyundai Mobis, with Park Myung-soo", kind: korea-campaign }
+- { project: "Albamon", client: "Albamon, with Chuu", kind: artist-campaign }
+- { project: "AITO M7 launch", client: "AITO", kind: china-launch }
+- { project: "Duel Monsters VR", client: "DMVR Productions", kind: game-soundtrack }

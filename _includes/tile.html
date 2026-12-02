@@ -1,0 +1,139 @@
+{%- comment -%}
+  One work tile: a still that names its client and credit on hover, and plays in the site's player.
+  Pass entry (a row of _data/videos.csv). Optional: class, image (overrides entry.image), eager, plain (hide the credit), id.
+{%- endcomment -%}
+{%- assign entry = include.entry -%}
+{%- assign url = entry.url | strip | split: '#' | first -%}
+{%- assign url_prefix = url | slice: 0, 2 -%}
+{%- if url_prefix == '//' -%}
+  {%- assign url = url | prepend: 'https:' -%}
+{%- endif -%}
+{%- assign address = url | split: '://' -%}
+{%- assign scheme = address | first -%}
+{%- assign location = address | last | split: '?' -%}
+{%- assign segments = location[0] | split: '/' -%}
+{%- assign host = segments[0] | downcase -%}
+{%- assign provider = '' -%}
+{%- assign video_id = '' -%}
+{%- assign part = '1' -%}
+{%- assign cid = '' -%}
+
+{%- if address.size == 2 -%}
+  {%- if scheme == 'https' or scheme == 'http' -%}
+    {%- case host -%}
+      {%- when 'youtu.be' -%}
+        {%- assign provider = 'YouTube' -%}
+        {%- assign video_id = segments[1] -%}
+      {%- when 'youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com' -%}
+        {%- assign provider = 'YouTube' -%}
+        {%- case segments[1] -%}
+          {%- when 'watch' -%}
+            {%- assign parameters = location[1] | split: '&' -%}
+            {%- for parameter in parameters -%}
+              {%- assign pair = parameter | split: '=' -%}
+              {%- if pair[0] == 'v' -%}
+                {%- assign video_id = pair[1] -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- when 'embed', 'shorts', 'live' -%}
+            {%- assign video_id = segments[2] -%}
+        {%- endcase -%}
+      {%- when 'bilibili.com', 'www.bilibili.com', 'm.bilibili.com', 'player.bilibili.com' -%}
+        {%- if host == 'player.bilibili.com' and segments[1] == 'player.html' -%}
+          {%- assign provider = 'Bilibili' -%}
+        {%- elsif host != 'player.bilibili.com' and segments[1] == 'video' -%}
+          {%- assign provider = 'Bilibili' -%}
+          {%- assign video_id = segments[2] -%}
+        {%- endif -%}
+        {%- if provider == 'Bilibili' -%}
+          {%- assign parameters = location[1] | split: '&' -%}
+          {%- for parameter in parameters -%}
+            {%- assign pair = parameter | split: '=' -%}
+            {%- if pair[0] == 'bvid' and host == 'player.bilibili.com' -%}
+              {%- assign video_id = pair[1] -%}
+            {%- elsif pair[0] == 'cid' -%}
+              {%- assign cid = pair[1] -%}
+            {%- elsif pair[0] == 'p' -%}
+              {%- assign part = pair[1] -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- when 'vimeo.com', 'www.vimeo.com' -%}
+        {%- if segments.size == 2 -%}
+          {%- assign provider = 'Vimeo' -%}
+          {%- assign video_id = segments[1] -%}
+        {%- endif -%}
+      {%- when 'player.vimeo.com' -%}
+        {%- if segments.size == 3 and segments[1] == 'video' -%}
+          {%- assign provider = 'Vimeo' -%}
+          {%- assign video_id = segments[2] -%}
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign embed_url = '' -%}
+{%- if provider == 'YouTube' -%}
+  {%- assign encoded_id = video_id | url_encode -%}
+  {%- if video_id.size == 11 and video_id == encoded_id -%}
+    {%- assign youtube_host = 'www.youtube.com' -%}
+    {%- if host == 'www.youtube-nocookie.com' -%}
+      {%- assign youtube_host = host -%}
+    {%- endif -%}
+    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=1&rel=0&playsinline=0' -%}
+  {%- endif -%}
+{%- elsif provider == 'Bilibili' -%}
+  {%- assign id_prefix = video_id | slice: 0, 2 -%}
+  {%- assign encoded_id = video_id | url_encode -%}
+  {%- if video_id.size == 12 and id_prefix == 'BV' and video_id == encoded_id -%}
+    {%- assign part_number = part | plus: 0 -%}
+    {%- assign canonical_part = part_number | append: '' -%}
+    {%- if part_number < 1 or canonical_part != part -%}
+      {%- assign part = '1' -%}
+    {%- endif -%}
+    {%- assign embed_url = 'https://player.bilibili.com/player.html?bvid=' | append: video_id | append: '&p=' | append: part | append: '&autoplay=0' -%}
+    {%- assign cid_number = cid | plus: 0 -%}
+    {%- assign canonical_cid = cid_number | append: '' -%}
+    {%- if cid_number > 0 and canonical_cid == cid -%}
+      {%- assign embed_url = embed_url | append: '&cid=' | append: cid -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- elsif provider == 'Vimeo' -%}
+  {%- assign numeric_id = video_id | plus: 0 -%}
+  {%- assign canonical_id = numeric_id | append: '' -%}
+  {%- if numeric_id > 0 and canonical_id == video_id -%}
+    {%- assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?autopause=0&loop=0&muted=0&title=1&portrait=1&byline=1' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign play_url = '' -%}
+{%- if provider == 'Bilibili' -%}
+  {%- assign play_url = embed_url | replace: '&autoplay=0', '&autoplay=1' -%}
+{%- elsif embed_url != '' -%}
+  {%- assign play_url = embed_url | append: '&autoplay=1' -%}
+{%- endif -%}
+
+{%- assign details_key = provider | downcase | append: ':' | append: video_id -%}
+{%- assign details = site.data.video_details[details_key] -%}
+{%- assign watch_url = url -%}
+{%- assign thumbnail = details.thumbnail | default: '' -%}
+{%- if provider == 'YouTube' -%}
+  {%- assign watch_url = 'https://www.youtube.com/watch?v=' | append: video_id -%}
+  {%- if thumbnail == '' -%}{%- assign thumbnail = 'https://i.ytimg.com/vi/' | append: video_id | append: '/hqdefault.jpg' -%}{%- endif -%}
+{%- elsif provider == 'Vimeo' -%}
+  {%- assign watch_url = 'https://vimeo.com/' | append: video_id -%}
+{%- elsif provider == 'Bilibili' -%}
+  {%- assign watch_url = 'https://www.bilibili.com/video/' | append: video_id | append: '/' -%}
+  {%- if thumbnail != '' -%}{%- assign thumbnail = thumbnail | append: '@1280w_720h_1c' -%}{%- endif -%}
+{%- endif -%}
+{%- assign image = include.image | default: entry.image | default: '' -%}
+{%- if image != '' -%}{%- assign thumbnail = '/assets/media/work/' | append: image -%}{%- endif -%}
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign kind = t.kinds[entry.kind] | default: '' -%}
+<a class="tile {{ include.class }}" href="{{ watch_url }}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if play_url != '' %} data-embed="{{ play_url }}"{% endif %} data-category="{{ entry.category }}" data-kind="{{ kind | escape }}" data-client="{{ entry.client | escape }}" data-credit="{{ entry.credit | escape }}" data-reveal>
+  <span class="tile-media">{% if thumbnail != '' %}<img src="{{ thumbnail }}" alt=""{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer">{% endif %}</span>
+  <span class="tile-shade" aria-hidden="true"></span>
+  <span class="tile-info{% if include.plain %} visually-hidden{% endif %}"><span class="tile-meta">{{ kind }}</span><span class="tile-client">{{ entry.client }}</span><span class="tile-title">{{ entry.credit }}</span></span>
+  <span class="tile-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1.5 1.5l11 6.5-11 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+</a>

@@ -1,0 +1,203 @@
+// Simon Ton: site behaviour. No libraries.
+// Reveals content on scroll, hides the header on scroll down, filters the work grid,
+// plays work in one dialog (closing it removes the player, so sound stops), and copies the email.
+(function () {
+  "use strict";
+
+  var doc = document;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+  // iOS only applies :active styles once a touch listener exists.
+  doc.addEventListener("touchstart", function () {}, { passive: true });
+
+  // Scroll reveals. Only elements below the fold wait, so nothing visible ever flashes or hides.
+  var reveals = doc.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && !reduce.matches && reveals.length) {
+    var limit = window.innerHeight * 0.9;
+    var waiting = [];
+    each(reveals, function (el) {
+      if (el.getBoundingClientRect().top > limit) { el.classList.add("rv-wait"); waiting.push(el); }
+    });
+    var io = new IntersectionObserver(function (entries) {
+      var shown = entries.filter(function (e) { return e.isIntersecting; });
+      shown.sort(function (a, b) {
+        return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left);
+      });
+      var rowTop = null, step = 0;
+      shown.forEach(function (e) {
+        var el = e.target, top = Math.round(e.boundingClientRect.top);
+        if (rowTop === null || Math.abs(top - rowTop) > 8) { rowTop = top; step = 0; } else { step = Math.min(step + 1, 4); }
+        if (!el.style.getPropertyValue("--d")) { el.style.setProperty("--d", step * 60 + "ms"); }
+        el.classList.remove("rv-wait");
+        el.classList.add("rv-in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    waiting.forEach(function (el) { io.observe(el); });
+  }
+
+  // Figures count up once when they first come into view (skipped for reduced motion).
+  var counters = doc.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduce.matches && counters.length) {
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var run = function (el) {
+      var text = el.textContent;
+      var m = text.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
+      if (!m || parseFloat(m[2]) < 5) { return; }
+      var target = parseFloat(m[2]);
+      var decimals = (m[2].split(".")[1] || "").length;
+      el.style.minWidth = el.getBoundingClientRect().width + "px";
+      var start = null, duration = 800;
+      var frame = function (now) {
+        if (start === null) { start = now; }
+        var t = Math.min(1, (now - start) / duration);
+        el.textContent = m[1] + (target * ease(t)).toFixed(decimals) + m[3];
+        if (t < 1) { window.requestAnimationFrame(frame); } else { el.textContent = text; el.style.minWidth = ""; }
+      };
+      el.textContent = m[1] + (0).toFixed(decimals) + m[3];
+      window.requestAnimationFrame(frame);
+    };
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { co.unobserve(e.target); window.setTimeout(function () { run(e.target); }, 120); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    each(counters, function (el) { co.observe(el); });
+  }
+
+  // Header: solid after a few pixels, hides on scroll down, returns on any scroll up.
+  var header = doc.querySelector("[data-header]");
+  var player = doc.querySelector("[data-player]");
+  if (header) {
+    var lastY = window.scrollY, ticking = false;
+    var update = function () {
+      var y = window.scrollY, h = header.offsetHeight;
+      header.classList.toggle("is-solid", y > 8);
+      var keep = reduce.matches || header.contains(doc.activeElement) || (player && player.open);
+      if (!keep && y > h * 2 && y > lastY + 4) { header.classList.add("is-hidden"); }
+      else if (y < lastY - 6 || y <= h * 2 || keep) { header.classList.remove("is-hidden"); }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
+    update();
+  }
+
+  // Work filters. Tiles near the screen glide to their new places where View Transitions exist.
+  var grid = doc.querySelector("[data-grid]");
+  var chips = doc.querySelectorAll("[data-filter]");
+  var status = doc.querySelector("[data-filter-status]");
+  if (grid && chips.length) {
+    var apply = function (key) {
+      var count = 0;
+      each(grid.querySelectorAll(".tile"), function (tile) {
+        var show = key === "all" || tile.getAttribute("data-category") === key;
+        tile.hidden = !show;
+        if (show) { count += 1; tile.classList.remove("rv-wait"); }
+      });
+      each(chips, function (chip) { chip.setAttribute("aria-pressed", String(chip.getAttribute("data-filter") === key)); });
+      if (status) { status.textContent = String(count); }
+    };
+    each(chips, function (chip) {
+      chip.addEventListener("click", function () {
+        var key = chip.getAttribute("data-filter");
+        if (!doc.startViewTransition || reduce.matches) { apply(key); return; }
+        var named = [];
+        var vh = window.innerHeight;
+        each(grid.querySelectorAll(".tile"), function (tile, i) {
+          var r = tile.getBoundingClientRect();
+          if (named.length < 24 && r.bottom > -vh && r.top < vh * 2) { tile.style.viewTransitionName = "tile-" + i; named.push(tile); }
+        });
+        doc.documentElement.classList.add("vt-filter");
+        var vt = doc.startViewTransition(function () { apply(key); });
+        vt.finished.finally(function () {
+          doc.documentElement.classList.remove("vt-filter");
+          named.forEach(function (tile) { tile.style.viewTransitionName = ""; });
+        });
+      });
+    });
+  }
+
+  // Player. A tile is a real link to the video; with JavaScript it plays here instead.
+  if (player && typeof player.showModal === "function") {
+    var frame = player.querySelector("[data-player-frame]");
+    var lastTile = null;
+    var warmed = {};
+    var warm = function (tile) {
+      var src = tile.getAttribute("data-embed");
+      if (!src) { return; }
+      var origin;
+      try { origin = new URL(src).origin; } catch (e) { return; }
+      if (warmed[origin]) { return; }
+      warmed[origin] = true;
+      var link = doc.createElement("link");
+      link.rel = "preconnect";
+      link.href = origin;
+      doc.head.appendChild(link);
+    };
+    var open = function (tile) {
+      var src = tile.getAttribute("data-embed");
+      if (!src) { return false; }
+      frame.textContent = "";
+      var iframe = doc.createElement("iframe");
+      iframe.src = src;
+      iframe.title = (tile.getAttribute("data-client") || "") + ": " + (tile.getAttribute("data-credit") || "");
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.appendChild(iframe);
+      player.querySelector("[data-player-meta]").textContent = tile.getAttribute("data-kind") || "";
+      player.querySelector("[data-player-client]").textContent = tile.getAttribute("data-client") || "";
+      player.querySelector("[data-player-title]").textContent = tile.getAttribute("data-credit") || "";
+      player.querySelector("[data-player-source]").href = tile.href;
+      lastTile = tile;
+      player.showModal();
+      return true;
+    };
+    player.addEventListener("close", function () {
+      frame.textContent = "";
+      if (lastTile) { lastTile.focus({ preventScroll: true }); }
+    });
+    player.addEventListener("click", function (event) {
+      if (event.target === player) { player.close(); }
+    });
+    doc.addEventListener("pointerover", function (event) {
+      var tile = event.target.closest && event.target.closest(".tile[data-embed]");
+      if (tile) { warm(tile); }
+    }, { passive: true });
+    doc.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+      var target = event.target.closest ? event.target : null;
+      if (!target) { return; }
+      var tile = target.closest(".tile[data-embed]");
+      var trigger = target.closest("[data-play-for]");
+      if (trigger) { tile = doc.getElementById(trigger.getAttribute("data-play-for")); }
+      if (tile && open(tile)) { event.preventDefault(); }
+    });
+  }
+
+  // Copy the email address. "Copied" appears only after the clipboard accepts it.
+  if (navigator.clipboard && window.isSecureContext) {
+    each(doc.querySelectorAll("[data-copy]"), function (button) {
+      var label = button.querySelector("[data-copy-label]");
+      var original = label.textContent;
+      var timer;
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        navigator.clipboard.writeText(button.getAttribute("data-copy")).then(function () {
+          button.classList.add("is-copied");
+          label.textContent = button.getAttribute("data-copied");
+          window.clearTimeout(timer);
+          timer = window.setTimeout(function () {
+            button.classList.remove("is-copied");
+            label.textContent = original;
+          }, 2000);
+        }, function () {});
+      });
+    });
+  }
+})();

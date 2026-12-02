@@ -1,0 +1,67 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign c = t.about -%}
+
+<section class="wrap intro">
+  <figure class="intro-photo enter" style="--i:1">
+    <span class="lens"><img src="/assets/media/simon-piano.webp" alt="{{ c.photo_alt }}" width="1005" height="1323" fetchpriority="high"></span>
+  </figure>
+  <div class="intro-text">
+    <span class="label enter" style="--i:0">{{ c.label }}</span>
+    <h1 class="h1 enter" style="--i:0">{{ c.h1 }}</h1>
+    <div class="prose enter" style="--i:2">
+      {%- for p in c.bio %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </div>
+    <div class="actions enter" style="--i:3">
+      <a class="btn btn-accent" href="{{ t.prefix }}{{ site.data.i18n.paths.contact }}">{{ c.cta }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="does">
+  <h2 id="does" class="h2">{{ c.does }}</h2>
+  <div class="skills">
+    {%- for s in c.skills %}
+    <div class="skill" data-reveal style="--d:{{ forloop.index0 | times: 60 }}ms">
+      <h3>{{ s.name }}</h3>
+      <p>{{ s.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="credits">
+  <h2 id="credits" class="h2">{{ c.credits }}</h2>
+  <div class="table-wrap" data-reveal>
+    <table class="credits">
+      <thead><tr><th scope="col">{{ c.credits_head.project }}</th><th scope="col">{{ c.credits_head.client }}</th><th scope="col">{{ c.credits_head.format }}</th></tr></thead>
+      <tbody>
+        {%- for r in site.data.credits %}
+        <tr><td data-label="{{ c.credits_head.project }}">{{ r.project }}</td><td data-label="{{ c.credits_head.client }}">{{ r.client }}</td><td data-label="{{ c.credits_head.format }}">{{ t.kinds[r.kind] }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="clients">
+  <h2 id="clients" class="h2">{{ c.clients }}</h2>
+  <ul class="logos" data-reveal>
+    <li><img src="/assets/media/image-b15d88e4b1c5c2.webp" alt="SM Entertainment" loading="lazy"></li>
+    <li><img src="/assets/media/image-ee6a8269f77f29.webp" alt="Riot Games" loading="lazy"></li>
+    <li><img src="/assets/media/image-3975e6cf17aa73.webp" alt="Samsung" loading="lazy"></li>
+    <li><img src="/assets/media/image-68e8e1ad81e66f.webp" alt="Hi-Rez" loading="lazy"></li>
+    <li><img src="/assets/media/image-c2de5236d4fba9.webp" alt="LG" loading="lazy"></li>
+    <li><img src="/assets/media/image-2abc768a22a942.webp" alt="Hyundai" loading="lazy"></li>
+    <li><img src="/assets/media/image-b0615e1fddcc4c.webp" alt="Huawei" loading="lazy"></li>
+    <li><img src="/assets/media/image-8b3220a465b2a1.webp" alt="Harman Kardon" loading="lazy"></li>
+    <li><img src="/assets/media/image-907bba7b89cc92.webp" alt="Diageo" loading="lazy"></li>
+    <li><img src="/assets/media/image-c085c8e4e31871.webp" alt="Kakao Mobility" loading="lazy"></li>
+    <li><img src="/assets/media/image-6137c994b00055.webp" alt="YES24" loading="lazy"></li>
+    <li><img src="/assets/media/image-83c0c3b3b296b0.webp" alt="Albamon" loading="lazy"></li>
+    <li><img src="/assets/media/image-a20d0e0a79d93e.webp" alt="Samyang" loading="lazy"></li>
+    <li><img src="/assets/media/image-a2aceb57f04ddf.webp" alt="Binggrae" loading="lazy"></li>
+    <li><img src="/assets/media/image-40816d0506d60d.webp" alt="Jack Link’s" loading="lazy"></li>
+  </ul>
+</section>
