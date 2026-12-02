@@ -68,6 +68,7 @@
   <div class="section-head">
     <h2 id="all" class="h2">{{ c.all }}</h2>
     <div class="chips" role="group" aria-label="{{ c.filter_label }}" data-filters>
+      <span class="chip-ind" aria-hidden="true" data-chip-ind></span>
       {%- assign filters = 'all,artists,samsung,korea' | split: ',' -%}
       {%- for key in filters %}
       <button type="button" class="chip" data-filter="{{ key }}" aria-pressed="{% if key == 'all' %}true{% else %}false{% endif %}">{{ c.filters[key] }}</button>
@@ -78,9 +79,11 @@
   <div class="grid" data-grid>
     {%- for row in work %}
       {%- assign feat = row.featured | default: '' -%}{%- assign ser = row.series | default: '' -%}
-      {%- if feat == '' and ser == '' %}
+      {%- if ser == '' %}{% if feat == '' %}
     {% include tile.html entry=row %}
-      {%- endif %}
+      {%- else %}
+    {% include tile.html entry=row dup=true %}
+      {%- endif %}{% endif %}
     {%- endfor %}
   </div>
 </section>

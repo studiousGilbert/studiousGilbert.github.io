@@ -68,7 +68,7 @@ en:
     clients: Clients and artists
     all: All work
     filter_label: Filter work
-    filters: { all: All, artists: Artists, samsung: Samsung, korea: Korea, china: China }
+    filters: { all: All, artists: Artists, samsung: Samsung, korea: Korean brands, china: China }
     series_label: Series
     series:
       epic-tips: { title: Epic Tips, desc: "Commercials for Galaxy Z Flip5, Z Flip6, Z Fold6, and S24 Ultra", count: 5 commercials }
@@ -184,7 +184,7 @@ ko:
     clients: 클라이언트와 아티스트
     all: 전체 작업
     filter_label: 작업 분류
-    filters: { all: 전체, artists: 아티스트, samsung: 삼성, korea: 한국, china: 중국 }
+    filters: { all: 전체, artists: 아티스트, samsung: 삼성, korea: 국내 브랜드, china: 중국 }
     series_label: 시리즈
     series:
       epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5, Z Flip6, Z Fold6, S24 Ultra 광고", count: "광고 5편" }
@@ -300,7 +300,7 @@ zh:
     clients: 合作客户和艺人
     all: 全部作品
     filter_label: 筛选作品
-    filters: { all: 全部, artists: 艺人, samsung: 三星, korea: 韩国, china: 中国 }
+    filters: { all: 全部, artists: 艺人, samsung: 三星, korea: 韩国品牌, china: 中国 }
     series_label: 系列作品
     series:
       epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6 和 S24 Ultra 广告片", count: "5 支广告片" }
@@ -416,7 +416,7 @@ ja:
     clients: クライアントとアーティスト
     all: すべての作品
     filter_label: 作品を絞り込む
-    filters: { all: すべて, artists: アーティスト, samsung: サムスン, korea: 韓国, china: 中国 }
+    filters: { all: すべて, artists: アーティスト, samsung: サムスン, korea: 韓国ブランド, china: 中国 }
     series_label: シリーズ
     series:
       epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 UltraのCM", count: "CM5本" }

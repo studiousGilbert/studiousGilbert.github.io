@@ -103,38 +103,59 @@
     update();
   }
 
-  // Work filters. Tiles near the screen glide to their new places where View Transitions exist.
+  // Work filters. The pill slides to the chosen chip; tiles dip out, then rise in one after another.
+  // "All" hides featured pieces (shown above the grid); filtered views include them.
   var grid = doc.querySelector("[data-grid]");
+  var chipBox = doc.querySelector("[data-filters]");
   var chips = doc.querySelectorAll("[data-filter]");
   var status = doc.querySelector("[data-filter-status]");
+  var ind = doc.querySelector("[data-chip-ind]");
   if (grid && chips.length) {
+    var current = "all", swapTimer;
+    var place = function (instant) {
+      if (!ind) { return; }
+      var on = chipBox.querySelector('[aria-pressed="true"]');
+      if (!on) { return; }
+      if (instant) { chipBox.classList.add("is-placing"); }
+      ind.style.width = on.offsetWidth + "px";
+      ind.style.height = on.offsetHeight + "px";
+      ind.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+      if (instant) { ind.offsetWidth; chipBox.classList.remove("is-placing"); }
+    };
     var apply = function (key) {
       var count = 0;
       each(grid.querySelectorAll(".tile"), function (tile) {
-        var show = key === "all" || tile.getAttribute("data-category") === key;
+        var dup = tile.hasAttribute("data-dup");
+        var show = key === "all" ? !dup : tile.getAttribute("data-category") === key;
         tile.hidden = !show;
-        if (show) { count += 1; tile.classList.remove("rv-wait"); }
+        if (show) { count += 1; }
       });
-      each(chips, function (chip) { chip.setAttribute("aria-pressed", String(chip.getAttribute("data-filter") === key)); });
       if (status) { status.textContent = String(count); }
     };
+    var choose = function (key) {
+      if (key === current) { return; }
+      current = key;
+      each(chips, function (chip) { chip.setAttribute("aria-pressed", String(chip.getAttribute("data-filter") === key)); });
+      place(false);
+      if (reduce.matches) { apply(key); return; }
+      window.clearTimeout(swapTimer);
+      grid.classList.add("is-leaving");
+      swapTimer = window.setTimeout(function () {
+        apply(key);
+        grid.classList.remove("is-leaving");
+        var shown = grid.querySelectorAll(".tile:not([hidden])");
+        each(shown, function (tile, i) {
+          tile.classList.remove("swap-in", "rv-in", "rv-wait");
+          tile.style.setProperty("--d", Math.min(i, 8) * 45 + "ms");
+          void tile.offsetWidth;
+          tile.classList.add("swap-in");
+        });
+      }, 150);
+    };
+    if (ind) { chipBox.classList.add("has-ind"); place(true); window.addEventListener("resize", function () { place(true); }); }
+    if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(function () { place(true); }); }
     each(chips, function (chip) {
-      chip.addEventListener("click", function () {
-        var key = chip.getAttribute("data-filter");
-        if (!doc.startViewTransition || reduce.matches) { apply(key); return; }
-        var named = [];
-        var vh = window.innerHeight;
-        each(grid.querySelectorAll(".tile"), function (tile, i) {
-          var r = tile.getBoundingClientRect();
-          if (named.length < 24 && r.bottom > -vh && r.top < vh * 2) { tile.style.viewTransitionName = "tile-" + i; named.push(tile); }
-        });
-        doc.documentElement.classList.add("vt-filter");
-        var vt = doc.startViewTransition(function () { apply(key); });
-        vt.finished.finally(function () {
-          doc.documentElement.classList.remove("vt-filter");
-          named.forEach(function (tile) { tile.style.viewTransitionName = ""; });
-        });
-      });
+      chip.addEventListener("click", function () { choose(chip.getAttribute("data-filter")); });
     });
   }
 
