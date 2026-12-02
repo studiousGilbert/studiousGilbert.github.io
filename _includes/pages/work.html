@@ -61,7 +61,7 @@
 
 <section class="wrap section" aria-labelledby="clients">
   <h2 id="clients" class="label">{{ c.clients }}</h2>
-  <p class="roster" data-reveal><span class="roster-artists">{{ c.roster_artists | default: site.data.i18n.en.work.roster_artists }}</span>, {{ c.roster | default: site.data.i18n.en.work.roster }}</p>
+  <p class="roster" data-reveal><span class="roster-artists">{{ c.roster_artists | default: site.data.i18n.en.work.roster_artists }}</span>{{ c.roster_sep | default: ', ' }}{{ c.roster | default: site.data.i18n.en.work.roster }}</p>
 </section>
 
 <section class="wrap section" aria-labelledby="all">

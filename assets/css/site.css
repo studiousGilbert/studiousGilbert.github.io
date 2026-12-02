@@ -88,9 +88,9 @@ main:focus { outline: none; }
 .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 :is(:lang(ko), :lang(zh), :lang(ja)) :is(.display, .h1, .h2) { letter-spacing: 0; line-height: 1.22; }
 :is(:lang(ko), :lang(zh), :lang(ja)) :is(.label, .nav a, .chip, .btn, .tile-meta, .brand-role, .credit-list dt, .credits th) { letter-spacing: .03em; text-transform: none; }
-:lang(ko) :is(h1, h2, h3, p, .roster) { word-break: keep-all; }
-:is(:lang(zh), :lang(ja)) :is(h1, h2, h3, p) { line-break: strict; }
-:lang(ja) :is(h1, h2, h3, .band-title) { word-break: auto-phrase; }
+:lang(ko) :is(h1, h2, h3, p, .roster, .tile-info, .player-text, .credits td, dd) { word-break: keep-all; }
+:is(:lang(zh), :lang(ja)) :is(h1, h2, h3, p, .tile-info, .player-text, .credits td, dd) { line-break: strict; }
+:lang(ja) :is(h1, h2, h3, .band-title, .tile-title, .player-title) { word-break: auto-phrase; }
 /* Korean, Chinese, and Japanese characters set wider than Latin letters, so their headlines run a size smaller, as their sites usually do. */
 :is(:lang(ko), :lang(zh), :lang(ja)) .display { font-size: clamp(36px, 4.8vw, 76px); }
 

@@ -184,20 +184,53 @@ ko:
     "Hi-Rez Studios": "하이레즈 스튜디오"
     "SUHO of EXO for Diageo DRINKiQ": "디아지오 DRINKiQ × EXO 수호"
     "SUGA of BTS for Samsung Galaxy Z Fold5": "삼성전자 갤럭시 Z 폴드5 × BTS 슈가"
+    "Original Force (原力动画)": "오리지널 포스(原力动画)"
   titles:
+    "Galaxy Z Flip5 and Z Fold5: Foldable for all emotions": "갤럭시 Z 플립5·Z 폴드5: 모든 감정을 위한 폴더블"
+    "Galaxy Book4 Pro: Official Film": "갤럭시 북4 프로 공식 영상"
     "Galaxy S25 with ixi-O": "갤럭시 S25: 익시오 편"
     "For the Real Hero": "진짜가 돌아왔다"
+    "Wild Rift: Chroma Crash event cinematic": "와일드 리프트: 크로마 전파단 이벤트 시네마틱"
+    "Galaxy Z Flip5: 3-2-1 Jump!": "갤럭시 Z 플립5: 3-2-1 점프!"
+    "Galaxy Z Flip5: Wonderland anywhere": "갤럭시 Z 플립5: 어디서나 원더랜드"
+    "Galaxy Z Fold6: Circle to Search": "갤럭시 Z 폴드6: 서클 투 서치"
+    "Galaxy S23 Ultra: Quick Share": "갤럭시 S23 울트라: 퀵 쉐어"
     "My Soul Water": "멋을 마신다"
+    "Galaxy Z Flip6: Instant Slow-mo": "갤럭시 Z 플립6: 인스턴트 슬로우 모션"
+    "Galaxy S24 Ultra and Galaxy Tab S9: Quick Share": "갤럭시 S24 울트라·갤럭시 탭 S9: 퀵 쉐어"
+    "Try Galaxy Watch on your wrist": "손목 위에서 만나는 갤럭시 워치"
+    "Galaxy Z Fold5: Multitasking with SUGA": "갤럭시 Z 폴드5: 슈가의 멀티태스킹"
+    "Samsung Health: Build Healthy Habits Together": "삼성 헬스: 함께 만드는 건강한 습관"
+    "Invitation for Galaxy Unpacked January 2025": "2025년 1월 갤럭시 언팩 초대 영상"
+    "Invitation for Galaxy Unpacked January 2024": "2024년 1월 갤럭시 언팩 초대 영상"
+    "Picnic and Basket": "피크닉과 바구니"
+    "Ice Cream and Cone": "아이스크림과 콘"
+    "Amusement Park and Cotton Candy": "놀이공원과 솜사탕"
+    "Bread and Butter": "빵과 버터"
+    "Introducing Galaxy S24 FE": "갤럭시 S24 FE 소개 영상"
+    "Odyssey Ark: A New Frontier in Gaming": "오디세이 아크: 게이밍의 새로운 지평"
+    "Voices of Galaxy: Our Stories Towards a More Sustainable Future": "Voices of Galaxy: 지속 가능한 미래를 향한 우리의 이야기"
     "The one Kkutique seven creators wanted": "일곱 크리에이터가 먹고 싶어 한 단 하나의 쿠티크"
     "Reality series": "리얼리티 예능"
     "A new story for Miwon": "미원의 새로운 서사"
+    "Introducing Galaxy Ring": "갤럭시 링 소개 영상"
+    "Smart Monitor M8: Full Feature Reveal": "스마트 모니터 M8: 기능 총정리"
+    "Galaxy Watch5: Ecosystem Film": "갤럭시 워치5: 에코시스템 필름"
+    "Smart Monitor M8: Official Introduction": "스마트 모니터 M8: 공식 소개 영상"
+    "MICRO LED: A Journey to Redefine Limits": "마이크로 LED: 한계를 다시 쓰는 여정"
+    "98-inch QLED: Supersize your space": "98형 QLED: 공간을 더 크게"
+    "Welcome to the EHS village": "EHS 마을에 어서 오세요"
     "To everyone still reaching their potential": "지금도 포텐 터뜨리고 있는 알바몬들에게"
     "Every child grows up. Except one.": "아이는 모두 어른이 된다. 한 아이만 빼고."
+    "A Colorful Winter Spectacle 2024": "2024 컬러풀 윈터 스펙터클"
     "Street Dancing Car": "스트릿 댄싱카"
     "Father and Daughter": "아빠와 딸 편"
-    "Wild Rift: Chroma Crash event cinematic": "와일드 리프트: Chroma Crash 이벤트 시네마틱"
-    "Wild Rift: Chroma Crash": "와일드 리프트: Chroma Crash"
+    "With experts impressed by our TVs, it’s now your turn": "전문가도 감탄한 TV, 이제 당신 차례입니다"
+    "Light follows sound": "빛은 소리를 따라"
+    "Smart technology with warmth": "온기를 담은 스마트 기술"
     "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "범인수선전(凡人修仙传)"
+    "Multitasking with SUGA": "슈가의 멀티태스킹"
+    "Wild Rift: Chroma Crash": "와일드 리프트: 크로마 전파단"
     "AITO M7 launch": "AITO M7 론칭"
   band:
     title: 아티스트, 캠페인, 게임 작업 의뢰를 받고 있습니다.
@@ -225,15 +258,16 @@ ko:
         - { n: "9.4", label: "2025년 애니메이션 시리즈 중 더우반 최고 평점" }
     selected: 대표 작업
     clients: 클라이언트·아티스트
-    roster_artists: BTS 슈가, EXO 수호, 츄
-    roster: 삼성전자, 라이엇 게임즈, SM엔터테인먼트, 디아지오, LG, 현대모비스, 화웨이, 하이레즈 스튜디오, 하만카돈, 카카오모빌리티, 예스24, 알바몬, 삼양식품, 빙그레, 잭링크스, 쏘카, AITO
+    roster_artists: "BTS 슈가, EXO 수호, 츄"
+    roster_sep: ", "
+    roster: "삼성전자, 라이엇 게임즈, SM엔터테인먼트, 디아지오, LG, 현대모비스, 화웨이, 하이레즈 스튜디오, 하만카돈, 카카오모빌리티, 예스24, 알바몬, 삼양식품, 빙그레, 잭링크스, 쏘카, AITO"
     all: 전체 작업
     filter_label: 작업 분류
     filters: { all: 전체, artists: 아티스트, samsung: 삼성, korea: 국내 브랜드, china: 중국 }
     series_label: 시리즈
     series:
       epic-tips: { title: Epic Tips, desc: "갤럭시 Z 플립5, Z 플립6, Z 폴드6, S24 울트라, 탭 S9 기능 소개", count: "광고 5편" }
-      dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket, Ice Cream and Cone, Bread and Butter, Amusement Park and Cotton Candy", count: "광고 4편" }
+      dynamic-duo: { title: Dynamic Duo, desc: "피크닉과 바구니, 아이스크림과 콘, 빵과 버터, 놀이공원과 솜사탕", count: "광고 4편" }
       unpacked: { title: "갤럭시 언팩 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
       aito: { title: AITO M7, desc: "중국 시장 론칭 캠페인", count: 광고 2편 }
   games:
@@ -322,8 +356,68 @@ zh:
     animated-series: 动画
   # names and titles: client, studio, and work names as written for this language, keyed by the English in
   # videos.csv, credits.yml, and games.yml. Anything not listed shows in English.
+  names:
+    "Samsung": "三星"
+    "SUHO of EXO for Diageo": "帝亚吉欧 × EXO SUHO"
+    "Riot Games": "拳头游戏"
+    "Arisu, Seoul tap water": "首尔自来水“阿利水”"
+    "SUGA of BTS for Samsung": "三星 × BTS SUGA"
+    "Samyang Foods": "三养食品"
+    "Korean television": "韩国电视台"
+    "Daesang Miwon with Kim Ji-seok": "大象 味元 × 金志锡"
+    "Albamon with Chuu": "Albamon × Chuu"
+    "Hyundai Mobis with Park Myung-soo": "现代摩比斯 × 朴明秀"
+    "AITO M7": "问界 M7"
+    "AITO": "问界"
+    "SUHO of EXO for Diageo DRINKiQ": "帝亚吉欧 DRINKiQ × EXO SUHO"
+    "SUGA of BTS for Samsung Galaxy Z Fold5": "三星 Galaxy Z Fold5 × BTS SUGA"
+    "Original Force (原力动画)": "原力动画"
   titles:
+    "Galaxy Z Flip5 and Z Fold5: Foldable for all emotions": "Galaxy Z Flip5 与 Z Fold5：为每一种心情而折"
+    "Galaxy Book4 Pro: Official Film": "Galaxy Book4 Pro 官方宣传片"
+    "Galaxy S25 with ixi-O": "Galaxy S25 × ixi-O"
+    "For the Real Hero": "致真正的英雄"
+    "Wild Rift: Chroma Crash event cinematic": "《英雄联盟手游》Chroma Crash 活动 CG"
+    "Galaxy Z Flip5: 3-2-1 Jump!": "Galaxy Z Flip5：3-2-1 起跳！"
+    "Galaxy Z Flip5: Wonderland anywhere": "Galaxy Z Flip5：随处都是奇境"
+    "Galaxy Z Fold6: Circle to Search": "Galaxy Z Fold6：即圈即搜"
+    "Galaxy S23 Ultra: Quick Share": "Galaxy S23 Ultra：快速分享"
+    "Galaxy Z Flip6: Instant Slow-mo": "Galaxy Z Flip6：即时慢动作"
+    "Galaxy S24 Ultra and Galaxy Tab S9: Quick Share": "Galaxy S24 Ultra 与 Galaxy Tab S9：快速分享"
+    "Try Galaxy Watch on your wrist": "把 Galaxy Watch 戴上手腕"
+    "Galaxy Z Fold5: Multitasking with SUGA": "Galaxy Z Fold5：和 SUGA 一起玩转多任务"
+    "Samsung Health: Build Healthy Habits Together": "三星健康：一起养成健康习惯"
+    "Invitation for Galaxy Unpacked January 2025": "2025 年 1 月 Galaxy Unpacked 邀请函"
+    "Invitation for Galaxy Unpacked January 2024": "2024 年 1 月 Galaxy Unpacked 邀请函"
+    "Picnic and Basket": "野餐与野餐篮"
+    "Ice Cream and Cone": "冰淇淋与甜筒"
+    "Amusement Park and Cotton Candy": "游乐园与棉花糖"
+    "Bread and Butter": "面包与黄油"
+    "Introducing Galaxy S24 FE": "Galaxy S24 FE 产品介绍"
+    "Odyssey Ark: A New Frontier in Gaming": "Odyssey Ark：开启电竞新境界"
+    "Voices of Galaxy: Our Stories Towards a More Sustainable Future": "Voices of Galaxy：我们迈向可持续未来的故事"
+    "The one Kkutique seven creators wanted": "七位创作者都想吃的那一款 Kkutique"
+    "Reality series": "真人秀"
+    "A new story for Miwon": "味元的新故事"
+    "Introducing Galaxy Ring": "Galaxy Ring 产品介绍"
+    "Smart Monitor M8: Full Feature Reveal": "Smart Monitor M8：功能全解析"
+    "Galaxy Watch5: Ecosystem Film": "Galaxy Watch5：生态互联篇"
+    "Smart Monitor M8: Official Introduction": "Smart Monitor M8：官方介绍"
+    "MICRO LED: A Journey to Redefine Limits": "MICRO LED：重新定义极限之旅"
+    "98-inch QLED: Supersize your space": "98 英寸 QLED：放大你的空间"
+    "Welcome to the EHS village": "欢迎来到 EHS 村"
+    "To everyone still reaching their potential": "致每一位正在发光发热的打工人"
+    "Every child grows up. Except one.": "所有的孩子都会长大，只有一个例外。"
+    "A Colorful Winter Spectacle 2024": "2024 缤纷冬日盛景"
+    "Street Dancing Car": "会跳街舞的汽车"
+    "Father and Daughter": "父女篇"
+    "With experts impressed by our TVs, it’s now your turn": "专家都赞叹的电视，现在轮到你了"
+    "Light follows sound": "光随声动，律随心动"
+    "Smart technology with warmth": "让智能科技更有“温度”"
     "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "Fánrén Xiūxiān Zhuàn (凡人修仙传)"
+    "Multitasking with SUGA": "和 SUGA 一起玩转多任务"
+    "Wild Rift: Chroma Crash": "《英雄联盟手游》Chroma Crash"
+    "AITO M7 launch": "问界 M7 上市"
   band:
     title: 目前承接少量艺人、广告和游戏音乐项目。
     text: 欢迎直接发邮件给我，中文、韩语、英语均可沟通。
@@ -350,13 +444,16 @@ zh:
         - { n: "9.4", label: "豆瓣评分，2025 年最高分动画剧集" }
     selected: 精选作品
     clients: 合作品牌与艺人
+    roster_artists: "BTS SUGA、EXO SUHO、Chuu"
+    roster_sep: "、"
+    roster: "三星、拳头游戏、SM 娱乐、帝亚吉欧、LG、现代摩比斯、华为、Hi-Rez、哈曼卡顿、Kakao Mobility、YES24、Albamon、三养食品、宾格瑞、Jack Link’s、SOCAR、问界"
     all: 全部作品
     filter_label: 筛选作品
     filters: { all: 全部, artists: 艺人, samsung: 三星, korea: 韩国品牌, china: 中国 }
     series_label: 系列作品
     series:
       epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 Ultra 与 Tab S9 功能小技巧", count: "5 支广告片" }
-      dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket、Ice Cream and Cone、Bread and Butter、Amusement Park and Cotton Candy", count: "4 支广告片" }
+      dynamic-duo: { title: Dynamic Duo, desc: "野餐与野餐篮、冰淇淋与甜筒、面包与黄油、游乐园与棉花糖", count: "4 支广告片" }
       unpacked: { title: "Galaxy Unpacked 预告片", desc: "2024 年 1 月与 2025 年 1 月新品发布会邀请函", count: "2 支预告片" }
       aito: { title: 问界 M7, desc: "新车上市推广", count: 2 支广告片 }
   games:
@@ -443,6 +540,70 @@ ja:
     game-music: ゲーム音楽
     game-soundtrack: ゲームサウンドトラック
     animated-series: アニメシリーズ
+  # names and titles: client, studio, and work names as written for this language, keyed by the English in
+  # videos.csv, credits.yml, and games.yml. Anything not listed shows in English.
+  names:
+    "Samsung": "サムスン"
+    "SUHO of EXO for Diageo": "ディアジオ × EXOのSUHO"
+    "Riot Games": "ライアットゲームズ"
+    "Arisu, Seoul tap water": "ソウル市の水道水「アリス」"
+    "SUGA of BTS for Samsung": "サムスン × BTSのSUGA"
+    "Samyang Foods": "三養食品"
+    "Korean television": "韓国のテレビ局"
+    "Daesang Miwon with Kim Ji-seok": "大象ミウォン × キム・ジソク"
+    "Albamon with Chuu": "アルバモン × CHUU"
+    "Hyundai Mobis with Park Myung-soo": "現代モービス × パク・ミョンス"
+    "SUHO of EXO for Diageo DRINKiQ": "ディアジオ DRINKiQ × EXOのSUHO"
+    "SUGA of BTS for Samsung Galaxy Z Fold5": "サムスン Galaxy Z Fold5 × BTSのSUGA"
+    "LG U+": "LGユープラス"
+    "Jack Link’s": "ジャックリンクス"
+    "Original Force (原力动画)": "Original Force（原力動画）"
+  titles:
+    "Galaxy Z Flip5 and Z Fold5: Foldable for all emotions": "Galaxy Z Flip5／Z Fold5：あらゆる感情に、フォルダブルを"
+    "Galaxy Book4 Pro: Official Film": "Galaxy Book4 Pro 公式フィルム"
+    "Galaxy S25 with ixi-O": "Galaxy S25「ixi-O」篇"
+    "For the Real Hero": "本物のヒーローへ"
+    "Wild Rift: Chroma Crash event cinematic": "ワイルドリフト「Chroma Crash」イベントシネマティック"
+    "Galaxy Z Flip5: 3-2-1 Jump!": "Galaxy Z Flip5：3、2、1、ジャンプ！"
+    "Galaxy Z Flip5: Wonderland anywhere": "Galaxy Z Flip5：どこでもワンダーランド"
+    "Galaxy Z Fold6: Circle to Search": "Galaxy Z Fold6：かこって検索"
+    "Galaxy S23 Ultra: Quick Share": "Galaxy S23 Ultra：Quick Share"
+    "Galaxy Z Flip6: Instant Slow-mo": "Galaxy Z Flip6：インスタントスローモーション"
+    "Galaxy S24 Ultra and Galaxy Tab S9: Quick Share": "Galaxy S24 Ultra／Galaxy Tab S9：Quick Share"
+    "Try Galaxy Watch on your wrist": "Galaxy Watchを、その手首に"
+    "Galaxy Z Fold5: Multitasking with SUGA": "Galaxy Z Fold5：SUGAとマルチタスク"
+    "Samsung Health: Build Healthy Habits Together": "Samsung Health：いっしょに、健康習慣を"
+    "Invitation for Galaxy Unpacked January 2025": "Galaxy Unpacked 2025年1月 招待映像"
+    "Invitation for Galaxy Unpacked January 2024": "Galaxy Unpacked 2024年1月 招待映像"
+    "Picnic and Basket": "ピクニックとバスケット"
+    "Ice Cream and Cone": "アイスクリームとコーン"
+    "Amusement Park and Cotton Candy": "遊園地と綿あめ"
+    "Bread and Butter": "パンとバター"
+    "Introducing Galaxy S24 FE": "Galaxy S24 FE 紹介映像"
+    "Odyssey Ark: A New Frontier in Gaming": "Odyssey Ark：ゲーミングの新境地"
+    "Voices of Galaxy: Our Stories Towards a More Sustainable Future": "Voices of Galaxy：持続可能な未来へ、私たちの物語"
+    "The one Kkutique seven creators wanted": "7人のクリエイターが食べたかった、ただひとつのクティク"
+    "Reality series": "リアリティ番組"
+    "A new story for Miwon": "ミウォンの新しい物語"
+    "Introducing Galaxy Ring": "Galaxy Ring 紹介映像"
+    "Smart Monitor M8: Full Feature Reveal": "Smart Monitor M8：全機能紹介"
+    "Galaxy Watch5: Ecosystem Film": "Galaxy Watch5：エコシステムフィルム"
+    "Smart Monitor M8: Official Introduction": "Smart Monitor M8：公式紹介映像"
+    "MICRO LED: A Journey to Redefine Limits": "MICRO LED：限界を塗り替える旅"
+    "98-inch QLED: Supersize your space": "98インチQLED：空間を、もっと大きく"
+    "Welcome to the EHS village": "EHSビレッジへようこそ"
+    "To everyone still reaching their potential": "今もポテンシャルを爆発させているアルバモンたちへ"
+    "Every child grows up. Except one.": "子どもはみんな大人になる。ひとりを除いて。"
+    "A Colorful Winter Spectacle 2024": "2024 カラフル・ウィンター・スペクタクル"
+    "Street Dancing Car": "ストリート・ダンシングカー"
+    "Father and Daughter": "「父と娘」篇"
+    "With experts impressed by our TVs, it’s now your turn": "専門家もうなったテレビを、次はあなたに"
+    "Light follows sound": "光は、音とともに"
+    "Smart technology with warmth": "ぬくもりのあるスマートテクノロジー"
+    "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "凡人修仙伝"
+    "Multitasking with SUGA": "SUGAとマルチタスク"
+    "Wild Rift: Chroma Crash": "ワイルドリフト「Chroma Crash」"
+    "AITO M7 launch": "AITO M7 ローンチ"
   band:
     title: アーティスト作品、広告キャンペーン、ゲームのご依頼を、スケジュールの許す範囲でお受けしています。
     text: ご連絡はメールでお気軽にどうぞ。やり取りは韓国語・中国語・英語で承ります。
@@ -469,13 +630,16 @@ ja:
         - { n: "9.4", label: "豆瓣（Douban）スコア。2025年のアニメシリーズで最高評価" }
     selected: 主な作品
     clients: 主なクライアント・アーティスト
+    roster_artists: "BTSのSUGA、EXOのSUHO、CHUU"
+    roster_sep: "、"
+    roster: "サムスン、ライアットゲームズ、SMエンタテインメント、ディアジオ、LG、現代モービス、ファーウェイ、Hi-Rez、ハーマンカードン、カカオモビリティ、YES24、アルバモン、三養食品、ビングレ、ジャックリンクス、SOCAR、AITO"
     all: 作品一覧
     filter_label: 作品を絞り込む
     filters: { all: すべて, artists: アーティスト, samsung: サムスン, korea: 韓国ブランド, china: 中国 }
     series_label: シリーズ
     series:
       epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5、Z Flip6、Z Fold6、S24 Ultra、Tab S9の機能紹介", count: "CM5本" }
-      dynamic-duo: { title: Dynamic Duo, desc: "「Picnic and Basket」「Ice Cream and Cone」「Bread and Butter」「Amusement Park and Cotton Candy」", count: "CM4本" }
+      dynamic-duo: { title: Dynamic Duo, desc: "「ピクニックとバスケット」「アイスクリームとコーン」「パンとバター」「遊園地と綿あめ」", count: "CM4本" }
       unpacked: { title: "Galaxy Unpackedトレーラー", desc: "2024年1月・2025年1月開催の新製品発表会の招待映像", count: "トレーラー2本" }
       aito: { title: AITO M7, desc: "中国市場向けのローンチキャンペーン", count: CM2本 }
   games:
