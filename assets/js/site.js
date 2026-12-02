@@ -173,7 +173,8 @@
     var track = player.querySelector('[data-pui="seek"]');
     var toggleBtn = bar.querySelector('[data-pui="toggle"]');
     var muteBtn = bar.querySelector('[data-pui="mute"]');
-    var lastTile = null, yt = null, idleTimer, revealTimer;
+    var lastTile = null, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
+    var WARM_MS = 3200;
     var st = { playing: false, cur: 0, dur: 0, muted: false };
 
     // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
@@ -235,6 +236,21 @@
     var togglePlay = function () { if (st.playing) { cmd("pauseVideo"); st.playing = false; } else { cmd("playVideo"); st.playing = true; } render(); wake(); };
     var seekBy = function (d) { st.cur = Math.max(0, Math.min(st.dur || 0, st.cur + d)); cmd("seekTo", [st.cur, true]); render(); wake(); };
 
+    // YouTube draws a pause icon over the first seconds after playback starts or seeks. The video
+    // plays muted at quarter speed behind the still until that icon has gone, then returns to normal
+    // speed with sound, under a second in. Seeking back to 0:00 would bring the icon back.
+    var finishWarm = function () {
+      window.clearTimeout(warmTimer);
+      window.clearTimeout(revealTimer);
+      if (warming) {
+        warming = false;
+        cmd("setPlaybackRate", [1]);
+        cmd("unMute");
+        cmd("playVideo");
+        st.muted = false; st.playing = true;
+      }
+      window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, 300);
+    };
     var open = function (tile) {
       var src = tile.getAttribute("data-embed");
       if (!src) { return false; }
@@ -249,10 +265,20 @@
       stage.parentNode.classList.toggle("is-vertical", vertical);
       bar.hidden = !custom;
       st = { playing: true, cur: 0, dur: 0, muted: false };
+      warming = custom;
+      window.clearTimeout(warmTimer);
+      warmTimer = null;
       var still = tile.querySelector(".tile-media img");
       var poster = doc.createElement("div");
       poster.className = "player-poster";
-      if (still) { var pimg = doc.createElement("img"); pimg.src = still.currentSrc || still.src; pimg.alt = ""; poster.appendChild(pimg); }
+      if (still) {
+        var pimg = doc.createElement("img");
+        // Bilibili's image host refuses requests that carry another site's referrer.
+        if (still.referrerPolicy) { pimg.referrerPolicy = still.referrerPolicy; }
+        pimg.src = still.currentSrc || still.src;
+        pimg.alt = "";
+        poster.appendChild(pimg);
+      }
       var iframe = doc.createElement("iframe");
       if (custom) { src += "&origin=" + encodeURIComponent(location.origin); }
       iframe.src = src;
@@ -270,7 +296,7 @@
         });
       }
       window.clearTimeout(revealTimer);
-      revealTimer = window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, custom ? 6000 : 1600);
+      revealTimer = window.setTimeout(function () { finishWarm(); }, custom ? 9000 : 1600);
       blocked.hidden = true;
       reachable(provider).then(function (ok) {
         if (ok || !player.open || lastTile !== tile) { return; }
@@ -283,14 +309,17 @@
       player.querySelector("[data-player-meta]").textContent = tile.getAttribute("data-kind") || "";
       player.querySelector("[data-player-client]").textContent = tile.getAttribute("data-client") || "";
       player.querySelector("[data-player-title]").textContent = tile.getAttribute("data-credit") || "";
-      player.querySelector("[data-player-source]").href = tile.href;
+      var srcLink = player.querySelector("[data-player-source]");
       var srcLabel = player.querySelector("[data-player-source-label]");
+      srcLink.href = tile.href;
       srcLabel.textContent = (srcLabel.getAttribute("data-template") || "").replace("%s", provider || "");
+      srcLink.title = srcLabel.textContent;
       lastTile = tile;
       render();
       player.showModal();
-      // Focus the dialog, not the video: a focused YouTube frame shows its own controls.
-      if (custom) { player.focus({ preventScroll: true }); }
+      // Focus the dialog, not the video: a focused YouTube frame shows its own controls, and a
+      // focused Vimeo or Bilibili frame swallows Escape.
+      player.focus({ preventScroll: true });
       return true;
     };
 
@@ -301,16 +330,19 @@
       if (!data) { return; }
       var info = data.info || {};
       var state = data.event === "onStateChange" ? data.info : info.playerState;
-      if (typeof info.currentTime === "number") { st.cur = info.currentTime; }
       if (typeof info.duration === "number" && info.duration > 0) { st.dur = info.duration; }
-      if (typeof info.muted === "boolean") { st.muted = info.muted; }
-      if (state === 1) {
-        st.playing = true;
-        if (!frame.classList.contains("is-playing")) {
-          window.clearTimeout(revealTimer);
-          window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, 120);
+      if (warming) {
+        // The muted warm-up is running behind the still: start its clock once playback begins.
+        if (state === 1 && !warmTimer) {
+          cmd("setPlaybackRate", [0.25]);
+          warmTimer = window.setTimeout(finishWarm, WARM_MS);
         }
-      } else if (state === 2 || state === 0) { st.playing = false; stage.classList.add("ui-on"); }
+        return;
+      }
+      if (typeof info.currentTime === "number") { st.cur = info.currentTime; }
+      if (typeof info.muted === "boolean") { st.muted = info.muted; }
+      if (state === 1) { st.playing = true; }
+      else if (state === 2 || state === 0) { st.playing = false; stage.classList.add("ui-on"); }
       render();
     });
 
@@ -342,6 +374,7 @@
     player.addEventListener("close", function () {
       window.clearTimeout(revealTimer);
       window.clearTimeout(idleTimer);
+      window.clearTimeout(warmTimer); warmTimer = null; warming = false;
       if (doc.fullscreenElement) { doc.exitFullscreen(); }
       frame.classList.remove("is-playing");
       stage.classList.remove("is-custom", "is-paused", "is-muted", "ui-on", "ui-idle");

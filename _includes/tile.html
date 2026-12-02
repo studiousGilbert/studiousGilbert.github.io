@@ -81,7 +81,7 @@
     {%- if host == 'www.youtube-nocookie.com' -%}
       {%- assign youtube_host = host -%}
     {%- endif -%}
-    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=0&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1' -%}
+    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=0&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1&mute=1' -%}
   {%- endif -%}
 {%- elsif provider == 'Bilibili' -%}
   {%- assign id_prefix = video_id | slice: 0, 2 -%}
@@ -92,7 +92,7 @@
     {%- if part_number < 1 or canonical_part != part -%}
       {%- assign part = '1' -%}
     {%- endif -%}
-    {%- assign embed_url = 'https://player.bilibili.com/player.html?bvid=' | append: video_id | append: '&p=' | append: part | append: '&autoplay=0' -%}
+    {%- assign embed_url = 'https://player.bilibili.com/player.html?bvid=' | append: video_id | append: '&p=' | append: part | append: '&danmaku=0&high_quality=1&autoplay=0' -%}
     {%- assign cid_number = cid | plus: 0 -%}
     {%- assign canonical_cid = cid_number | append: '' -%}
     {%- if cid_number > 0 and canonical_cid == cid -%}
@@ -103,7 +103,7 @@
   {%- assign numeric_id = video_id | plus: 0 -%}
   {%- assign canonical_id = numeric_id | append: '' -%}
   {%- if numeric_id > 0 and canonical_id == video_id -%}
-    {%- assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?autopause=0&loop=0&muted=0&title=1&portrait=1&byline=1' -%}
+    {%- assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?autopause=0&loop=0&muted=0&title=0&portrait=0&byline=0&dnt=1' -%}
   {%- endif -%}
 {%- endif -%}
 

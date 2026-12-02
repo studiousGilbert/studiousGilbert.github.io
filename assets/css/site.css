@@ -342,6 +342,7 @@ main:focus { outline: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .player-stage.is-custom .player-frame iframe { pointer-events: none; }
 .player-poster { z-index: 4; }
+.player-stage { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pui-hit { display: none; position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
 .player-stage.is-custom .pui-hit { display: block; }
 .player-stage.is-custom.ui-idle .pui-hit { cursor: none; }
@@ -370,16 +371,16 @@ main:focus { outline: none; }
 .player-close { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--rule-strong); border-radius: 50%; background: rgba(12, 12, 13, .6); color: var(--ink); cursor: pointer; transition: border-color var(--t16) linear; }
 .player-close:hover { border-color: var(--ink); }
 html:has(.player[open]) { overflow: hidden; }
+/* A quiet icon beside the close button opens the original on its platform; its name is the tooltip. */
 .player-source {
-  position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); z-index: 5;
-  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
-  border: 1px solid var(--rule-strong); border-radius: 999px; background: rgba(12, 12, 13, .6);
-  font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--soft); text-decoration: none;
-  transition: color var(--t16) linear, border-color var(--t16) linear;
+  position: fixed; top: max(16px, env(safe-area-inset-top)); right: calc(max(16px, env(safe-area-inset-right)) + 56px); z-index: 5;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  color: rgba(243, 241, 236, .45); text-decoration: none;
+  transition: color var(--t16) linear, background-color var(--t16) linear;
 }
-.player-source:hover { color: var(--ink); border-color: var(--ink); }
-.player-source svg { transition: transform var(--t8) var(--settle); }
-.player-source:hover svg { transform: translate(2px, -2px); }
+.player-source:hover, .player-source:focus-visible { color: var(--ink); background: rgba(243, 241, 236, .08); }
+.player-source .arrow { transition: transform var(--t8) var(--settle); }
+.player-source:hover .arrow { transform: translate(1px, -1px); }
 /* YouTube: the player is taller than the window, so YouTube's title and "More videos" overlays
    land in its letterbox bands, outside the visible frame. The video itself is never cropped. */
 .player-stage.is-custom .player-frame iframe { top: -18%; height: 136%; }
@@ -393,7 +394,7 @@ html:has(.player[open]) { overflow: hidden; }
   .player-inner.is-vertical .player-stage { height: min(calc(100svh - 220px), 720px); }
   .player-inner.is-vertical .player-credit { max-width: none; align-self: stretch; }
 }
-.player-blocked { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--panel); border-radius: 2px; }
+.player-blocked { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--panel); border-radius: 2px; -webkit-user-select: text; user-select: text; }
 .player-blocked[hidden] { display: none; }
 .player-blocked-title { font: 600 clamp(20px, 2.4vw, 30px)/1.25 var(--serif); text-wrap: balance; }
 .player-blocked-text { max-width: 30em; font-size: 16px; color: var(--soft); }
