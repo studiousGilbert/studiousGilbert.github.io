@@ -160,10 +160,22 @@
   }
 
   // Player. A tile is a real link to the video; with JavaScript it plays here instead.
+  // YouTube plays without its own controls (they cover the first seconds of every embed), under
+  // the site's own control bar, which stays out of sight until the mouse moves or the video pauses.
   if (player && typeof player.showModal === "function") {
+    var stage = player.querySelector(".player-stage");
     var frame = player.querySelector("[data-player-frame]");
     var blocked = player.querySelector("[data-player-blocked]");
     var blockedTitle = player.querySelector("[data-blocked-title]");
+    var bar = player.querySelector("[data-pui-bar]");
+    var timeEl = player.querySelector("[data-pui-time]");
+    var fill = player.querySelector("[data-pui-fill]");
+    var track = player.querySelector('[data-pui="seek"]');
+    var toggleBtn = bar.querySelector('[data-pui="toggle"]');
+    var muteBtn = bar.querySelector('[data-pui="mute"]');
+    var lastTile = null, yt = null, idleTimer, revealTimer;
+    var st = { playing: false, cur: 0, dur: 0, muted: false };
+
     // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
     // tells us whether the platform is reachable; if not, the player shows a note and Simon's email.
     var probeUrls = { YouTube: "https://www.youtube.com/favicon.ico", Vimeo: "https://vimeo.com/favicon.ico" };
@@ -182,7 +194,6 @@
       }
       return probes[provider];
     };
-    var lastTile = null;
     var warmed = {};
     var warm = function (tile) {
       var src = tile.getAttribute("data-embed");
@@ -197,22 +208,75 @@
       link.href = origin;
       doc.head.appendChild(link);
     };
+
+    var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
+    var render = function () {
+      stage.classList.toggle("is-paused", !st.playing && frame.classList.contains("is-playing"));
+      stage.classList.toggle("is-muted", st.muted);
+      timeEl.textContent = fmt(st.cur) + " / " + fmt(st.dur);
+      var pct = st.dur ? Math.min(100, st.cur / st.dur * 100) : 0;
+      fill.style.width = pct + "%";
+      track.setAttribute("aria-valuenow", String(Math.round(pct)));
+      toggleBtn.setAttribute("aria-label", bar.getAttribute(st.playing ? "data-l-pause" : "data-l-play"));
+      muteBtn.setAttribute("aria-label", bar.getAttribute(st.muted ? "data-l-unmute" : "data-l-mute"));
+    };
+    var cmd = function (func, args) {
+      if (yt && yt.contentWindow) { yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); }
+    };
+    var wake = function () {
+      if (!yt) { return; }
+      stage.classList.add("ui-on");
+      stage.classList.remove("ui-idle");
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(function () {
+        if (st.playing && !bar.contains(doc.activeElement)) { stage.classList.remove("ui-on"); stage.classList.add("ui-idle"); }
+      }, 2200);
+    };
+    var togglePlay = function () { if (st.playing) { cmd("pauseVideo"); st.playing = false; } else { cmd("playVideo"); st.playing = true; } render(); wake(); };
+    var seekBy = function (d) { st.cur = Math.max(0, Math.min(st.dur || 0, st.cur + d)); cmd("seekTo", [st.cur, true]); render(); wake(); };
+
     var open = function (tile) {
       var src = tile.getAttribute("data-embed");
       if (!src) { return false; }
+      var provider = tile.getAttribute("data-provider");
+      var custom = provider === "YouTube";
       frame.textContent = "";
+      frame.classList.remove("is-playing");
+      stage.classList.remove("is-paused", "is-muted", "ui-on", "ui-idle");
+      stage.classList.toggle("is-custom", custom);
+      var vertical = tile.hasAttribute("data-vertical");
+      stage.classList.toggle("is-vertical", vertical);
+      stage.parentNode.classList.toggle("is-vertical", vertical);
+      bar.hidden = !custom;
+      st = { playing: true, cur: 0, dur: 0, muted: false };
+      var still = tile.querySelector(".tile-media img");
+      var poster = doc.createElement("div");
+      poster.className = "player-poster";
+      if (still) { var pimg = doc.createElement("img"); pimg.src = still.currentSrc || still.src; pimg.alt = ""; poster.appendChild(pimg); }
       var iframe = doc.createElement("iframe");
+      if (custom) { src += "&origin=" + encodeURIComponent(location.origin); }
       iframe.src = src;
       iframe.title = (tile.getAttribute("data-client") || "") + ": " + (tile.getAttribute("data-credit") || "");
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      if (custom) { iframe.tabIndex = -1; }
       frame.appendChild(iframe);
+      frame.appendChild(poster);
+      yt = custom ? iframe : null;
+      if (custom) {
+        iframe.addEventListener("load", function () {
+          try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {}
+        });
+      }
+      window.clearTimeout(revealTimer);
+      revealTimer = window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, custom ? 6000 : 1600);
       blocked.hidden = true;
-      var provider = tile.getAttribute("data-provider");
       reachable(provider).then(function (ok) {
         if (ok || !player.open || lastTile !== tile) { return; }
         frame.textContent = "";
+        bar.hidden = true;
+        stage.classList.remove("is-custom", "is-paused");
         blockedTitle.textContent = (blockedTitle.getAttribute("data-template") || "").replace("%s", provider);
         blocked.hidden = false;
       });
@@ -220,12 +284,69 @@
       player.querySelector("[data-player-client]").textContent = tile.getAttribute("data-client") || "";
       player.querySelector("[data-player-title]").textContent = tile.getAttribute("data-credit") || "";
       player.querySelector("[data-player-source]").href = tile.href;
+      var srcLabel = player.querySelector("[data-player-source-label]");
+      srcLabel.textContent = (srcLabel.getAttribute("data-template") || "").replace("%s", provider || "");
       lastTile = tile;
+      render();
       player.showModal();
+      // Focus the dialog, not the video: a focused YouTube frame shows its own controls.
+      if (custom) { player.focus({ preventScroll: true }); }
       return true;
     };
+
+    window.addEventListener("message", function (event) {
+      if (!yt || event.source !== yt.contentWindow) { return; }
+      var data;
+      try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (e) { return; }
+      if (!data) { return; }
+      var info = data.info || {};
+      var state = data.event === "onStateChange" ? data.info : info.playerState;
+      if (typeof info.currentTime === "number") { st.cur = info.currentTime; }
+      if (typeof info.duration === "number" && info.duration > 0) { st.dur = info.duration; }
+      if (typeof info.muted === "boolean") { st.muted = info.muted; }
+      if (state === 1) {
+        st.playing = true;
+        if (!frame.classList.contains("is-playing")) {
+          window.clearTimeout(revealTimer);
+          window.setTimeout(function () { frame.classList.add("is-playing"); render(); }, 120);
+        }
+      } else if (state === 2 || state === 0) { st.playing = false; stage.classList.add("ui-on"); }
+      render();
+    });
+
+    stage.addEventListener("pointermove", wake);
+    stage.addEventListener("click", function (event) {
+      var b = event.target.closest && event.target.closest("[data-pui]");
+      if (!b || !yt) { return; }
+      var act = b.getAttribute("data-pui");
+      if (act === "toggle") { togglePlay(); }
+      else if (act === "mute") { cmd(st.muted ? "unMute" : "mute"); st.muted = !st.muted; render(); wake(); }
+      else if (act === "full") {
+        if (doc.fullscreenElement) { doc.exitFullscreen(); } else if (stage.requestFullscreen) { stage.requestFullscreen(); }
+        wake();
+      } else if (act === "seek") {
+        var r = track.getBoundingClientRect();
+        if (st.dur) { st.cur = Math.max(0, Math.min(1, (event.clientX - r.left) / r.width)) * st.dur; cmd("seekTo", [st.cur, true]); render(); wake(); }
+      }
+    });
+    player.addEventListener("keydown", function (event) {
+      if (!yt || event.altKey || event.ctrlKey || event.metaKey) { return; }
+      var k = event.key, onButton = event.target.closest && event.target.closest("button, a");
+      if ((k === " " && !onButton) || k === "k" || k === "K") { event.preventDefault(); togglePlay(); }
+      else if (k === "m" || k === "M") { cmd(st.muted ? "unMute" : "mute"); st.muted = !st.muted; render(); wake(); }
+      else if (k === "f" || k === "F") { if (doc.fullscreenElement) { doc.exitFullscreen(); } else if (stage.requestFullscreen) { stage.requestFullscreen(); } }
+      else if (k === "ArrowRight") { event.preventDefault(); seekBy(5); }
+      else if (k === "ArrowLeft") { event.preventDefault(); seekBy(-5); }
+    });
+
     player.addEventListener("close", function () {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(idleTimer);
+      if (doc.fullscreenElement) { doc.exitFullscreen(); }
+      frame.classList.remove("is-playing");
+      stage.classList.remove("is-custom", "is-paused", "is-muted", "ui-on", "ui-idle");
       frame.textContent = "";
+      yt = null;
       if (lastTile) { lastTile.focus({ preventScroll: true }); }
     });
     player.addEventListener("click", function (event) {
@@ -238,7 +359,7 @@
     doc.addEventListener("click", function (event) {
       if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
       var target = event.target.closest ? event.target : null;
-      if (!target) { return; }
+      if (!target || player.contains(target)) { return; }
       var tile = target.closest(".tile[data-embed]");
       var trigger = target.closest("[data-play-for]");
       if (trigger) { tile = doc.getElementById(trigger.getAttribute("data-play-for")); }

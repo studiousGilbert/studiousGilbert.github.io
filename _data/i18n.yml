@@ -22,7 +22,9 @@ en:
   nav_label: Site
   lang_label: Language
   close: Close
+  controls: { play: Play, pause: Pause, mute: Mute, unmute: Unmute, full: Full screen, seek: Seek }
   watch_on: Watch the original
+  watch_on_provider: "Watch on %s"
   blocked:
     title: "%s isn’t available in your region"
     text: Email me and I’ll send you this piece directly.
@@ -138,7 +140,9 @@ ko:
   nav_label: 사이트 메뉴
   lang_label: 언어
   close: 닫기
+  controls: { play: 재생, pause: 일시정지, mute: 음소거, unmute: 음소거 해제, full: 전체 화면, seek: 재생 위치 }
   watch_on: 원본 보기
+  watch_on_provider: "%s에서 보기"
   blocked:
     title: 현재 지역에서는 %s에 접속할 수 없습니다
     text: 이메일을 주시면 이 작업물을 직접 보내 드리겠습니다.
@@ -254,7 +258,9 @@ zh:
   nav_label: 网站导航
   lang_label: 语言
   close: 关闭
+  controls: { play: 播放, pause: 暂停, mute: 静音, unmute: 取消静音, full: 全屏, seek: 播放进度 }
   watch_on: 观看原视频
+  watch_on_provider: "在 %s 观看"
   blocked:
     title: 您所在的地区无法访问 %s
     text: 欢迎发邮件给我，我会直接把这部作品发给您。
@@ -370,7 +376,9 @@ ja:
   nav_label: サイトメニュー
   lang_label: 言語
   close: 閉じる
+  controls: { play: 再生, pause: 一時停止, mute: ミュート, unmute: ミュート解除, full: 全画面表示, seek: 再生位置 }
   watch_on: 元の映像を見る
+  watch_on_provider: "%sで見る"
   blocked:
     title: お住まいの地域では%sをご利用いただけません
     text: メールでご連絡いただければ、この作品を直接お送りします。

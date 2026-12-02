@@ -132,10 +132,28 @@
   </div>
 </footer>
 
-<dialog class="player" data-player aria-label="{{ t.watch_on }}">
+<dialog class="player" data-player tabindex="-1" aria-label="{{ t.watch_on }}">
   <div class="player-inner">
     <div class="player-stage">
       <div class="player-frame" data-player-frame></div>
+      <button class="pui-hit" type="button" data-pui="toggle" tabindex="-1" aria-hidden="true"></button>
+      <div class="pui" data-pui-bar hidden
+        data-l-play="{{ t.controls.play | escape }}" data-l-pause="{{ t.controls.pause | escape }}"
+        data-l-mute="{{ t.controls.mute | escape }}" data-l-unmute="{{ t.controls.unmute | escape }}">
+        <button class="pui-btn" type="button" data-pui="toggle" aria-label="{{ t.controls.pause | escape }}">
+          <svg class="i-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" fill="currentColor"/></svg>
+          <svg class="i-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2l10 5.8-10 5.8z" fill="currentColor"/></svg>
+        </button>
+        <span class="pui-time" data-pui-time>0:00 / 0:00</span>
+        <div class="pui-track" data-pui="seek" role="slider" tabindex="0" aria-label="{{ t.controls.seek | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pui-bar"><span class="pui-fill" data-pui-fill></span></span></div>
+        <button class="pui-btn" type="button" data-pui="mute" aria-label="{{ t.controls.mute | escape }}">
+          <svg class="i-vol" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.5h3l4-3.5v12l-4-3.5h-3z" fill="currentColor"/><path d="M12.5 6a4 4 0 0 1 0 6M14.5 4a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg class="i-mute" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 6.5h3l4-3.5v12l-4-3.5h-3z" fill="currentColor"/><path d="M12.5 6.5l4 5M16.5 6.5l-4 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button class="pui-btn" type="button" data-pui="full" aria-label="{{ t.controls.full | escape }}">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
       <div class="player-blocked" data-player-blocked hidden>
         <p class="player-blocked-title" data-blocked-title data-template="{{ t.blocked.title | escape }}"></p>
         <p class="player-blocked-text">{{ t.blocked.text }}</p>
@@ -148,9 +166,12 @@
         <span class="player-client" data-player-client></span>
         <span class="player-title" data-player-title></span>
       </div>
-      <a class="player-source" data-player-source href="#" target="_blank" rel="noopener">{{ t.watch_on }} <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <a class="player-source" data-player-source href="#" target="_blank" rel="noopener">
+    <span data-player-source-label data-template="{{ t.watch_on_provider | escape }}">{{ t.watch_on }}</span>
+    <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </a>
   <form method="dialog" class="player-close-form">
     <button class="player-close" aria-label="{{ t.close }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5"/></svg></button>
   </form>
