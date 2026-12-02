@@ -133,9 +133,11 @@
 {%- if image != '' -%}{%- assign thumbnail = '/assets/media/work/' | append: image -%}{%- endif -%}
 {%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign kind = t.kinds[entry.kind] | default: '' -%}
-<a class="tile {{ include.class }}" href="{{ watch_url }}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if play_url != '' %} data-embed="{{ play_url }}"{% endif %} data-provider="{{ provider }}"{% if site.data.shorts contains video_id %} data-vertical{% endif %} data-category="{{ entry.category }}" data-kind="{{ kind | escape }}" data-client="{{ entry.client | escape }}" data-credit="{{ entry.credit | escape }}"{% if include.dup %} data-dup hidden{% endif %} data-reveal>
+{%- assign client = t.names[entry.client] | default: entry.client -%}
+{%- assign credit = t.titles[entry.credit] | default: entry.credit -%}
+<a class="tile {{ include.class }}" href="{{ watch_url }}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if play_url != '' %} data-embed="{{ play_url }}"{% endif %} data-provider="{{ provider }}"{% if site.data.shorts contains video_id %} data-vertical{% endif %} data-category="{{ entry.category }}" data-kind="{{ kind | escape }}" data-client="{{ client | escape }}" data-credit="{{ credit | escape }}"{% if include.dup %} data-dup hidden{% endif %} data-reveal>
   <span class="tile-media">{% if thumbnail != '' %}<img src="{{ thumbnail }}" alt=""{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.tile').classList.add('no-still');this.remove()">{% endif %}</span>
   <span class="tile-shade" aria-hidden="true"></span>
-  <span class="tile-info{% if include.plain %} visually-hidden{% endif %}"><span class="tile-meta">{{ kind }}</span><span class="tile-client">{{ entry.client }}</span><span class="tile-title">{{ entry.credit }}</span></span>
+  <span class="tile-info{% if include.plain %} visually-hidden{% endif %}"><span class="tile-meta">{{ kind }}</span><span class="tile-client">{{ client }}</span><span class="tile-title">{{ credit }}</span></span>
   <span class="tile-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1.5 1.5l11 6.5-11 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
 </a>

@@ -15,7 +15,7 @@
     <div class="game-credit">
       <h2 class="game-title">{{ g.title }}{% if g.subtitle %} <span class="game-sub">{{ g.subtitle }}</span>{% endif %}</h2>
       <dl class="credit-list">
-        <div><dt>{{ c.studio }}</dt><dd>{{ g.studio }}</dd></div>
+        <div><dt>{{ c.studio }}</dt><dd>{{ t.names[g.studio] | default: g.studio }}</dd></div>
         <div><dt>{{ c.work }}</dt><dd>{{ g.work[lang] | default: g.work.en }}</dd></div>
         <div><dt>{{ c.role }}</dt><dd>{{ g.role[lang] | default: g.role.en }}</dd></div>
       </dl>

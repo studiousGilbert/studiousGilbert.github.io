@@ -61,7 +61,7 @@
 
 <section class="wrap section" aria-labelledby="clients">
   <h2 id="clients" class="label">{{ c.clients }}</h2>
-  <p class="roster" data-reveal><span class="roster-artists">SUGA (BTS), SUHO (EXO), Chuu</span>, Samsung, Riot Games, SM Entertainment, Diageo, LG, Hyundai, Huawei, Hi-Rez, Harman Kardon, Kakao Mobility, YES24, Albamon, Samyang, Binggrae, Jack Link’s, SOCAR, AITO</p>
+  <p class="roster" data-reveal><span class="roster-artists">{{ c.roster_artists | default: site.data.i18n.en.work.roster_artists }}</span>, {{ c.roster | default: site.data.i18n.en.work.roster }}</p>
 </section>
 
 <section class="wrap section" aria-labelledby="all">

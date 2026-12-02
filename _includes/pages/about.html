@@ -1,6 +1,5 @@
 {%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
 {%- assign c = t.about -%}
-{%- assign project_key = 'project_' | append: t.code -%}
 
 <section class="wrap intro">
   <figure class="intro-photo enter" style="--i:1">
@@ -39,7 +38,7 @@
       <thead><tr><th scope="col">{{ c.credits_head.project }}</th><th scope="col">{{ c.credits_head.client }}</th><th scope="col">{{ c.credits_head.format }}</th></tr></thead>
       <tbody>
         {%- for r in site.data.credits %}
-        <tr><td data-label="{{ c.credits_head.project }}">{{ r[project_key] | default: r.project }}</td><td data-label="{{ c.credits_head.client }}">{{ r.client }}</td><td data-label="{{ c.credits_head.format }}">{{ t.kinds[r.kind] }}</td></tr>
+        <tr><td data-label="{{ c.credits_head.project }}">{{ t.titles[r.project] | default: r.project }}</td><td data-label="{{ c.credits_head.client }}">{{ t.names[r.client] | default: r.client }}</td><td data-label="{{ c.credits_head.format }}">{{ t.kinds[r.kind] }}</td></tr>
         {%- endfor %}
       </tbody>
     </table>

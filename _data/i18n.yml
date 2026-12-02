@@ -69,6 +69,8 @@ en:
         - { n: "9.4", label: "on Douban, the top-rated animated series of 2025" }
     selected: Selected work
     clients: Clients and artists
+    roster_artists: SUGA (BTS), SUHO (EXO), Chuu
+    roster: Samsung, Riot Games, SM Entertainment, Diageo, LG, Hyundai, Huawei, Hi-Rez, Harman Kardon, Kakao Mobility, YES24, Albamon, Samyang, Binggrae, Jack Link’s, SOCAR, AITO
     all: All work
     filter_label: Filter work
     filters: { all: All, artists: Artists, samsung: Samsung, korea: Korean brands, china: China }
@@ -162,6 +164,41 @@ ko:
     game-music: 게임 음악
     game-soundtrack: 게임 사운드트랙
     animated-series: 애니메이션 시리즈
+  # names and titles: client, studio, and work names as written for this language, keyed by the English in
+  # videos.csv, credits.yml, and games.yml. Anything not listed shows in English.
+  names:
+    "Samsung": "삼성전자"
+    "LG U+": "LG유플러스"
+    "Jack Link’s": "잭링크스"
+    "SUHO of EXO for Diageo": "디아지오 × EXO 수호"
+    "Riot Games": "라이엇 게임즈"
+    "Arisu, Seoul tap water": "서울시 아리수"
+    "SUGA of BTS for Samsung": "삼성전자 × BTS 슈가"
+    "Samyang Foods": "삼양식품"
+    "Korean television": "국내 방송"
+    "Daesang Miwon with Kim Ji-seok": "대상 미원 × 김지석"
+    "Albamon with Chuu": "알바몬 × 츄"
+    "YES24": "예스24"
+    "Hyundai Mobis with Park Myung-soo": "현대모비스 × 박명수"
+    "SOCAR": "쏘카"
+    "Hi-Rez Studios": "하이레즈 스튜디오"
+    "SUHO of EXO for Diageo DRINKiQ": "디아지오 DRINKiQ × EXO 수호"
+    "SUGA of BTS for Samsung Galaxy Z Fold5": "삼성전자 갤럭시 Z 폴드5 × BTS 슈가"
+  titles:
+    "Galaxy S25 with ixi-O": "갤럭시 S25: 익시오 편"
+    "For the Real Hero": "진짜가 돌아왔다"
+    "My Soul Water": "멋을 마신다"
+    "The one Kkutique seven creators wanted": "일곱 크리에이터가 먹고 싶어 한 단 하나의 쿠티크"
+    "Reality series": "리얼리티 예능"
+    "A new story for Miwon": "미원의 새로운 서사"
+    "To everyone still reaching their potential": "지금도 포텐 터뜨리고 있는 알바몬들에게"
+    "Every child grows up. Except one.": "아이는 모두 어른이 된다. 한 아이만 빼고."
+    "Street Dancing Car": "스트릿 댄싱카"
+    "Father and Daughter": "아빠와 딸 편"
+    "Wild Rift: Chroma Crash event cinematic": "와일드 리프트: Chroma Crash 이벤트 시네마틱"
+    "Wild Rift: Chroma Crash": "와일드 리프트: Chroma Crash"
+    "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "범인수선전(凡人修仙传)"
+    "AITO M7 launch": "AITO M7 론칭"
   band:
     title: 아티스트, 캠페인, 게임 작업 의뢰를 받고 있습니다.
     text: 이메일로 바로 연락해 주세요. 한국어, 중국어, 영어로 소통할 수 있습니다.
@@ -188,20 +225,22 @@ ko:
         - { n: "9.4", label: "2025년 애니메이션 시리즈 중 더우반 최고 평점" }
     selected: 대표 작업
     clients: 클라이언트·아티스트
+    roster_artists: BTS 슈가, EXO 수호, 츄
+    roster: 삼성전자, 라이엇 게임즈, SM엔터테인먼트, 디아지오, LG, 현대모비스, 화웨이, 하이레즈 스튜디오, 하만카돈, 카카오모빌리티, 예스24, 알바몬, 삼양식품, 빙그레, 잭링크스, 쏘카, AITO
     all: 전체 작업
     filter_label: 작업 분류
     filters: { all: 전체, artists: 아티스트, samsung: 삼성, korea: 국내 브랜드, china: 중국 }
     series_label: 시리즈
     series:
-      epic-tips: { title: Epic Tips, desc: "Galaxy Z Flip5, Z Flip6, Z Fold6, S24 Ultra, Tab S9 기능 소개", count: "광고 5편" }
+      epic-tips: { title: Epic Tips, desc: "갤럭시 Z 플립5, Z 플립6, Z 폴드6, S24 울트라, 탭 S9 기능 소개", count: "광고 5편" }
       dynamic-duo: { title: Dynamic Duo, desc: "Picnic and Basket, Ice Cream and Cone, Bread and Butter, Amusement Park and Cotton Candy", count: "광고 4편" }
-      unpacked: { title: "Galaxy Unpacked 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
+      unpacked: { title: "갤럭시 언팩 트레일러", desc: "2024년 1월과 2025년 1월 언팩 행사 초대 영상", count: "트레일러 2편" }
       aito: { title: AITO M7, desc: "중국 시장 론칭 캠페인", count: 광고 2편 }
   games:
     title: "게임 음악 | 사이먼 톤"
     description: "〈리그 오브 레전드: 와일드 리프트〉, 〈Tribes 3: Rivals〉 등 사이먼 톤의 게임 테마곡·사운드트랙·시네마틱 음악 작업."
     h1: 게임
-    lead: "라이엇 게임즈의 〈리그 오브 레전드: 와일드 리프트〉, Hi-Rez Studios의 〈Tribes 3: Rivals〉 등 여러 게임의 테마곡과 사운드트랙, 시네마틱 음악을 만들었습니다."
+    lead: "라이엇 게임즈의 〈리그 오브 레전드: 와일드 리프트〉, 하이레즈 스튜디오의 〈Tribes 3: Rivals〉 등 여러 게임의 테마곡과 사운드트랙, 시네마틱 음악을 만들었습니다."
     studio: 스튜디오
     work: 작업
     role: 담당
@@ -213,7 +252,7 @@ ko:
     label: 소개
     h1: 서울과 베이징을 오가며 활동하는 작곡가 겸 프로듀서, 사이먼 톤입니다.
     bio:
-      - BTS 슈가와 함께한 삼성 Galaxy Z Fold5 캠페인, EXO 수호가 참여한 디아지오 DRINKiQ 뮤직비디오의 음악을 맡았습니다. 이 밖에도 라이엇 게임즈, Hi-Rez Studios, LG, 현대모비스, 화웨이 등과 작업했습니다.
+      - BTS 슈가와 함께한 삼성 갤럭시 Z 폴드5 캠페인, EXO 수호가 참여한 디아지오 DRINKiQ 뮤직비디오의 음악을 맡았습니다. 이 밖에도 라이엇 게임즈, 하이레즈 스튜디오, LG, 현대모비스, 화웨이 등과 작업했습니다.
       - "〈범인수선전〉(凡人修仙传)의 음악 작업에 참여했습니다. 누적 조회수 435억 회, 더우반 평점 9.4로 2025년 중국 애니메이션 1위에 오른 작품입니다."
       - 광고, 게임, 애니메이션, 영화·방송 음악은 물론 앱과 하드웨어의 오디오 UX도 작업합니다. 오케스트라 스코어부터 일렉트로닉, 팝 프로듀싱까지 폭넓게 다룹니다.
       - 버클리 음악대학에서 컨템퍼러리 라이팅 앤 프로덕션을 전공했습니다.
@@ -281,6 +320,10 @@ zh:
     game-music: 游戏音乐
     game-soundtrack: 游戏原声
     animated-series: 动画
+  # names and titles: client, studio, and work names as written for this language, keyed by the English in
+  # videos.csv, credits.yml, and games.yml. Anything not listed shows in English.
+  titles:
+    "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "Fánrén Xiūxiān Zhuàn (凡人修仙传)"
   band:
     title: 目前承接少量艺人、广告和游戏音乐项目。
     text: 欢迎直接发邮件给我，中文、韩语、英语均可沟通。

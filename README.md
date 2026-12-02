@@ -22,7 +22,7 @@
 | `image` | A still in `assets/media/work/` to use instead of the video’s own thumbnail. Leave empty to use the thumbnail. | `suho.jpg` |
 | `url` | The video link. Always the last column. | `https://www.youtube.com/watch?v=duztpH7AyBM` |
 
-Write client and credit in English; they stay in English on every language version. If a value contains a comma, keep it in double quotes:
+Write client and credit in English. To show them differently in another language (Korean pages use the Korean names of Korean companies, artists, and campaigns), add the English text and its translation under `names` (clients and studios) or `titles` (work names) for that language in `_data/i18n.yml`. Anything not listed there shows in English. If a value contains a comma, keep it in double quotes:
 
 ```csv
 page,slot,title,client,credit,kind,category,series,featured,image,url
