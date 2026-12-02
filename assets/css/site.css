@@ -470,6 +470,18 @@ html:has(.player[open]) { overflow: hidden; }
   .player-inner.is-vertical .player-stage { height: min(calc(100svh - 220px), 720px); }
   .player-inner.is-vertical .player-credit { max-width: none; align-self: stretch; }
 }
+/* Phones held sideways are wide but only about 390px tall. The video takes nearly the full height and the
+   credit steps aside (Shorts keep theirs beside the frame); the close and source buttons stack in the
+   corner beside the video, clear of the notch. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .player-inner { width: min(100vw - 2 * max(76px, env(safe-area-inset-right) + 60px), (100vh - 16px) * 16 / 9); width: min(100vw - 2 * max(76px, env(safe-area-inset-right) + 60px), (100svh - 16px) * 16 / 9); gap: 0; }
+  .player-inner:not(.is-vertical) .player-credit { display: none; }
+  .player-inner.is-vertical { flex-direction: row; align-items: flex-end; width: auto; gap: 20px; }
+  .player-inner.is-vertical .player-stage { height: calc(100vh - 16px); height: calc(100svh - 16px); }
+  .player-inner.is-vertical .player-credit { flex-direction: column; align-items: flex-start; align-self: auto; max-width: 220px; }
+  .player-close-form { top: max(8px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
+  .player-source { top: calc(max(8px, env(safe-area-inset-top)) + 56px); right: max(12px, env(safe-area-inset-right)); }
+}
 .player-blocked { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--panel); border-radius: 2px; -webkit-user-select: text; user-select: text; }
 .player-blocked[hidden] { display: none; }
 .player-blocked-title { font: 600 clamp(20px, 2.4vw, 30px)/1.25 var(--serif); text-wrap: balance; }
