@@ -150,6 +150,7 @@ main:focus { outline: none; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-top: 32px; padding-bottom: clamp(64px, 8vw, 120px); background: linear-gradient(var(--rule), var(--rule)) no-repeat var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px; }
 .fact { display: flex; flex-direction: column; gap: 8px; }
 .fact-n { font: 600 44px/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.count-num { display: inline-block; text-align: right; }
 .fact-label { font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 /* Sections */
@@ -201,10 +202,13 @@ main:focus { outline: none; }
     linear-gradient(to top, rgba(8, 8, 9, .92) 0%, rgba(8, 8, 9, .86) 14%, rgba(8, 8, 9, .72) 28%, rgba(8, 8, 9, .52) 42%, rgba(8, 8, 9, .3) 56%, rgba(8, 8, 9, .12) 70%, rgba(8, 8, 9, 0) 84%),
     rgba(8, 8, 9, .18);
 }
-.tile-shade::before {
-  content: ""; position: absolute; inset: 0;
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+/* The blur sits on the image layer rather than inside the fading shade, and its strength animates
+   from zero: a blur inside a fading parent only appears once the fade has finished. */
+.tile-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
   -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%); mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%);
+  transition: -webkit-backdrop-filter var(--t8) linear, backdrop-filter var(--t8) linear;
 }
 .tile-info > * { text-shadow: 0 1px 14px rgba(8, 8, 9, .45); }
 .tile-info {
@@ -226,6 +230,7 @@ main:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) {
   .tile:hover .tile-media img { transform: scale(1.04); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
   .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8) linear; }
+  .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .tile:hover .tile-info { opacity: 1; transform: none; transition: opacity var(--t8) linear 40ms, transform var(--t8d) var(--settle) 40ms; }
   .tile:hover .tile-play { opacity: 1; transform: none; transition: opacity var(--t8) linear 80ms, transform var(--t8) var(--settle) 80ms; }
   .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8) linear 80ms; }
@@ -234,7 +239,7 @@ main:focus { outline: none; }
   .tile-shade, .tile-info, .tile-play { opacity: 1; transform: none; }
   .tile-play { width: 40px; height: 40px; }
   /* Credits show at rest on touch screens: skip the blur, which would cost every visible tile. */
-  .tile-shade::before { display: none; }
+  .tile-media::after { display: none; }
 }
 
 /* Filters */
@@ -297,7 +302,7 @@ main:focus { outline: none; }
 .game { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 64px); border-top: 1px solid var(--rule); }
 .game:last-child { border-bottom: 1px solid var(--rule); }
 .tile-game .tile-shade { background: rgba(8, 8, 9, .35); }
-.tile-game .tile-shade::before { display: none; }
+.tile-game .tile-media::after { display: none; }
 .tile-game .tile-play { left: 50%; top: 50%; right: auto; bottom: auto; width: 64px; height: 64px; margin: -32px 0 0 -32px; }
 .game-credit { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; container-type: inline-size; }
 /* Game names stay on one line: the 7.8cqi cap fits the longest, "League of Legends: Wild Rift" (about 12.5em), to its column. */

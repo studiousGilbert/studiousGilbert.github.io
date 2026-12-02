@@ -50,22 +50,38 @@
     // Quadratic ease-out over 2.4 s: each digit is readable on the way up, and it slows onto the figure.
     var ease = function (t) { return 1 - (1 - t) * (1 - t); };
     var order = 0;
+    // Only the digits change, like an odometer: they sit in a box held at the final figure's width and
+    // stay joined to their unit ("359억"), so the line wraps in the same place on every frame.
     var prepare = function (el) {
-      var text = el.textContent;
-      var m = text.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
+      var m = el.textContent.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
       if (!m || parseFloat(m[2]) < 5) { return false; }
-      el._count = { text: text, pre: m[1], target: parseFloat(m[2]), post: m[3], decimals: (m[2].split(".")[1] || "").length };
-      el.style.minWidth = el.getBoundingClientRect().width + "px";
-      el.textContent = m[1] + (0).toFixed(el._count.decimals) + m[3];
+      var unit = m[3].match(/^\S*/)[0];
+      var keep = doc.createElement("span");
+      var num = doc.createElement("span");
+      keep.style.whiteSpace = "nowrap";
+      num.className = "count-num";
+      keep.appendChild(num);
+      keep.appendChild(doc.createTextNode(unit));
+      el.textContent = m[1];
+      el.appendChild(keep);
+      el.appendChild(doc.createTextNode(m[3].slice(unit.length)));
+      el._count = { num: num, final: m[2], target: parseFloat(m[2]), decimals: (m[2].split(".")[1] || "").length };
+      num.textContent = m[2];
+      num.style.minWidth = num.getBoundingClientRect().width + "px";
+      num.textContent = (0).toFixed(el._count.decimals);
       return true;
     };
     var run = function (el) {
       var c = el._count, start = null, duration = 2400;
+      // Measure the final digits now, once the display font has loaded, then count up inside that width.
+      c.num.textContent = c.final;
+      c.num.style.minWidth = c.num.getBoundingClientRect().width + "px";
+      c.num.textContent = (0).toFixed(c.decimals);
       var frame = function (now) {
         if (start === null) { start = now; }
         var t = Math.min(1, (now - start) / duration);
-        el.textContent = c.pre + (c.target * ease(t)).toFixed(c.decimals) + c.post;
-        if (t < 1) { window.requestAnimationFrame(frame); } else { el.textContent = c.text; el.style.minWidth = ""; }
+        c.num.textContent = t < 1 ? (c.target * ease(t)).toFixed(c.decimals) : c.final;
+        if (t < 1) { window.requestAnimationFrame(frame); }
       };
       window.requestAnimationFrame(frame);
     };
