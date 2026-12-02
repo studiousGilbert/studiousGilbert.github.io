@@ -232,7 +232,7 @@
     var track = player.querySelector('[data-pui="seek"]');
     var toggleBtn = bar.querySelector('[data-pui="toggle"]');
     var muteBtn = bar.querySelector('[data-pui="mute"]');
-    var lastTile = null, openedWithKeys = false, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
+    var lastTile = null, openedWithKeys = false, yt = null, tapYt = null, tapHeard = false, idleTimer, revealTimer, warmTimer, warming = false;
     var WARM_MS = 2000;
     // A mouse-driven screen. The custom YouTube player, its overlay crop, and the 1080p frame are for these
     // only; on phones and tablets YouTube's own player is better (see open()).
@@ -324,6 +324,11 @@
       frame.classList.remove("is-playing");
       stage.classList.remove("is-paused", "is-muted", "ui-on", "ui-idle");
       stage.classList.toggle("is-custom", custom);
+      // Touch screens: YouTube's own player sits under our still and a play button. Taps pass through to
+      // YouTube (phones only start sound from a tap inside the video), and the still lifts once it plays,
+      // so YouTube's title bar and large controls are not seen before playback.
+      var tap = provider === "YouTube" && !custom;
+      stage.classList.toggle("is-tap", tap);
       stage.classList.toggle("is-hires", custom && window.devicePixelRatio >= 1.5);
       var vertical = tile.hasAttribute("data-vertical");
       stage.classList.toggle("is-vertical", vertical);
@@ -346,9 +351,10 @@
       }
       var iframe = doc.createElement("iframe");
       if (custom) { src += "&origin=" + encodeURIComponent(location.origin); }
-      else if (provider === "YouTube") {
+      else if (tap) {
         // YouTube's own controls, sound on, and full screen allowed.
         src = src.replace("controls=0", "controls=1").replace("&mute=1", "").replace("&disablekb=1", "").replace("&fs=0", "&fs=1");
+        src += "&origin=" + encodeURIComponent(location.origin);
       }
       iframe.src = src;
       iframe.title = (tile.getAttribute("data-client") || "") + ": " + (tile.getAttribute("data-credit") || "");
@@ -359,15 +365,20 @@
       frame.appendChild(iframe);
       frame.appendChild(poster);
       yt = custom ? iframe : null;
-      if (custom) {
+      tapYt = tap ? iframe : null;
+      tapHeard = false;
+      if (custom || tap) {
         iframe.addEventListener("load", function () {
           try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {}
         });
       }
       window.clearTimeout(revealTimer);
-      revealTimer = window.setTimeout(function () { finishWarm(); }, custom ? 9000 : 5000);
-      // Players without the warm-up lift the still once they have loaded; the timer above is the fallback.
-      if (!custom) {
+      revealTimer = window.setTimeout(function () {
+        // In tap mode the still waits for playback, unless YouTube never answered at all.
+        if (!tap || !tapHeard) { finishWarm(); }
+      }, custom ? 9000 : tap ? 6000 : 5000);
+      // Vimeo and Bilibili lift the still once they have loaded; the timer above is the fallback.
+      if (!custom && !tap) {
         iframe.addEventListener("load", function () {
           if (lastTile === tile && player.open) { window.setTimeout(finishWarm, 250); }
         });
@@ -399,6 +410,14 @@
     };
 
     window.addEventListener("message", function (event) {
+      if (tapYt && event.source === tapYt.contentWindow) {
+        tapHeard = true;
+        var msg;
+        try { msg = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (e) { return; }
+        var playing = msg && (msg.event === "onStateChange" ? msg.info : (msg.info || {}).playerState) === 1;
+        if (playing) { finishWarm(); }
+        return;
+      }
       if (!yt || event.source !== yt.contentWindow) { return; }
       var data;
       try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (e) { return; }
@@ -446,15 +465,21 @@
       else if (k === "ArrowLeft") { event.preventDefault(); seekBy(-5); }
     });
 
+    window.addEventListener("blur", function () {
+      window.setTimeout(function () {
+        if (tapYt && player.open && doc.activeElement === tapYt) { window.setTimeout(finishWarm, 500); }
+      }, 0);
+    });
     player.addEventListener("close", function () {
       window.clearTimeout(revealTimer);
       window.clearTimeout(idleTimer);
       window.clearTimeout(warmTimer); warmTimer = null; warming = false;
       if (doc.fullscreenElement) { doc.exitFullscreen(); }
       frame.classList.remove("is-playing");
-      stage.classList.remove("is-custom", "is-paused", "is-muted", "ui-on", "ui-idle");
+      stage.classList.remove("is-custom", "is-tap", "is-paused", "is-muted", "ui-on", "ui-idle");
       frame.textContent = "";
       yt = null;
+      tapYt = null;
       // Keyboard users get focus back on the tile they opened. A tap or click does not: on touch screens the
       // returned focus draws an outline around the tile, which looks like a glitch.
       if (lastTile && openedWithKeys) { lastTile.focus({ preventScroll: true }); }

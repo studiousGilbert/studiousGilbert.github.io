@@ -405,6 +405,13 @@ main:focus { outline: none; }
   animation: spin 900ms linear infinite;
 }
 .player-frame.is-playing .player-poster { opacity: 0; pointer-events: none; }
+/* Touch screens: the still and a brass play button cover YouTube's player until it plays. Taps pass through
+   to YouTube's own play button beneath, which phones require before a video may play with sound. */
+.player-stage.is-tap .player-poster { pointer-events: none; }
+.player-stage.is-tap .player-poster::after {
+  width: 64px; height: 64px; border: 0; animation: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22'%3E%3Cpath d='M2 1.8l16 9.2-16 9.2z' fill='%23c2a676'/%3E%3C/svg%3E") 55% 50% / 20px 22px no-repeat;
+}
 @keyframes spin { to { transform: rotate(360deg); } }
 .player-stage.is-custom .player-frame iframe { pointer-events: none; }
 .player-poster { z-index: 4; }
