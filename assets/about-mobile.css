@@ -47,6 +47,16 @@
     object-fit: contain;
 }
 
+/* The portrait and bio read the same at every width: the portrait shares the
+   logo cards' corners and the bio uses darker ink for comfortable reading. */
+.about-portrait img {
+    border-radius: .4rem;
+}
+
+.elementor-28 .about-intro .about-bio {
+    color: #343434;
+}
+
 @media (min-width: 768px) and (max-width: 1024px) {
     .about-clients {
         gap: .75rem;
@@ -84,15 +94,10 @@
         margin-inline: auto;
     }
 
-    .about-portrait img {
-        border-radius: .4rem;
-    }
-
     .elementor-28 .about-intro .about-bio {
         width: 100%;
         max-width: 100%;
         text-align: left;
-        color: #343434;
     }
 
     .elementor-28 .about-intro .about-bio > .elementor-widget-container {

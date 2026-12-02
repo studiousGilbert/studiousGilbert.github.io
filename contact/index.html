@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en-US"><head>
 <meta charset="utf-8"/>
@@ -37,8 +40,9 @@
 <link href="/assets/media/icon-c97ca36b70a89f.png" rel="icon" sizes="192x192"/>
 <link href="/assets/media/icon-a2d0a4a32e8f2d.png" rel="apple-touch-icon"/>
 <meta content="/assets/media/icon-82b5fc34292bef.png" name="msapplication-TileImage"/>
-<link href="/assets/mobile-layout.css" rel="stylesheet"/>
-<link href="/assets/site-navigation.css" rel="stylesheet"/>
+<link href="/assets/mobile-layout.css?v={{ site.time | date: "%s" }}" rel="stylesheet"/>
+<link href="/assets/site-navigation.css?v={{ site.time | date: "%s" }}" rel="stylesheet"/>
+<link href="/assets/site.css?v={{ site.time | date: "%s" }}" rel="stylesheet"/>
 </head>
 
 <body class="wp-singular page-template-default page page-id-30 wp-theme-astra ast-desktop ast-plain-container ast-no-sidebar astra-4.3.0 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-kit-6 elementor-page elementor-page-30" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage">
@@ -157,7 +161,33 @@ if (window.matchMedia("(max-width: 921px)").matches) {
                 <div class="elementor-widget-container">
             <style>/*! elementor - v3.15.0 - 20-08-2023 */
 .elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:#69727d;color:#fff}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap{color:#69727d;border:3px solid;background-color:transparent}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap{margin-top:8px}.elementor-widget-text-editor:not(.elementor-drop-cap-view-default) .elementor-drop-cap-letter{width:1em;height:1em}.elementor-widget-text-editor .elementor-drop-cap{float:left;text-align:center;line-height:1;font-size:50px}.elementor-widget-text-editor .elementor-drop-cap-letter{display:inline-block}</style>
-<p>simontonofficial@gmail.com</p>
+<div class="contact-details">
+<p class="contact-details__label">Email</p>
+<p class="contact-details__email"><a href="mailto:simontonofficial@gmail.com">simontonofficial@gmail.com</a></p>
+<button class="contact-details__copy" data-copy="simontonofficial@gmail.com" hidden="" type="button"><svg aria-hidden="true" class="contact-details__icon-copy" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16"><rect height="9" rx="1.5" width="9" x="5.5" y="5.5"></rect><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5h-6a1.5 1.5 0 0 0-1.5 1.5v6a1.5 1.5 0 0 0 1.5 1.5h.5"></path></svg><svg aria-hidden="true" class="contact-details__icon-done" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"></path></svg><span class="contact-details__copy-text" aria-live="polite">Copy address</span></button>
+</div>
+<script>
+(function () {
+    var button = document.querySelector(".contact-details__copy");
+    if (!button || !navigator.clipboard || !window.isSecureContext) {
+        return;
+    }
+    var text = button.querySelector(".contact-details__copy-text");
+    var timer;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+        navigator.clipboard.writeText(button.dataset.copy).then(function () {
+            button.classList.add("is-copied");
+            text.textContent = "Copied";
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                button.classList.remove("is-copied");
+                text.textContent = "Copy address";
+            }, 2000);
+        });
+    });
+})();
+</script>
                         </div>
                 </div>
                     </div>

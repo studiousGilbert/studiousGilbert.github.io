@@ -1,22 +1,142 @@
+/*
+ * Site navigation: one interaction language for the desktop links,
+ * the mobile menu links and the menu button.
+ *   rest     dimmed ink
+ *   hover    full ink (no underline, no fill)
+ *   press    brief dip in opacity
+ *   current  full ink plus a short hairline marker under the label
+ *   focus    thin ink outline, keyboard only
+ */
+
+:root {
+    --nav-ink: #fefefe;
+    --nav-muted: rgb(254 254 254 / 62%);
+    --nav-rule: rgb(254 254 254 / 9%);
+    --nav-marker-width: 18px;
+    --nav-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Links (desktop and mobile) ---------- */
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
+    position: relative;
+    background-color: transparent;
+    color: var(--nav-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Current-page marker: a short hairline under the start of the label. */
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + 1.05em);
+    left: var(--nav-marker-left);
+    width: var(--nav-marker-width);
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link[aria-current="page"] {
+    color: var(--nav-ink);
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:active {
+    opacity: .6;
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible {
+    color: var(--nav-ink);
+    outline: none;
+}
+
+/* Keyboard focus: a thin frame around the label only, not the full-height
+   link box. */
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1.45em) calc(var(--nav-pad) - 10px);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible::before {
+    opacity: 1;
+}
+
+/* Desktop: labels sit in a row, so the marker is centered under each one. */
+#primary-site-navigation-desktop .menu-link {
+    --nav-pad: 18px;
+    --nav-marker-left: calc(50% - var(--nav-marker-width) / 2);
+    padding-inline: var(--nav-pad);
+}
+
+/* The last label lines up with the page's right edge. */
+#primary-site-navigation-desktop .main-header-menu {
+    margin-inline-end: -18px;
+}
+
+/* Mobile: a stacked list aligned with the site title, the marker under the
+   first letter. */
+#ast-mobile-site-navigation .main-header-menu {
+    padding-block: 4px 12px;
+}
+
+#ast-mobile-site-navigation .menu-link {
+    --nav-pad: 20px;
+    --nav-marker-left: var(--nav-pad);
+    min-height: 56px;
+    align-items: center;
+    padding-inline: var(--nav-pad);
+    font-size: 13px;
+    line-height: 56px;
+}
+
+#ast-mobile-site-navigation .main-header-menu > .menu-item + .menu-item {
+    border-top: 1px solid var(--nav-rule);
+}
+
+/* ---------- Menu button ---------- */
+
 #ast-mobile-header .ast-button-wrap .menu-toggle {
     display: inline-grid;
     place-items: center;
     min-width: 44px;
     min-height: 44px;
+    margin-inline-end: -10px;
     padding: 0;
-    border: 1px solid transparent;
-    border-radius: .5rem;
+    border: 0;
+    border-radius: 2px;
     background-color: transparent;
-    color: #fefefe;
+    color: var(--nav-muted);
     -webkit-tap-highlight-color: transparent;
 }
 
 #ast-mobile-header .ast-button-wrap .menu-toggle[aria-expanded="true"] {
-    background-color: rgb(255 255 255 / 12%);
+    background-color: transparent;
+    color: var(--nav-ink);
 }
 
 #ast-mobile-header .ast-button-wrap .menu-toggle:active {
-    background-color: rgb(255 255 255 / 20%);
+    background-color: transparent;
+    opacity: .6;
 }
 
 #ast-mobile-header .ast-button-wrap .menu-toggle:focus:not(:focus-visible) {
@@ -25,72 +145,107 @@
 }
 
 #ast-mobile-header .ast-button-wrap .menu-toggle:focus-visible {
-    outline: 2px solid #fefefe;
-    outline-offset: 3px;
-}
-
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
-    background-color: transparent;
-    color: #fefefe;
-    text-decoration-line: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: .25em;
-    -webkit-tap-highlight-color: transparent;
-}
-
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link[aria-current="page"],
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:active,
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible {
-    text-decoration-color: currentColor;
-}
-
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:active {
-    text-decoration-thickness: 2px;
-}
-
-:is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:focus-visible {
-    outline: 2px solid #fefefe;
+    color: var(--nav-ink);
+    outline: 1px solid var(--nav-ink);
     outline-offset: -4px;
 }
 
-@media (hover: hover) {
-    #ast-mobile-header .ast-button-wrap .menu-toggle:hover:not(:active):not([aria-expanded="true"]) {
-        background-color: rgb(255 255 255 / 8%);
-    }
+#ast-mobile-header .ast-button-wrap .menu-toggle svg {
+    width: 22px;
+    height: 22px;
+}
 
-    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:hover {
-        text-decoration-color: currentColor;
+/* ---------- Hover (pointer devices only, so taps never leave it stuck) ---------- */
+
+@media (hover: hover) {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link:hover,
+    #ast-mobile-header .ast-button-wrap .menu-toggle:hover {
+        background-color: transparent;
+        color: var(--nav-ink);
     }
 }
 
+/* ---------- Motion ---------- */
+
 @media (prefers-reduced-motion: no-preference) {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link,
     #ast-mobile-header .ast-button-wrap .menu-toggle {
-        transition: background-color 140ms ease-out;
+        transition:
+            color 220ms var(--nav-ease),
+            opacity 120ms ease-out;
     }
 
-    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
-        transition: text-decoration-color 140ms ease-out;
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link::after {
+        transition: transform 320ms var(--nav-ease);
     }
 
-    .ast-main-header-nav-open #ast-mobile-header .ast-mobile-header-content {
-        animation: mobile-menu-open 150ms ease-out;
+    /* The marker draws in once when the page loads. */
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link[aria-current="page"]::after {
+        animation: nav-marker-in 520ms var(--nav-ease) 120ms both;
     }
 
-    @keyframes mobile-menu-open {
+    /* Opening the menu: items settle in one after another. */
+    .ast-main-header-nav-open #ast-mobile-site-navigation .main-header-menu > .menu-item {
+        animation: nav-item-in 360ms var(--nav-ease) both;
+    }
+
+    .ast-main-header-nav-open #ast-mobile-site-navigation .main-header-menu > .menu-item:nth-child(2) {
+        animation-delay: 40ms;
+    }
+
+    .ast-main-header-nav-open #ast-mobile-site-navigation .main-header-menu > .menu-item:nth-child(3) {
+        animation-delay: 80ms;
+    }
+
+    .ast-main-header-nav-open #ast-mobile-site-navigation .main-header-menu > .menu-item:nth-child(4) {
+        animation-delay: 120ms;
+    }
+
+    /* The close icon turns in when the menu opens. */
+    #ast-mobile-header .menu-toggle.toggled .ast-close-svg {
+        animation: nav-icon-in 260ms var(--nav-ease) both;
+    }
+
+    @keyframes nav-marker-in {
         from {
-            opacity: .82;
+            transform: scaleX(0);
+        }
+
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    @keyframes nav-item-in {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
         }
 
         to {
             opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes nav-icon-in {
+        from {
+            opacity: 0;
+            transform: rotate(-90deg);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
         }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #ast-mobile-header .ast-button-wrap .menu-toggle,
-    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link {
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link,
+    :is(#ast-mobile-site-navigation, #primary-site-navigation-desktop) .menu-link::after,
+    #ast-mobile-header .ast-button-wrap .menu-toggle {
         transition: none;
+        animation: none;
     }
 }

@@ -1,0 +1,189 @@
+/* Site-wide finishing touches shared by every page. */
+
+/* ---------- Page entrance ---------- */
+
+/* Page content settles in once on load. Only the content area moves; the
+   header stays put so navigating between pages feels steady. */
+@media (prefers-reduced-motion: no-preference) {
+    #content #primary {
+        animation: page-in 520ms cubic-bezier(.2, .7, .2, 1) backwards;
+    }
+
+    @keyframes page-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}
+
+/* ---------- Links in page text ---------- */
+
+/* The theme colors every link white, which disappears on the light pages
+   (About, Contact, 404). Text links read as ink with a quiet rule that
+   darkens on hover. */
+.ast-plain-container .entry-content a,
+.ast-plain-container .entry-content a:visited,
+.ast-plain-container .entry-content a:focus {
+    color: #111;
+    text-decoration: underline;
+    text-decoration-color: rgb(17 17 17 / 30%);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+
+.ast-plain-container .entry-content a:focus-visible {
+    outline: 1px solid #111;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+@media (hover: hover) {
+    .ast-plain-container .entry-content a:hover {
+        color: #111;
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ast-plain-container .entry-content a {
+        transition: text-decoration-color 220ms ease-out;
+    }
+}
+
+/* ---------- Contact ---------- */
+
+.contact-details {
+    --contact-ink: #111;
+    --contact-muted: #5f5f5f;
+    --contact-rule: rgb(17 17 17 / 22%);
+    color: var(--contact-ink);
+}
+
+.elementor-30 .contact-details .contact-details__label {
+    margin: 0 0 .9rem;
+    color: var(--contact-muted);
+    font-family: "Open Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.elementor-30 .contact-details .contact-details__email {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.3rem, 5.4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.entry-content .contact-details__email a,
+.entry-content .contact-details__email a:visited {
+    color: var(--contact-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--contact-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+}
+
+.entry-content .contact-details__email a:focus-visible {
+    color: var(--contact-ink);
+    outline: 1px solid var(--contact-ink);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.contact-details__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    /* Wide enough for "Copy address", so switching to "Copied" does not
+       resize the button. */
+    min-width: 14.5em;
+    min-height: 44px;
+    margin-block-start: 1.5rem;
+    padding: 0 1.15rem;
+    border: 1px solid var(--contact-rule);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--contact-ink);
+    font-family: "Open Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-details__copy[hidden] {
+    display: none;
+}
+
+.contact-details__copy svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+.contact-details__copy .contact-details__icon-done,
+.contact-details__copy.is-copied .contact-details__icon-copy {
+    display: none;
+}
+
+.contact-details__copy.is-copied .contact-details__icon-done {
+    display: block;
+}
+
+.contact-details__copy:active {
+    opacity: .6;
+}
+
+.contact-details__copy:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.contact-details__copy:focus-visible {
+    outline: 1px solid var(--contact-ink);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .entry-content .contact-details__email a:hover {
+        color: var(--contact-ink);
+        text-decoration-color: currentColor;
+    }
+
+    .contact-details__copy:hover {
+        border-color: var(--contact-ink);
+        background: transparent;
+        color: var(--contact-ink);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .entry-content .contact-details__email a {
+        transition: text-decoration-color 220ms ease-out;
+    }
+
+    .contact-details__copy {
+        transition:
+            border-color 220ms ease-out,
+            opacity 120ms ease-out;
+    }
+
+    .contact-details__copy.is-copied svg {
+        animation: contact-check-in 260ms cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    @keyframes contact-check-in {
+        from {
+            opacity: 0;
+            transform: scale(.6);
+        }
+    }
+}
