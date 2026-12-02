@@ -91,8 +91,8 @@ main:focus { outline: none; }
 :lang(ko) :is(h1, h2, h3, p, .roster) { word-break: keep-all; }
 :is(:lang(zh), :lang(ja)) :is(h1, h2, h3, p) { line-break: strict; }
 :lang(ja) :is(h1, h2, h3, .band-title) { word-break: auto-phrase; }
-/* CJK characters set wider than Latin letters, so Chinese and Japanese headlines run a size smaller, as their sites usually do. */
-:is(:lang(zh), :lang(ja)) .display { font-size: clamp(36px, 4.8vw, 76px); }
+/* Korean, Chinese, and Japanese characters set wider than Latin letters, so their headlines run a size smaller, as their sites usually do. */
+:is(:lang(ko), :lang(zh), :lang(ja)) .display { font-size: clamp(36px, 4.8vw, 76px); }
 
 /* Buttons and links */
 .btn {
