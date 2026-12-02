@@ -101,6 +101,28 @@
     each(counters, function (el) { if (prepare(el)) { co.observe(el); } });
   }
 
+  // Each tile's shade and blur reach just above its credit, so faces higher in the frame stay clear.
+  // The credit wraps differently per tile and per screen, so its height is measured, and measured again
+  // whenever the tile or the text changes size (a resize, or the web font arriving).
+  var fitShade = function (tile) {
+    var info = tile && tile.querySelector(".tile-info");
+    if (!info || !tile.clientHeight) { return; }
+    tile.style.setProperty("--text-h", Math.round(tile.clientHeight - info.offsetTop) + "px");
+  };
+  var shadeTiles = doc.querySelectorAll(".tile");
+  if ("ResizeObserver" in window) {
+    var shadeObserver = new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) { fitShade(entry.target.closest(".tile")); });
+    });
+    each(shadeTiles, function (tile) {
+      shadeObserver.observe(tile);
+      var info = tile.querySelector(".tile-info");
+      if (info) { shadeObserver.observe(info); }
+    });
+  } else {
+    each(shadeTiles, fitShade);
+  }
+
   // Header: solid after a few pixels, hides on scroll down, returns on any scroll up.
   var header = doc.querySelector("[data-header]");
   var player = doc.querySelector("[data-player]");

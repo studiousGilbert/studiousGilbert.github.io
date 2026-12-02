@@ -195,21 +195,22 @@ main:focus { outline: none; }
 .tile-media, .tile-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tile-media img { object-fit: cover; transition: transform var(--t8d) var(--settle), opacity var(--t16) linear; }
 .tile-tall .tile-media img, .tile[data-dup] .tile-media img { object-position: 50% 25%; }
-/* The shade keeps the credit legible on any thumbnail: an eased scrim with no visible edge, a light
-   overall dim, and, on devices that hover, a blur that fades up from the bottom so text or detail
-   burned into the thumbnail cannot compete with the credit. */
+/* The shade keeps the credit legible on any thumbnail: an eased scrim with no visible edge and, on
+   devices that hover, a blur that fades up from the bottom so text burned into the thumbnail cannot
+   compete with the credit. Both stop just above the credit (--text-h, measured in site.js), so faces
+   higher in the frame stay clear. */
 .tile-shade {
   position: absolute; inset: 0; opacity: 0; transition: opacity var(--t16) linear;
   background:
-    linear-gradient(to top, rgba(8, 8, 9, .92) 0%, rgba(8, 8, 9, .86) 14%, rgba(8, 8, 9, .72) 28%, rgba(8, 8, 9, .52) 42%, rgba(8, 8, 9, .3) 56%, rgba(8, 8, 9, .12) 70%, rgba(8, 8, 9, 0) 84%),
-    rgba(8, 8, 9, .18);
+    linear-gradient(to top, rgba(8, 8, 9, .86) 0, rgba(8, 8, 9, .72) calc(var(--text-h, 110px) * .5), rgba(8, 8, 9, .5) var(--text-h, 110px), rgba(8, 8, 9, .16) calc(var(--text-h, 110px) + 20px), rgba(8, 8, 9, 0) calc(var(--text-h, 110px) + 44px)),
+    rgba(8, 8, 9, .04);
 }
 /* The blur sits on the image layer rather than inside the fading shade, and its strength animates
    from zero: a blur inside a fading parent only appears once the fade has finished. */
 .tile-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%); mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%);
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 var(--text-h, 110px), transparent calc(var(--text-h, 110px) + 24px)); mask-image: linear-gradient(to top, #000 0, #000 var(--text-h, 110px), transparent calc(var(--text-h, 110px) + 24px));
   transition: -webkit-backdrop-filter var(--t8d) var(--settle), backdrop-filter var(--t8d) var(--settle);
 }
 .tile-info > * { text-shadow: 0 1px 14px rgba(8, 8, 9, .45); }
@@ -233,7 +234,8 @@ main:focus { outline: none; }
   /* Kept on its own layer at rest too: otherwise Chrome redraws the image when the zoom ends, and
      the change in pixel rounding shows as a one-frame shift. */
   .tile-media img { will-change: transform; backface-visibility: hidden; }
-  .tile:hover .tile-media img { transform: scale(1.04); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
+  /* The picture rises as it zooms, lifting faces away from the credit; the zoom keeps the bottom edge covered. */
+  .tile:hover .tile-media img { transform: translateY(-3%) scale(1.06); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
   .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8d) var(--settle); }
   .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .tile:hover .tile-info { opacity: 1; transform: none; transition: opacity var(--t8) linear 40ms, transform var(--t8d) var(--settle) 40ms; }
