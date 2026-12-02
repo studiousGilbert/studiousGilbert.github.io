@@ -254,7 +254,7 @@ ko:
       native: 凡人修仙传 · A Record of a Mortal’s Journey to Immortality
       stats:
         - { n: "1위", label: "2025년 중국 애니메이션 순위" }
-        - { n: "435억 회", label: "누적 조회수" }
+        - { n: "435억", label: "누적 조회수" }
         - { n: "9.4", label: "2025년 애니메이션 시리즈 중 더우반 최고 평점" }
     selected: 대표 작업
     clients: 클라이언트·아티스트
@@ -440,7 +440,7 @@ zh:
       native: 原力动画制作 · 哔哩哔哩播出
       stats:
         - { n: "第一", label: "2025 年国产动画排名" }
-        - { n: "435 亿", label: "累计播放量" }
+        - { n: "435 亿", label: "累计播放量" }
         - { n: "9.4", label: "豆瓣评分，2025 年最高分动画剧集" }
     selected: 精选作品
     clients: 合作品牌与艺人
