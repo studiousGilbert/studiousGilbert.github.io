@@ -189,7 +189,9 @@ main:focus { outline: none; }
 .feature-card {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px);
   padding: clamp(32px, 4vw, 56px); border: 1px solid var(--rule); border-radius: 2px;
-  background: radial-gradient(120% 140% at 100% 0%, rgba(184, 154, 106, .10), transparent 55%), var(--panel);
+  /* The featured score keeps a deep red glow, the colour of Chinese seals and lacquer, as atmosphere for
+     this one card; the brass stays the accent everywhere else. */
+  background: radial-gradient(120% 140% at 100% 0%, rgba(184, 57, 47, .2), transparent 58%), var(--panel);
 }
 .feature-head { display: flex; flex-direction: column; gap: 14px; }
 .feature-title { font: 600 clamp(30px, 3.6vw, 54px)/1.08 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
@@ -390,8 +392,18 @@ main:focus { outline: none; }
 .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 2px; overflow: hidden; }
 .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .player-poster { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #000; transition: opacity var(--t8) linear; }
-.player-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.player-poster::after { content: ""; position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(243, 241, 236, .25); border-top-color: var(--ink); animation: spin 900ms linear infinite; }
+.player-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.78); }
+/* The loader has to read on any still, bright or dark: a frosted dark disc with a brass arc spinning over
+   a faint track. The still is dimmed a little while it waits, so it reads as loading rather than frozen. */
+.player-poster::before, .player-poster::after { content: ""; grid-area: 1 / 1; position: relative; z-index: 1; border-radius: 50%; }
+.player-poster::before {
+  width: 64px; height: 64px; background: rgba(8, 8, 9, .55); border: 1px solid rgba(243, 241, 236, .14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.player-poster::after {
+  width: 30px; height: 30px; border: 2px solid rgba(243, 241, 236, .18); border-top-color: var(--accent-text);
+  animation: spin 900ms linear infinite;
+}
 .player-frame.is-playing .player-poster { opacity: 0; pointer-events: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .player-stage.is-custom .player-frame iframe { pointer-events: none; }
