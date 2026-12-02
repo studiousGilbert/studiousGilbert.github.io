@@ -23,6 +23,9 @@ en:
   lang_label: Language
   close: Close
   watch_on: Watch the original
+  blocked:
+    title: "%s isn’t available in your region"
+    text: Email me and I’ll send you this piece directly.
   kinds:
     artist-mv: Artist music video
     artist-campaign: Artist campaign
@@ -136,6 +139,9 @@ ko:
   lang_label: 언어
   close: 닫기
   watch_on: 원본 보기
+  blocked:
+    title: 현재 지역에서는 %s에 접속할 수 없습니다
+    text: 이메일을 주시면 이 작업물을 직접 보내 드리겠습니다.
   kinds:
     artist-mv: 아티스트 뮤직비디오
     artist-campaign: 아티스트 캠페인
@@ -249,6 +255,9 @@ zh:
   lang_label: 语言
   close: 关闭
   watch_on: 观看原视频
+  blocked:
+    title: 您所在的地区无法访问 %s
+    text: 欢迎发邮件给我，我会直接把这部作品发给您。
   kinds:
     artist-mv: 艺人 MV
     artist-campaign: 艺人合作广告
@@ -362,6 +371,9 @@ ja:
   lang_label: 言語
   close: 閉じる
   watch_on: 元の映像を見る
+  blocked:
+    title: お住まいの地域では%sをご利用いただけません
+    text: メールでご連絡いただければ、この作品を直接お送りします。
   kinds:
     artist-mv: アーティストMV
     artist-campaign: アーティスト起用キャンペーン

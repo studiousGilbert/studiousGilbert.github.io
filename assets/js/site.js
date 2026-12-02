@@ -125,11 +125,32 @@
   // Player. A tile is a real link to the video; with JavaScript it plays here instead.
   if (player && typeof player.showModal === "function") {
     var frame = player.querySelector("[data-player-frame]");
+    var blocked = player.querySelector("[data-player-blocked]");
+    var blockedTitle = player.querySelector("[data-blocked-title]");
+    // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
+    // tells us whether the platform is reachable; if not, the player shows a note and Simon's email.
+    var probeUrls = { YouTube: "https://www.youtube.com/favicon.ico", Vimeo: "https://vimeo.com/favicon.ico" };
+    var probes = {};
+    var reachable = function (provider) {
+      if (!probeUrls[provider]) { return Promise.resolve(true); }
+      if (!probes[provider]) {
+        probes[provider] = new Promise(function (resolve) {
+          var img = new Image(), settled = false;
+          var finish = function (ok) { if (!settled) { settled = true; window.clearTimeout(timer); resolve(ok); } };
+          var timer = window.setTimeout(function () { finish(false); }, 4000);
+          img.onload = function () { finish(true); };
+          img.onerror = function () { finish(false); };
+          img.src = probeUrls[provider] + "?t=" + Date.now();
+        });
+      }
+      return probes[provider];
+    };
     var lastTile = null;
     var warmed = {};
     var warm = function (tile) {
       var src = tile.getAttribute("data-embed");
       if (!src) { return; }
+      reachable(tile.getAttribute("data-provider"));
       var origin;
       try { origin = new URL(src).origin; } catch (e) { return; }
       if (warmed[origin]) { return; }
@@ -150,6 +171,14 @@
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
       frame.appendChild(iframe);
+      blocked.hidden = true;
+      var provider = tile.getAttribute("data-provider");
+      reachable(provider).then(function (ok) {
+        if (ok || !player.open || lastTile !== tile) { return; }
+        frame.textContent = "";
+        blockedTitle.textContent = (blockedTitle.getAttribute("data-template") || "").replace("%s", provider);
+        blocked.hidden = false;
+      });
       player.querySelector("[data-player-meta]").textContent = tile.getAttribute("data-kind") || "";
       player.querySelector("[data-player-client]").textContent = tile.getAttribute("data-client") || "";
       player.querySelector("[data-player-title]").textContent = tile.getAttribute("data-credit") || "";

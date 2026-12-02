@@ -77,7 +77,8 @@
   <p class="visually-hidden" aria-live="polite" data-filter-status></p>
   <div class="grid" data-grid>
     {%- for row in work %}
-      {%- if row.featured == '' and row.series == '' %}
+      {%- assign feat = row.featured | default: '' -%}{%- assign ser = row.series | default: '' -%}
+      {%- if feat == '' and ser == '' %}
     {% include tile.html entry=row %}
       {%- endif %}
     {%- endfor %}

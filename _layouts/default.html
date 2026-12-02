@@ -44,9 +44,8 @@
 <link rel="icon" href="/assets/media/icon-e715870a0e2d9e.png" sizes="32x32">
 <link rel="icon" href="/assets/media/icon-c97ca36b70a89f.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/media/icon-a2d0a4a32e8f2d.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{ v }}">
 <script defer src="/assets/js/site.js?v={{ v }}"></script>
 <script type="application/ld+json">
@@ -110,7 +109,14 @@
 
 <dialog class="player" data-player aria-label="{{ t.watch_on }}">
   <div class="player-inner">
-    <div class="player-frame" data-player-frame></div>
+    <div class="player-stage">
+      <div class="player-frame" data-player-frame></div>
+      <div class="player-blocked" data-player-blocked hidden>
+        <p class="player-blocked-title" data-blocked-title data-template="{{ t.blocked.title | escape }}"></p>
+        <p class="player-blocked-text">{{ t.blocked.text }}</p>
+        <a class="btn btn-accent" href="mailto:simontonofficial@gmail.com">simontonofficial@gmail.com</a>
+      </div>
+    </div>
     <div class="player-credit">
       <div class="player-text">
         <span class="player-meta" data-player-meta></span>
