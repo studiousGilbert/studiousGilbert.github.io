@@ -414,7 +414,7 @@ zh:
     "With experts impressed by our TVs, it’s now your turn": "专家都赞叹的电视，现在轮到你了"
     "Light follows sound": "光随声动，律随心动"
     "Smart technology with warmth": "让智能科技更有“温度”"
-    "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "Fánrén Xiūxiān Zhuàn (凡人修仙传)"
+    "A Record of a Mortal’s Journey to Immortality (凡人修仙传)": "《凡人修仙传》"
     "Multitasking with SUGA": "和 SUGA 一起玩转多任务"
     "Wild Rift: Chroma Crash": "《英雄联盟手游》Chroma Crash"
     "AITO M7 launch": "问界 M7 上市"
@@ -437,7 +437,7 @@ zh:
     immortal:
       label: 代表配乐
       title: 《凡人修仙传》
-      native: Fánrén Xiūxiān Zhuàn
+      native: 原力动画制作 · 哔哩哔哩播出
       stats:
         - { n: "第一", label: "2025 年国产动画排名" }
         - { n: "435 亿", label: "累计播放量" }
