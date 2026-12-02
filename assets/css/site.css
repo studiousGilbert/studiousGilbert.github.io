@@ -230,7 +230,7 @@ main:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) {
   .tile:hover .tile-media img { transform: scale(1.04); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
   .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8) linear; }
-  .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .tile:hover .tile-info { opacity: 1; transform: none; transition: opacity var(--t8) linear 40ms, transform var(--t8d) var(--settle) 40ms; }
   .tile:hover .tile-play { opacity: 1; transform: none; transition: opacity var(--t8) linear 80ms, transform var(--t8) var(--settle) 80ms; }
   .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8) linear 80ms; }
