@@ -113,7 +113,7 @@ en:
     description: Start a project with Simon Ton. Email simontonofficial@gmail.com about artist projects, campaigns, and games.
     label: Contact
     h1: Start a project with me.
-    lead: Email me directly about your artist project, campaign, or game. I’m based in Seoul and Beijing.
+    lead: Email me directly about your artist project, campaign, or game. My agent and I will get back to you quickly. I’m based in Seoul and Beijing.
     copy: Copy address
     copied: Copied
     photo_alt: Simon Ton with an acoustic guitar
@@ -231,7 +231,7 @@ ko:
     description: 사이먼 톤 프로젝트 문의. 아티스트 프로젝트, 캠페인, 게임 음악 관련 문의는 simontonofficial@gmail.com으로 보내 주세요.
     label: 문의
     h1: 프로젝트 이야기를 들려주세요.
-    lead: 아티스트 프로젝트, 캠페인, 게임에 관한 문의는 이메일로 바로 보내 주세요. 서울과 베이징을 기반으로 활동합니다.
+    lead: 아티스트 프로젝트, 캠페인, 게임에 관한 문의는 이메일로 바로 보내 주세요. 저와 에이전트가 빠르게 답변드리겠습니다. 서울과 베이징을 기반으로 활동합니다.
     copy: 주소 복사
     copied: 복사 완료
     photo_alt: 어쿠스틱 기타를 든 사이먼 톤
@@ -349,7 +349,7 @@ zh:
     description: 联系 Simon Ton 洽谈合作。如有艺人项目、广告或游戏音乐需求，请发邮件至 simontonofficial@gmail.com。
     label: 联系
     h1: 和我聊聊您的项目。
-    lead: 艺人项目、广告或游戏合作，欢迎直接发邮件给我。我常驻首尔和北京。
+    lead: 艺人项目、广告或游戏合作，欢迎直接发邮件给我。我和我的经纪人会尽快回复您。我常驻首尔和北京。
     copy: 复制邮箱
     copied: 已复制
     photo_alt: 抱着木吉他的 Simon Ton
@@ -467,7 +467,7 @@ ja:
     description: サイモン・トンへの制作のご相談はこちら。アーティスト作品、キャンペーン、ゲームについてはsimontonofficial@gmail.comまでご連絡ください。
     label: お問い合わせ
     h1: プロジェクトのご相談をお待ちしています。
-    lead: アーティスト作品、キャンペーン、ゲームのご相談は、メールで直接お送りください。ソウルと北京を拠点にしています。
+    lead: アーティスト作品、キャンペーン、ゲームのご相談は、メールで直接お送りください。私とエージェントより、迅速にご返信いたします。ソウルと北京を拠点にしています。
     copy: アドレスをコピー
     copied: コピーしました
     photo_alt: アコースティックギターを持つサイモン・トン

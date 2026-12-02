@@ -208,7 +208,7 @@ main:focus { outline: none; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
   -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%); mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 74%);
-  transition: -webkit-backdrop-filter var(--t8) linear, backdrop-filter var(--t8) linear;
+  transition: -webkit-backdrop-filter var(--t8d) var(--settle), backdrop-filter var(--t8d) var(--settle);
 }
 .tile-info > * { text-shadow: 0 1px 14px rgba(8, 8, 9, .45); }
 .tile-info {
@@ -232,11 +232,11 @@ main:focus { outline: none; }
      the change in pixel rounding shows as a one-frame shift. */
   .tile-media img { will-change: transform; backface-visibility: hidden; }
   .tile:hover .tile-media img { transform: scale(1.04); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
-  .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8) linear; }
+  .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8d) var(--settle); }
   .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .tile:hover .tile-info { opacity: 1; transform: none; transition: opacity var(--t8) linear 40ms, transform var(--t8d) var(--settle) 40ms; }
   .tile:hover .tile-play { opacity: 1; transform: none; transition: opacity var(--t8) linear 80ms, transform var(--t8) var(--settle) 80ms; }
-  .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8) linear 80ms; }
+  .grid:has(.tile:hover) .tile:not(:hover) .tile-media img { opacity: .55; transition: opacity var(--t8d) var(--settle) 60ms; }
 }
 @media (hover: none), (pointer: coarse) {
   .tile-shade, .tile-info, .tile-play { opacity: 1; transform: none; }
