@@ -423,12 +423,12 @@ zh:
     text: 欢迎直接发邮件给我，中文、韩语、英语均可沟通。
     cta: 洽谈合作
   work:
-    title: "Simon Ton | 作曲家、音乐制作人 · K-pop、广告与游戏音乐"
-    description: Simon Ton，往返首尔与北京两地的作曲家、音乐制作人。代表作有三星 × SUGA Galaxy Z Fold5 广告、帝亚吉欧 × SUHO DRINKiQ MV、《英雄联盟手游》活动 CG，以及动画《凡人修仙传》的音乐。
+    title: "孙真英 Simon Ton | 作曲家、音乐制作人 · K-pop、广告与游戏音乐"
+    description: 孙真英（Simon Ton），往返首尔与北京两地的作曲家、音乐制作人。代表作有三星 × SUGA Galaxy Z Fold5 广告、帝亚吉欧 × SUHO DRINKiQ MV、《英雄联盟手游》活动 CG，以及动画《凡人修仙传》的音乐。
     h1: 为 SUGA、SUHO、三星与拳头游戏创作音乐。
     lead: 我是作曲家、音乐制作人，往返首尔与北京两地，主要为 K-pop 艺人、全球品牌广告和游戏创作、制作音乐。2025 年国产动画排名第一的《凡人修仙传》，我也参与了音乐创作。
     cta: 洽谈合作
-    portrait_alt: Simon Ton
+    portrait_alt: 孙真英
     caption: 伯克利音乐学院 · 当代写作与制作专业
     facts:
       - { n: "47", label: "广告、MV 与游戏原声作品" }
@@ -457,8 +457,8 @@ zh:
       unpacked: { title: "Galaxy Unpacked 预告片", desc: "2024 年 1 月与 2025 年 1 月新品发布会邀请函", count: "2 支预告片" }
       aito: { title: 问界 M7, desc: "新车上市推广", count: 2 支广告片 }
   games:
-    title: "游戏音乐 | Simon Ton"
-    description: "Simon Ton 为《英雄联盟手游》《Tribes 3: Rivals》等游戏创作的主题曲、游戏原声和 CG 配乐。"
+    title: "游戏音乐 | 孙真英"
+    description: "孙真英为《英雄联盟手游》《Tribes 3: Rivals》等游戏创作的主题曲、游戏原声和 CG 配乐。"
     h1: 游戏
     lead: "我为拳头游戏的《英雄联盟手游》、Hi-Rez Studios 的《Tribes 3: Rivals》等游戏创作主题曲、原声音乐和 CG 配乐。"
     studio: 开发商
@@ -467,16 +467,16 @@ zh:
     play: 观看
     band_title: 需要游戏配乐？欢迎来信。
   about:
-    title: "关于 | Simon Ton（孙真英）"
-    description: Simon Ton（孙真英），往返首尔与北京两地的作曲家、音乐制作人，曾为 SUGA、SUHO、三星、拳头游戏等创作音乐。
+    title: "关于 | 孙真英（Simon Ton）"
+    description: 孙真英（Simon Ton），往返首尔与北京两地的作曲家、音乐制作人，曾为 SUGA、SUHO、三星、拳头游戏等创作音乐。
     label: 关于
-    h1: 我是 Simon Ton（孙真英），作曲家、音乐制作人，往返首尔与北京两地。
+    h1: 我是孙真英（Simon Ton），作曲家、音乐制作人，往返首尔与北京两地。
     bio:
       - 三星携手 BTS 成员 SUGA 的 Galaxy Z Fold5 广告、帝亚吉欧携手 EXO 成员 SUHO 的 DRINKiQ MV，音乐都由我创作。此外，我也和拳头游戏、Hi-Rez Studios、LG、现代摩比斯、华为、问界等品牌合作过。
       - "我也参与了动画《凡人修仙传》的音乐创作。这部动画由原力动画制作、万维猫动画出品，在哔哩哔哩播出，2025 年位列国产动画第一，累计播放量 435 亿，豆瓣评分 9.4。"
       - 我的作品涉及广告、游戏、动画和影视，也为移动应用和硬件产品做音频 UX；风格上从管弦乐到电子、流行都有涉猎。
       - 我毕业于伯克利音乐学院，主修当代写作与制作。
-    photo_alt: Simon Ton 在钢琴前，手持一页乐谱
+    photo_alt: 孙真英在钢琴前，手持一页乐谱
     cta: 洽谈合作
     does: 专业领域
     skills:
@@ -488,21 +488,21 @@ zh:
     credits_head: { project: 项目, client: 合作方, format: 类型 }
     clients: 合作客户
   contact:
-    title: "联系 | Simon Ton"
-    description: 联系 Simon Ton 洽谈合作。如有艺人项目、广告或游戏音乐需求，请发邮件至 simontonofficial@gmail.com。
+    title: "联系 | 孙真英"
+    description: 联系孙真英洽谈合作。如有艺人项目、广告或游戏音乐需求，请发邮件至 simontonofficial@gmail.com。
     label: 联系
     h1: 期待与您合作。
     lead: 欢迎直接发邮件洽谈艺人项目、广告或游戏音乐合作，我和经纪人会尽快回复您。我常驻首尔与北京，可用中文、韩语、英语沟通。
     copy: 复制邮箱
     copied: 已复制
-    photo_alt: 抱着木吉他的 Simon Ton
+    photo_alt: 抱着木吉他的孙真英
     take_on: 合作范围
     kinds:
       - { name: 艺人与厂牌, text: "为单曲、专辑和 MV 作曲、制作。" }
       - { name: 广告, text: "为品牌广告、发布会预告片和艺人合作广告创作原创音乐。" }
       - { name: 游戏, text: "为游戏创作主题曲、原声音乐和 CG 配乐。" }
   notfound:
-    title: "页面不存在 | Simon Ton"
+    title: "页面不存在 | 孙真英"
     description: 您访问的页面不存在。
     h1: 页面不存在
     back: 返回作品页
