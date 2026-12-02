@@ -41,3 +41,12 @@ YouTube Shorts are listed by ID in `_data/shorts.yml`, so they play in a tall fr
 - **About credits table:** `_data/credits.yml`.
 - **All page copy, in English, Korean, Chinese, and Japanese:** `_data/i18n.yml`. Simon speaks in the first person; lists use the serial comma in English.
 - **Accent colour:** `--accent` and `--accent-text` at the top of `assets/css/site.css`.
+
+# Search engines
+
+The site is verified in Google Search Console, Bing Webmaster Tools, and Naver Search Advisor. Keep these in place, or the site loses its verification:
+
+- `google6a555ec8c91b3ac6.html` in the site root (Google)
+- the `msvalidate.01` tag (Bing) and the `naver-site-verification` tag (Naver) in `_layouts/default.html`
+
+`sitemap.xml` lists every page in all four languages and is built automatically; there's nothing to update when content changes.
