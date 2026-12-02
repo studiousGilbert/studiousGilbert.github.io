@@ -1,6 +1,61 @@
-/* Preserve the original Elementor rows above the phone breakpoint. */
+/* Client logos sit on matching white cards at every width, so logos with
+   their own white backgrounds do not stand out against the page. */
 .about-clients {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 1140px;
+    margin: 2.5rem auto 0;
+    padding-inline: 10px;
+}
+
+.about-clients > .elementor-section,
+.about-clients > .elementor-section > .elementor-container {
     display: contents;
+}
+
+.elementor-28 .about-clients .elementor-column {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 8rem;
+    padding: 1.1rem 1.4rem;
+    border: 1px solid #dedede;
+    border-radius: .4rem;
+    background: #fff;
+}
+
+.elementor-28 .about-clients .elementor-widget-wrap,
+.elementor-28 .about-clients .elementor-widget-image > .elementor-widget-container {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.elementor-28 .about-clients .elementor-widget-image {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.elementor-28 .about-clients .elementor-widget-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .about-clients {
+        gap: .75rem;
+    }
+
+    .elementor-28 .about-clients .elementor-column {
+        height: 6.5rem;
+        padding: .8rem;
+    }
 }
 
 @media (max-width: 767px) {
@@ -59,50 +114,17 @@
     }
 
     .about-clients {
-        display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(.5rem, 2.2vw, .85rem);
         max-width: 34rem;
         margin: 1.75rem auto 0;
+        padding-inline: 0;
         padding-block-start: 1.25rem;
         border-block-start: 1px solid #d5d5d5;
     }
 
-    .about-clients > .elementor-section,
-    .about-clients > .elementor-section > .elementor-container {
-        display: contents;
-    }
-
     .elementor-28 .about-clients .elementor-column {
-        display: block;
-        width: 100%;
-        min-width: 0;
         height: clamp(4.5rem, 18vw, 6rem);
         padding: .55rem;
-        border: 1px solid #dedede;
-        border-radius: .4rem;
-        background: #fff;
-    }
-
-    .elementor-28 .about-clients .elementor-widget-wrap,
-    .elementor-28 .about-clients .elementor-widget-image > .elementor-widget-container {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-    }
-
-    .elementor-28 .about-clients .elementor-widget-image {
-        width: 100%;
-        max-width: 100%;
-        height: 100%;
-        margin: 0;
-    }
-
-    .elementor-28 .about-clients .elementor-widget-image img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
     }
 }
