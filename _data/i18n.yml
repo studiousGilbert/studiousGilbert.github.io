@@ -17,6 +17,7 @@ en:
   og_locale: en_US
   label: EN
   prefix: ""
+  name: Simon Ton
   role: Composer & producer
   skip: Skip to content
   nav: { work: Work, games: Games, about: About, contact: Contact }
@@ -328,6 +329,7 @@ zh:
   og_locale: zh_CN
   label: 中文
   prefix: /zh
+  name: 孙真英
   role: 作曲家、音乐制作人
   skip: 跳至正文
   nav: { work: 作品, games: 游戏, about: 关于, contact: 联系 }

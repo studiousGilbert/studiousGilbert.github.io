@@ -62,7 +62,7 @@
 <meta name="robots" content="noindex">
 {%- endif %}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Simon Ton">
+<meta property="og:site_name" content="{{ t.name | default: i18n.en.name }}">
 <meta property="og:title" content="{{ copy.title | escape }}">
 <meta property="og:description" content="{{ copy.description | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ here }}">
@@ -102,7 +102,7 @@
 <header class="site-header" data-header>
   <div class="wrap header-row">
     <a class="brand" href="{{ t.prefix }}/">
-      <span class="brand-name">Simon Ton</span>
+      <span class="brand-name">{{ t.name | default: i18n.en.name }}</span>
       <span class="brand-role">{{ t.role }}</span>
     </a>
     <nav class="nav" aria-label="{{ t.nav_label }}">
@@ -140,14 +140,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <a class="footer-name" href="{{ t.prefix }}/">Simon Ton</a>
+    <a class="footer-name" href="{{ t.prefix }}/">{{ t.name | default: i18n.en.name }}</a>
     <nav class="footer-nav" aria-label="{{ t.nav_label }}">
       {%- for key in items %}
       <a href="{{ t.prefix }}{{ paths[key] }}">{{ t.nav[key] }}</a>
       {%- endfor %}
       <a href="mailto:simontonofficial@gmail.com">simontonofficial<wbr>@gmail.com</a>
     </nav>
-    <span class="footer-copy">© {{ site.time | date: '%Y' }} Simon Ton</span>
+    <span class="footer-copy">© {{ site.time | date: '%Y' }} {{ t.name | default: i18n.en.name }}</span>
   </div>
 </footer>
 
