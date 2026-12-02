@@ -105,6 +105,22 @@ main:focus { outline: none; }
 .btn:active { transform: scale(.98); }
 .btn-accent { background: var(--accent); color: var(--accent-ink); }
 .btn-accent:hover { background: #c9ad7e; }
+/* Call-to-action hover: the label rolls up and an identical copy rolls in from below (site.js builds the
+   pair), and on brass a soft band of light crosses the button once, like light catching the metal. */
+.btn-roll { position: relative; z-index: 1; display: inline-block; overflow: hidden; line-height: 1.5; }
+.btn-roll > span { display: block; }
+.btn-roll > span + span { position: absolute; left: 0; top: 100%; }
+.btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+.btn-accent::after {
+  content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 252, 240, .42) 50%, transparent 68%);
+  transform: translateX(-130%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-roll > span { transition: transform 520ms cubic-bezier(.65, 0, .25, 1); }
+  .btn:hover .btn-roll > span { transform: translateY(-100%); }
+  .btn-accent:hover::after { transform: translateX(130%); transition: transform 900ms cubic-bezier(.3, .6, .2, 1); }
+}
 .btn-line { border-color: var(--rule-strong); }
 .btn-line:hover { border-color: var(--ink); }
 .btn-dark { background: var(--paper-ink); color: var(--paper); }

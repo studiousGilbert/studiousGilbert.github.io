@@ -15,6 +15,24 @@
     });
   });
 
+  // Call-to-action buttons roll their label on hover: the visible label and a copy below it, which is
+  // hidden from screen readers, sit in a one-line window (see .btn-roll in site.css).
+  each(doc.querySelectorAll(".btn-accent, .btn-dark"), function (btn) {
+    if (btn.children.length || !btn.textContent.trim()) { return; }
+    var label = btn.textContent.trim();
+    var roll = doc.createElement("span");
+    var first = doc.createElement("span");
+    var second = doc.createElement("span");
+    roll.className = "btn-roll";
+    first.textContent = label;
+    second.textContent = label;
+    second.setAttribute("aria-hidden", "true");
+    roll.appendChild(first);
+    roll.appendChild(second);
+    btn.textContent = "";
+    btn.appendChild(roll);
+  });
+
   // iOS only applies :active styles once a touch listener exists.
   doc.addEventListener("touchstart", function () {}, { passive: true });
 
