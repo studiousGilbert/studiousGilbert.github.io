@@ -8,6 +8,13 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
+  // Remember a language picked in the switcher, so the home page never overrides it.
+  each(doc.querySelectorAll(".langs a[hreflang]"), function (link) {
+    link.addEventListener("click", function () {
+      try { localStorage.setItem("lang", link.getAttribute("hreflang").split("-")[0]); } catch (e) {}
+    });
+  });
+
   // iOS only applies :active styles once a touch listener exists.
   doc.addEventListener("touchstart", function () {}, { passive: true });
 
@@ -40,30 +47,39 @@
   // Figures count up once when they first come into view (skipped for reduced motion).
   var counters = doc.querySelectorAll("[data-count]");
   if ("IntersectionObserver" in window && !reduce.matches && counters.length) {
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var run = function (el) {
+    // Quadratic ease-out over 2.4 s: each digit is readable on the way up, and it slows onto the figure.
+    var ease = function (t) { return 1 - (1 - t) * (1 - t); };
+    var order = 0;
+    var prepare = function (el) {
       var text = el.textContent;
       var m = text.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
-      if (!m || parseFloat(m[2]) < 5) { return; }
-      var target = parseFloat(m[2]);
-      var decimals = (m[2].split(".")[1] || "").length;
+      if (!m || parseFloat(m[2]) < 5) { return false; }
+      el._count = { text: text, pre: m[1], target: parseFloat(m[2]), post: m[3], decimals: (m[2].split(".")[1] || "").length };
       el.style.minWidth = el.getBoundingClientRect().width + "px";
-      var start = null, duration = 800;
+      el.textContent = m[1] + (0).toFixed(el._count.decimals) + m[3];
+      return true;
+    };
+    var run = function (el) {
+      var c = el._count, start = null, duration = 2400;
       var frame = function (now) {
         if (start === null) { start = now; }
         var t = Math.min(1, (now - start) / duration);
-        el.textContent = m[1] + (target * ease(t)).toFixed(decimals) + m[3];
-        if (t < 1) { window.requestAnimationFrame(frame); } else { el.textContent = text; el.style.minWidth = ""; }
+        el.textContent = c.pre + (c.target * ease(t)).toFixed(c.decimals) + c.post;
+        if (t < 1) { window.requestAnimationFrame(frame); } else { el.textContent = c.text; el.style.minWidth = ""; }
       };
-      el.textContent = m[1] + (0).toFixed(decimals) + m[3];
       window.requestAnimationFrame(frame);
     };
     var co = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { co.unobserve(e.target); window.setTimeout(function () { run(e.target); }, 120); }
+        if (e.isIntersecting) {
+          co.unobserve(e.target);
+          var delay = 350 + Math.min(order, 3) * 180;
+          order += 1;
+          window.setTimeout(function () { run(e.target); }, delay);
+        }
       });
     }, { rootMargin: "0px 0px -12% 0px" });
-    each(counters, function (el) { co.observe(el); });
+    each(counters, function (el) { if (prepare(el)) { co.observe(el); } });
   }
 
   // Header: solid after a few pixels, hides on scroll down, returns on any scroll up.

@@ -42,7 +42,7 @@ en:
     animated-series: Animated series
   band:
     title: Available for artist projects, campaigns, and games.
-    text: Email me directly. I work in English, Korean, and Chinese.
+    text: Email me directly. I work in Korean, Chinese, and English.
     cta: Start a project
   work:
     title: Simon Ton, composer and producer
@@ -158,7 +158,7 @@ ko:
     animated-series: 애니메이션 시리즈
   band:
     title: 아티스트 프로젝트, 캠페인, 게임 음악 의뢰를 받고 있습니다.
-    text: 이메일로 바로 연락해 주세요. 영어, 한국어, 중국어로 소통할 수 있습니다.
+    text: 이메일로 바로 연락해 주세요. 한국어, 중국어, 영어로 소통할 수 있습니다.
     cta: 프로젝트 문의
   work:
     title: "사이먼 톤 | 작곡가 겸 프로듀서"
@@ -274,7 +274,7 @@ zh:
     animated-series: 动画剧集
   band:
     title: 承接艺人项目、广告和游戏音乐创作。
-    text: 请直接发邮件联系我。工作语言为英语、韩语和中文。
+    text: 请直接发邮件联系我。工作语言为韩语、中文和英语。
     cta: 洽谈合作
   work:
     title: "Simon Ton | 作曲家、音乐制作人"
@@ -390,7 +390,7 @@ ja:
     animated-series: アニメシリーズ
   band:
     title: アーティスト作品、キャンペーン、ゲームのご依頼を承っています。
-    text: メールで直接ご連絡ください。英語・韓国語・中国語に対応しています。
+    text: メールで直接ご連絡ください。韓国語・中国語・英語に対応しています。
     cta: 制作のご相談
   work:
     title: "サイモン・トン｜作曲家・プロデューサー"

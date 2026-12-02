@@ -19,6 +19,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+{%- if ref == 'work' and t.code == 'en' %}
+<script>
+/* First visit to the English home page: send visitors whose browser prefers Korean, Chinese, or Japanese
+   to that version. A language picked in the switcher is remembered and always wins; visitors arriving
+   from another page of this site are never redirected. */
+(function () {
+  try {
+    var saved = localStorage.getItem("lang");
+    var internal = document.referrer && new URL(document.referrer).host === location.host;
+    if (saved) { if (saved !== "en" && !internal) { location.replace("/" + saved + "/"); } return; }
+    if (internal) { return; }
+    var pick = "en", list = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      if (l.indexOf("ko") === 0) { pick = "ko"; break; }
+      if (l.indexOf("zh") === 0) { pick = "zh"; break; }
+      if (l.indexOf("ja") === 0) { pick = "ja"; break; }
+      if (l.indexOf("en") === 0) { break; }
+    }
+    localStorage.setItem("lang", pick);
+    if (pick !== "en") { location.replace("/" + pick + "/"); }
+  } catch (e) {}
+})();
+</script>
+{%- endif %}
 <meta name="theme-color" content="#0c0c0d">
 <title>{{ copy.title }}</title>
 <meta name="description" content="{{ copy.description | escape }}">
