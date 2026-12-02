@@ -47,6 +47,16 @@
     place-items: center;
 }
 
+/* Layers: thumbnail and play button, then each player's shading, then its controls. */
+.video-facade::before,
+.video-facade::after {
+    z-index: 1;
+}
+
+.video-facade > :not(.video-facade__start) {
+    z-index: 2;
+}
+
 .video-facade__thumb {
     position: absolute;
     inset: 0;
@@ -82,8 +92,9 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 98px;
-    background: linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .3) 50%, rgba(0, 0, 0, 0));
+    height: 70px;
+    /* YouTube's own shading, confirmed against its player over the same thumbnail. */
+    background: linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .6), rgba(0, 0, 0, 0));
     pointer-events: none;
 }
 
@@ -95,9 +106,8 @@
 
 .video-facade__yt-top {
     position: absolute;
-    inset: 9px 30px auto 24px;
-    display: flex;
-    align-items: center;
+    inset: 9px 30px auto 25px;
+    height: 46px;
     pointer-events: none;
 }
 
@@ -105,15 +115,17 @@
     pointer-events: auto;
 }
 
-/* The channel picture opens into a panel with the channel's name and subscribers. */
+/* The channel picture opens into a panel, laid over the title, with the channel's
+   name and subscribers. */
 .video-facade__yt-chip {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     z-index: 1;
     display: flex;
-    flex: none;
     align-items: center;
     max-width: 100%;
-    padding: 6px;
+    padding: 5px;
     border-radius: 25px;
     overflow: hidden;
 }
@@ -126,8 +138,8 @@
 
 .video-facade__yt-beacon {
     position: absolute;
-    top: 6px;
-    left: 6px;
+    top: 5px;
+    left: 5px;
     z-index: -1;
     width: 36px;
     height: 36px;
@@ -139,15 +151,16 @@
     display: none;
     flex-direction: column;
     min-width: 0;
-    padding: 0 14px 0 10px;
+    padding: 0 10px 0 8px;
     white-space: nowrap;
 }
 
 .video-facade__yt-chip-name {
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 16px;
-    line-height: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
 }
 
 .video-facade__yt-chip-subs {
@@ -157,7 +170,7 @@
 
 .video-facade__yt-chip:hover,
 .video-facade__yt-chip:focus-visible {
-    background-color: rgba(35, 35, 35, .9);
+    background-color: rgba(0, 0, 0, .8);
     animation: video-facade-yt-chip .5s cubic-bezier(.4, 0, .2, 1);
 }
 
@@ -172,11 +185,6 @@
     animation: video-facade-yt-chip-text .5s cubic-bezier(.4, 0, .2, 1);
 }
 
-.video-facade__yt-chip:hover + .video-facade__yt-heading,
-.video-facade__yt-chip:focus-visible + .video-facade__yt-heading {
-    visibility: hidden;
-}
-
 @keyframes video-facade-yt-chip {
     0% {
         background-color: transparent;
@@ -184,7 +192,7 @@
     }
 
     25% {
-        background-color: rgba(35, 35, 35, .9);
+        background-color: rgba(0, 0, 0, .8);
     }
 
     75% {
@@ -216,9 +224,11 @@
 }
 
 .video-facade__yt-heading {
+    position: absolute;
+    inset: 0 0 0 53px;
     display: grid;
+    align-content: center;
     min-width: 0;
-    padding-inline-start: 6px;
     text-shadow: 0 0 2px rgba(0, 0, 0, .5);
 }
 
@@ -243,7 +253,8 @@
     color: rgba(255, 255, 255, .85);
 }
 
-/* The frosted pills of YouTube's player: each button lights up inside the pill. */
+/* YouTube's dark overlay pills, which lighten under the pointer. The share and
+   watch-later icons each light up a circle inside their pill. */
 .video-facade__yt-actions,
 .video-facade__yt-watch {
     position: absolute;
@@ -253,9 +264,8 @@
     height: 48px;
     border-radius: 28px;
     background: rgba(0, 0, 0, .3);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    text-shadow: 0 0 2px #000;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
 .video-facade__yt-actions {
@@ -271,49 +281,50 @@
     height: 48px;
 }
 
-.video-facade__yt-action::before,
-.video-facade__yt-watch::after {
+.video-facade__yt-action::before {
     content: "";
     position: absolute;
-    border-radius: 40px;
+    top: 4px;
+    left: 4px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     background-color: transparent;
     transition: background-color .2s cubic-bezier(.05, 0, 0, 1);
     pointer-events: none;
 }
 
-.video-facade__yt-action::before {
-    inset: 4px 0;
-}
-
-.video-facade__yt-watch::after {
-    inset: 4px;
-}
-
-.video-facade__yt-action:hover::before,
-.video-facade__yt-watch:hover::after {
+.video-facade__yt-action:hover::before {
     background-color: rgba(255, 255, 255, .1);
 }
 
-.video-facade__yt-action:active::before,
-.video-facade__yt-watch:active::after {
+.video-facade__yt-action:active::before {
     background-color: rgba(255, 255, 255, .2);
 }
 
 .video-facade__yt-action svg {
+    position: relative;
     width: 24px;
     height: 24px;
     fill: #fff;
     stroke: #fff;
-    stroke-width: .5;
+    stroke-width: .9;
+    stroke-linejoin: round;
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8));
 }
 
 .video-facade__yt-watch {
     right: 30px;
     gap: 6px;
-    padding: 0 20px;
+    padding: 0 28px 0 27px;
     font-size: 17px;
     font-weight: 400;
+    text-shadow: 0 0 1px rgba(0, 0, 0, .8);
+}
+
+.video-facade a.video-facade__yt-watch:hover,
+.video-facade a.video-facade__yt-watch:active {
+    background: rgba(40, 40, 40, .6);
 }
 
 .video-facade__yt-logo {
@@ -323,7 +334,7 @@
 
 @container (max-width: 420px) {
     .video-facade__yt-top {
-        inset-inline: 10px 16px;
+        inset-inline: 11px 16px;
     }
 
     .video-facade__yt-actions {
