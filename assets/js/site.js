@@ -194,6 +194,8 @@
     var muteBtn = bar.querySelector('[data-pui="mute"]');
     var lastTile = null, yt = null, idleTimer, revealTimer, warmTimer, warming = false;
     var WARM_MS = 2000;
+    // Desktops and laptops only: phones stay on YouTube's own choice, which saves their data.
+    var hiresScreen = window.matchMedia("(hover: hover) and (pointer: fine)");
     var st = { playing: false, cur: 0, dur: 0, muted: false };
 
     // YouTube and Vimeo are blocked in some regions (mainland China among them). A tiny image probe
@@ -279,6 +281,7 @@
       frame.classList.remove("is-playing");
       stage.classList.remove("is-paused", "is-muted", "ui-on", "ui-idle");
       stage.classList.toggle("is-custom", custom);
+      stage.classList.toggle("is-hires", custom && window.devicePixelRatio >= 1.5 && hiresScreen.matches);
       var vertical = tile.hasAttribute("data-vertical");
       stage.classList.toggle("is-vertical", vertical);
       stage.parentNode.classList.toggle("is-vertical", vertical);

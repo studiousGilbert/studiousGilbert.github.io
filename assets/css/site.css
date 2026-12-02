@@ -411,6 +411,9 @@ html:has(.player[open]) { overflow: hidden; }
 /* YouTube: the player is taller than the window, so YouTube's title and "More videos" overlays
    land in its letterbox bands, outside the visible frame. The video itself is never cropped. */
 .player-stage.is-custom .player-frame iframe { top: -18%; height: 136%; }
+/* On high-density desktop screens the YouTube frame is built at twice its size and scaled down:
+   YouTube picks quality from the frame's size, so it serves 1080p where it would otherwise pick 720p. */
+.player-stage.is-custom.is-hires .player-frame iframe { width: 200%; height: 272%; transform: scale(.5); transform-origin: 0 0; }
 /* Shorts play in a tall frame with the credit beside it. */
 .player-inner.is-vertical { flex-direction: row; align-items: flex-end; width: auto; gap: 28px; }
 .player-inner.is-vertical .player-stage { height: min(calc(100vh - 120px), 860px); height: min(calc(100svh - 120px), 860px); aspect-ratio: 9 / 16; }
