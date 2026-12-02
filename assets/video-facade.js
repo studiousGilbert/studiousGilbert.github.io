@@ -1,7 +1,9 @@
-// Swap a video preview for its player only when it is tapped, so the page never holds
-// dozens of players in memory at once.
+// Swap a video preview for its player only when it is played, so the page never holds
+// dozens of players in memory at once. Links in the preview's title bar still open the
+// video or channel on the provider's site, as they do in the real player.
 document.addEventListener("click", function (event) {
-    var facade = event.target.closest && event.target.closest(".video-facade[data-embed]");
+    var start = event.target.closest && event.target.closest(".video-facade__start");
+    var facade = start && start.closest(".video-facade[data-embed]");
     if (!facade || event.ctrlKey || event.metaKey || event.shiftKey || event.button > 0) {
         return;
     }

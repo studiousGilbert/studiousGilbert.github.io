@@ -110,24 +110,88 @@
 {%- elsif embed_url != '' -%}
   {%- assign play_url = embed_url | append: '&autoplay=1' -%}
 {%- endif -%}
-{%- assign video_title = entry.title | default: provider | strip -%}
+
+{%- comment -%}
+  What the player shows before it is played comes from _data/video_details.json,
+  which scripts/update-video-details.mjs fills in. Without an entry, the preview
+  falls back to the title in _data/videos.csv.
+{%- endcomment -%}
+{%- assign details_key = provider | downcase | append: ':' | append: video_id -%}
+{%- assign details = site.data.video_details[details_key] -%}
+{%- assign video_title = details.title | default: entry.title | default: provider | strip -%}
+{%- assign channel = details.channel | default: '' -%}
+{%- assign channel_url = details.channel_url | default: '' -%}
+{%- assign avatar = details.avatar | default: '' -%}
+{%- assign thumbnail = details.thumbnail | default: '' -%}
+{%- assign watch_url = url -%}
+{%- if provider == 'YouTube' -%}
+  {%- assign watch_url = 'https://www.youtube.com/watch?v=' | append: video_id -%}
+  {%- if thumbnail == '' -%}
+    {%- assign thumbnail = 'https://i.ytimg.com/vi/' | append: video_id | append: '/hqdefault.jpg' -%}
+  {%- endif -%}
+{%- elsif provider == 'Vimeo' -%}
+  {%- assign watch_url = 'https://vimeo.com/' | append: video_id -%}
+{%- elsif provider == 'Bilibili' -%}
+  {%- assign watch_url = 'https://www.bilibili.com/video/' | append: video_id | append: '/' -%}
+  {%- if thumbnail != '' -%}{%- assign thumbnail = thumbnail | append: '@1280w_720h_1c' -%}{%- endif -%}
+  {%- if avatar != '' -%}{%- assign avatar = avatar | append: '@96w_96h_1c' -%}{%- endif -%}
+{%- endif -%}
+{%- assign initial = channel | default: video_title | slice: 0 -%}
 
 {%- if provider == 'Vimeo' and video_id == '779526468' -%}
 <a class="restricted-video" href="https://vimeo.com/779526468">View on Vimeo</a>
 {%- elsif embed_url != '' -%}
 {%- comment -%}
-  A lightweight preview stands in for the player until it is tapped. Loading dozens of
-  real players as the page scrolls runs mobile browsers out of memory, and they then
-  reload the tab. /assets/video-facade.js swaps in the iframe; without it, the link opens the video.
+  A lightweight copy of the player's preview stands in for the player until it is
+  tapped. Loading dozens of real players as the page scrolls runs mobile browsers out of
+  memory, and they then reload the tab. /assets/video-facade.js swaps in the iframe;
+  without it, the link opens the video.
 {%- endcomment -%}
-<a class="video-facade{% if provider != 'YouTube' %} video-facade--plain{% endif %}" data-embed="{{ play_url | escape }}" data-title="{{ include.page_name | escape }} video {{ include.slot | escape }} – {{ provider }}" href="{{ url | escape }}" aria-label="Play video: {{ video_title | escape }}">
-  {%- if provider == 'YouTube' -%}
-  <img alt="" decoding="async"{% unless include.slot == '1' %} loading="lazy"{% endunless %} src="https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg"/>
-  {%- else -%}
-  <span class="video-facade__title">{{ video_title | escape }}</span>
-  {%- endif -%}
-  <span aria-hidden="true" class="video-facade__play"></span>
-</a>
+<div class="video-facade video-facade--{{ provider | downcase }}" data-embed="{{ play_url | escape }}" data-title="{{ include.page_name | escape }} video {{ include.slot | escape }} – {{ provider }}">
+  <a aria-label="Play video: {{ video_title | escape }}" class="video-facade__start" href="{{ watch_url | escape }}">
+    {%- if thumbnail != '' -%}
+    <img alt="" class="video-facade__thumb" decoding="async"{% unless include.slot == '1' %} loading="lazy"{% endunless %} referrerpolicy="no-referrer" src="{{ thumbnail | escape }}"{% if provider == 'YouTube' %} onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ video_id }}/hqdefault.jpg'"{% endif %}/>
+    {%- endif -%}
+    {%- if provider == 'YouTube' -%}
+    <svg aria-hidden="true" class="video-facade__yt-play" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+    {%- endif -%}
+  </a>
+  {%- if provider == 'YouTube' %}
+  <div class="video-facade__yt-top">
+    <a aria-hidden="true" class="video-facade__avatar" href="{{ channel_url | default: watch_url | escape }}" rel="noopener" tabindex="-1" target="_blank">{% if avatar != '' %}<img alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="{{ avatar | escape }}"/>{% else %}{{ initial | escape }}{% endif %}</a>
+    <div class="video-facade__yt-heading">
+      <a class="video-facade__yt-title" href="{{ watch_url | escape }}" rel="noopener" target="_blank">{{ video_title | escape }}</a>
+      {%- if channel != '' %}
+      <a class="video-facade__yt-channel" href="{{ channel_url | escape }}" rel="noopener" target="_blank">{{ channel | escape }}</a>
+      {%- endif %}
+    </div>
+  </div>
+  <span aria-hidden="true" class="video-facade__yt-actions"><svg viewBox="0 0 24 24"><path d="M15 5.63 20.66 12 15 18.37V14h-1c-3.96 0-6.82 1.25-8.89 3.75.72-3.67 2.7-7.4 8.07-8.66l.82-.19V5.63M14 3v5.09C7.29 9.66 4.36 14.37 3 21c2.73-3.76 6.16-6 11-6v5l8-9-8-8z"/></svg><svg viewBox="0 0 24 24"><path d="M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3c-4.96 0-9 4.04-9 9s4.04 9 9 9 9-4.04 9-9-4.04-9-9-9m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/></svg></span>
+  <a class="video-facade__yt-watch" href="{{ watch_url | escape }}" rel="noopener" target="_blank">Watch on <svg aria-label="YouTube" class="video-facade__yt-logo" role="img" viewBox="0 0 90 21"><path d="M27.97 3.62A3.6 3.6 0 0 0 25.43 1.06C23.2.5 14.28.5 14.28.5S5.36.5 3.13 1.06A3.6 3.6 0 0 0 .6 3.62C0 5.87 0 10.5 0 10.5s0 4.63.6 6.88a3.6 3.6 0 0 0 2.53 2.56c2.23.56 11.15.56 11.15.56s8.92 0 11.15-.56a3.6 3.6 0 0 0 2.54-2.56c.6-2.25.6-6.88.6-6.88s0-4.63-.6-6.88zM11.43 14.79V6.21l7.42 4.29-7.42 4.29z" fill="#fff" fill-rule="evenodd"/><text fill="#fff" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="58" x="31.5" y="17.5">YouTube</text></svg></a>
+  {%- elsif provider == 'Vimeo' %}
+  <div class="video-facade__vm-top">
+    <a aria-hidden="true" class="video-facade__avatar" href="{{ channel_url | default: watch_url | escape }}" rel="noopener" tabindex="-1" target="_blank">{% if avatar != '' %}<img alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="{{ avatar | escape }}"/>{% else %}{{ initial | escape }}{% endif %}</a>
+    <div class="video-facade__vm-heading">
+      <a class="video-facade__vm-title" href="{{ watch_url | escape }}" rel="noopener" target="_blank">{{ video_title | escape }}</a>
+      {%- if channel != '' %}
+      <a class="video-facade__vm-byline" href="{{ channel_url | escape }}" rel="noopener" target="_blank">{{ channel | escape }}</a>
+      {%- endif %}
+    </div>
+  </div>
+  <span aria-hidden="true" class="video-facade__vm-actions"><svg viewBox="0 0 24 24"><path d="M12 20.5 3.8 12.6A5 5 0 0 1 12 6.2a5 5 0 0 1 8.2 6.4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm1-11h-2v5l4 2.4 1-1.6-3-1.8z"/></svg><svg viewBox="0 0 24 24"><path d="M3 11.5 21 4l-6.5 17-3-7.5z"/></svg><svg viewBox="0 0 24 24"><path d="m8.6 7.4-1.4-1.4L1.2 12l6 6 1.4-1.4L4 12zm6.8 0L20 12l-4.6 4.6 1.4 1.4 6-6-6-6z"/></svg><svg class="video-facade__vm-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+  <span aria-hidden="true" class="video-facade__vm-bar"><svg class="video-facade__vm-play" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg><span class="video-facade__vm-track"></span><svg class="video-facade__vm-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4z"/></svg><svg class="video-facade__vm-icon" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg><span class="video-facade__vm-logo">vimeo</span></span>
+  {%- elsif provider == 'Bilibili' %}
+  {%- assign minutes = details.duration | default: 0 | divided_by: 60 | floor -%}
+  {%- assign seconds = details.duration | default: 0 | modulo: 60 | floor -%}
+  <div class="video-facade__bl-top">
+    <a class="video-facade__bl-title" href="{{ watch_url | escape }}" rel="noopener" target="_blank"><span aria-hidden="true" class="video-facade__bl-logo">bilibili</span>{{ video_title | escape }}</a>
+    {%- if channel != '' %}
+    <a class="video-facade__bl-channel" href="{{ channel_url | escape }}" rel="noopener" target="_blank"><span aria-hidden="true" class="video-facade__avatar">{% if avatar != '' %}<img alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="{{ avatar | escape }}"/>{% else %}{{ initial | escape }}{% endif %}</span>{{ channel | escape }}<span aria-hidden="true" class="video-facade__bl-follow">+ 关注</span></a>
+    {%- endif %}
+  </div>
+  <span aria-hidden="true" class="video-facade__bl-bar"><svg class="video-facade__bl-play" viewBox="0 0 20 20"><path d="M5 3.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 5 3.5z"/></svg>{% if details.duration %}<span>00:00 / {{ minutes | prepend: '00' | slice: -2, 2 }}:{{ seconds | prepend: '00' | slice: -2, 2 }}</span>{% endif %}</span>
+  {%- endif %}
+</div>
 {%- else -%}
 <span role="status">Video unavailable</span>
 {%- endif -%}
