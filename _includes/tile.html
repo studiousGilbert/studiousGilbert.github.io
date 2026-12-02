@@ -81,7 +81,7 @@
     {%- if host == 'www.youtube-nocookie.com' -%}
       {%- assign youtube_host = host -%}
     {%- endif -%}
-    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=1&rel=0&playsinline=0' -%}
+    {%- assign embed_url = 'https://' | append: youtube_host | append: '/embed/' | append: video_id | append: '?controls=1&rel=0&playsinline=0&iv_load_policy=3&cc_load_policy=0' -%}
   {%- endif -%}
 {%- elsif provider == 'Bilibili' -%}
   {%- assign id_prefix = video_id | slice: 0, 2 -%}

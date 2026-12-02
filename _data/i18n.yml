@@ -62,7 +62,6 @@ en:
         - { n: "43.5B", label: "views" }
         - { n: "9.4", label: "Douban’s top-rated animated series of 2025" }
     selected: Selected work
-    hover_hint: Hover any piece for its credit
     clients: Clients and artists
     all: All work
     filter_label: Filter work
@@ -176,7 +175,6 @@ ko:
         - { n: "435억 회", label: "누적 조회수" }
         - { n: "9.4", label: "2025년 더우반 최고 평점 애니메이션 시리즈" }
     selected: 대표 작업
-    hover_hint: 작업에 마우스를 올리면 크레딧이 보입니다
     clients: 클라이언트와 아티스트
     all: 전체 작업
     filter_label: 작업 분류
@@ -290,7 +288,6 @@ zh:
         - { n: "435 亿", label: "累计播放量" }
         - { n: "9.4", label: "豆瓣 2025 评分最高动画剧集榜首" }
     selected: 精选作品
-    hover_hint: 鼠标悬停在作品上即可查看制作信息
     clients: 合作客户和艺人
     all: 全部作品
     filter_label: 筛选作品
@@ -404,7 +401,6 @@ ja:
         - { n: "435億回", label: "累計再生回数" }
         - { n: "9.4", label: "豆瓣（Douban）2025年 最高評価アニメシリーズ" }
     selected: 主な作品
-    hover_hint: カーソルを合わせるとクレジットを表示します
     clients: クライアントとアーティスト
     all: すべての作品
     filter_label: 作品を絞り込む

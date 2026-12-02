@@ -212,7 +212,6 @@ main:focus { outline: none; }
 @media (hover: none), (pointer: coarse) {
   .tile-shade, .tile-info, .tile-play { opacity: 1; transform: none; }
   .tile-play { width: 40px; height: 40px; }
-  .hover-hint { display: none; }
 }
 
 /* Filters */
