@@ -228,6 +228,9 @@ main:focus { outline: none; }
 .tile:active { transform: scale(.985); transition-duration: var(--t16); }
 .tile:focus-visible .tile-shade, .tile:focus-visible .tile-info, .tile:focus-visible .tile-play { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
+  /* Kept on its own layer at rest too: otherwise Chrome redraws the image when the zoom ends, and
+     the change in pixel rounding shows as a one-frame shift. */
+  .tile-media img { will-change: transform; backface-visibility: hidden; }
   .tile:hover .tile-media img { transform: scale(1.04); transition: transform var(--t4) var(--settle), opacity var(--t8) linear; }
   .tile:hover .tile-shade { opacity: 1; transition: opacity var(--t8) linear; }
   .tile:hover .tile-media::after, .tile:focus-visible .tile-media::after { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
