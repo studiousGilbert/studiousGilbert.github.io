@@ -5,7 +5,9 @@
     "channel_url": "https://space.bilibili.com/42521540",
     "avatar": "https://i2.hdslb.com/bfs/face/1c56dba19e470635c2767cf0fa7a610717ee2f56.jpg",
     "thumbnail": "https://i0.hdslb.com/bfs/archive/c42ac80b94e6882589b30b9a37e581bb0c9c17f1.jpg",
-    "duration": 57
+    "duration": 57,
+    "likes": "32",
+    "replies": "3"
   },
   "bilibili:BV1Wv4y1T7v1": {
     "title": "光随声动，律随心动。#AITO问界M7 让智能科技更有“温度”。",
@@ -13,7 +15,9 @@
     "channel_url": "https://space.bilibili.com/42521540",
     "avatar": "https://i2.hdslb.com/bfs/face/1c56dba19e470635c2767cf0fa7a610717ee2f56.jpg",
     "thumbnail": "https://i0.hdslb.com/bfs/archive/37a4063c1512515fb813b2e5dc34ab31b61385ee.jpg",
-    "duration": 52
+    "duration": 52,
+    "likes": "56",
+    "replies": "8"
   },
   "vimeo:836100126": {
     "title": "Smart Monitor M8 Full Feature Reveal Samsung",
@@ -27,6 +31,7 @@
     "channel": "Samsung",
     "channel_url": "https://www.youtube.com/@Samsung",
     "avatar": "https://yt3.googleusercontent.com/Ul4xFDiUAHZT1h8P7dDrNpW5RrVqff3b0-yKgZxSgn6QLXzkOJSmJnYsZS7l2L5LcfXXN7o-kw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "10.2M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/0hRJgt7VXMg/maxresdefault.jpg"
   },
   "youtube:167S-3yfeP8": {
@@ -34,6 +39,7 @@
     "channel": "homeless emperor",
     "channel_url": "https://www.youtube.com/@homelessemperor4680",
     "avatar": "https://yt3.googleusercontent.com/4goNG4E1JE0zYAp9GlsZ7btJcF3REH_1LjUuyAOMVH5rzoVQbesfzp62eoa4wTNSLUqF-Q9GAA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "",
     "thumbnail": "https://i.ytimg.com/vi/167S-3yfeP8/maxresdefault.jpg"
   },
   "youtube:2mcdLYJulX8": {
@@ -41,6 +47,7 @@
     "channel": "LG유플러스 (LG Uplus)",
     "channel_url": "https://www.youtube.com/@lguplus",
     "avatar": "https://yt3.googleusercontent.com/MXGutyn0ZJqNgLb5bPGj514zS9oX9MKi4meTIzzbivk7EGDT3E6Og8p4BFEHc4nF_28WZ5G7uDs=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "654K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/2mcdLYJulX8/maxresdefault.jpg"
   },
   "youtube:45qtY1665L8": {
@@ -48,6 +55,7 @@
     "channel": "Simon Ton",
     "channel_url": "https://www.youtube.com/@SimonTonMusic",
     "avatar": "https://yt3.googleusercontent.com/fZi5rUzgb9zXaksxzCRH28bL1B99tc1GZaJSHIIKy4tTK9tBEXpG98s2AyHTcTQroy3AeGQA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "135 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/45qtY1665L8/hqdefault.jpg"
   },
   "youtube:4DBi6GqXgic": {
@@ -55,6 +63,7 @@
     "channel": "Samsung Latinoamérica y Caribe",
     "channel_url": "https://www.youtube.com/@SamsungLatin",
     "avatar": "https://yt3.googleusercontent.com/3g6yCx5qyfMk82S9PZPlaDAFiBNQO9JILAUdBDQLZryvxYMpkElZByL3iXbMda9aWXX3-gILRw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "359K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/4DBi6GqXgic/maxresdefault.jpg"
   },
   "youtube:5eLnPLXoNkw": {
@@ -62,6 +71,7 @@
     "channel": "Samsung Malaysia ",
     "channel_url": "https://www.youtube.com/@SamsungMalaysia",
     "avatar": "https://yt3.googleusercontent.com/ZQA7Z3cOv1MHqodtSpzwKUFn41lSDPDG5HuVGqk3aLa2LwL44jDW9F-Jc-KSnQY86FOVOtZ6VIo=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "666K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/5eLnPLXoNkw/maxresdefault.jpg"
   },
   "youtube:6yBa_nrHFVc": {
@@ -69,6 +79,7 @@
     "channel": "Samsung",
     "channel_url": "https://www.youtube.com/@Samsung",
     "avatar": "https://yt3.googleusercontent.com/Ul4xFDiUAHZT1h8P7dDrNpW5RrVqff3b0-yKgZxSgn6QLXzkOJSmJnYsZS7l2L5LcfXXN7o-kw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "10.2M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/6yBa_nrHFVc/maxresdefault.jpg"
   },
   "youtube:7ah7cVzwWWg": {
@@ -76,6 +87,7 @@
     "channel": "Samsung Canada",
     "channel_url": "https://www.youtube.com/@samsungcanada",
     "avatar": "https://yt3.googleusercontent.com/swFv-d7gfaFA3oZnsebXpae8fiGqKotSupKEuVhZOcpPfiwVNLhdQUXB-ZABuqf8nJISlOZG=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "72.1K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/7ah7cVzwWWg/maxresdefault.jpg"
   },
   "youtube:8SRtQ-cuofY": {
@@ -83,6 +95,7 @@
     "channel": "Samsung Nepal",
     "channel_url": "https://www.youtube.com/@SamsungNepal",
     "avatar": "https://yt3.googleusercontent.com/8rdBCNGYcZc0jrXBJiZMbPNPYdEynCoOSnq_ZwRiXO60q8vQ3VWaSvd1_0QhI767lLgEJt8TCi4=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "7.27K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/8SRtQ-cuofY/maxresdefault.jpg"
   },
   "youtube:8sipbsiwCpE": {
@@ -90,6 +103,7 @@
     "channel": "Simon Ton",
     "channel_url": "https://www.youtube.com/@SimonTonMusic",
     "avatar": "https://yt3.googleusercontent.com/fZi5rUzgb9zXaksxzCRH28bL1B99tc1GZaJSHIIKy4tTK9tBEXpG98s2AyHTcTQroy3AeGQA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "135 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/8sipbsiwCpE/maxresdefault.jpg"
   },
   "youtube:AgUM1XXI6nY": {
@@ -97,6 +111,7 @@
     "channel": "Samsung UK",
     "channel_url": "https://www.youtube.com/@samsunguk",
     "avatar": "https://yt3.googleusercontent.com/lkmTF6zR2WN1CJjtXJGSUfbIyybJ6neXGy4ns7r3ojjU8O8j2eM4d9V9t9Hp8-dNVZc5aarLTg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "221K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/AgUM1XXI6nY/maxresdefault.jpg"
   },
   "youtube:BPdawYBK1b4": {
@@ -104,6 +119,7 @@
     "channel": "Samsung Argentina",
     "channel_url": "https://www.youtube.com/@SamsungArgentina",
     "avatar": "https://yt3.googleusercontent.com/EWNctqmFtJCCdwQYHywjbm7ixqbv9wY_ZYKTnPHP17vBa6rd5Hw0vT1np_r7pBJeoZQPeV7Msw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "404K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/BPdawYBK1b4/maxresdefault.jpg"
   },
   "youtube:FQldjV-y7QM": {
@@ -111,6 +127,7 @@
     "channel": "Samsung Ghana",
     "channel_url": "https://www.youtube.com/@SamsungElectronicsGhana",
     "avatar": "https://yt3.googleusercontent.com/wC2l-epL01m6DyEMmnLydP1S_KXDa_t8ugufRxDqvLaZPSi3uxMAWQLRoq3UW97Lz1924k-W=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "12.3K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/FQldjV-y7QM/maxresdefault.jpg"
   },
   "youtube:Fx1bPiyzzcI": {
@@ -118,6 +135,7 @@
     "channel": "잡코리아x알바몬 𝚋𝚢 𝚆𝚘𝚛𝚡𝚙𝚑𝚎𝚛𝚎",
     "channel_url": "https://www.youtube.com/@jobkorea_albamon",
     "avatar": "https://yt3.googleusercontent.com/RHLVpVmVbLumLnB5FTQWp030X6-lIJ_iP1zjUrND2ud-YorsRSPwFUG3obtwYepKDyQaJJq0LRY=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "176K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/Fx1bPiyzzcI/maxresdefault.jpg"
   },
   "youtube:JAL6HDcEJ18": {
@@ -125,6 +143,7 @@
     "channel": "Samsung Japan公式",
     "channel_url": "https://www.youtube.com/@SamsungJPN",
     "avatar": "https://yt3.googleusercontent.com/OWYvEJUDHsNDRZCMCpksSU9TeFh3zK2S9Ia-p15ZgD0o8gENjA_g-dq-2J5bG7MdZmu28jrXHQ=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "200K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/JAL6HDcEJ18/maxresdefault.jpg"
   },
   "youtube:JVj_lHANTV4": {
@@ -132,6 +151,7 @@
     "channel": "Samsung Canada",
     "channel_url": "https://www.youtube.com/@samsungcanada",
     "avatar": "https://yt3.googleusercontent.com/swFv-d7gfaFA3oZnsebXpae8fiGqKotSupKEuVhZOcpPfiwVNLhdQUXB-ZABuqf8nJISlOZG=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "72.1K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/JVj_lHANTV4/maxresdefault.jpg"
   },
   "youtube:LikpiOOXH8I": {
@@ -139,6 +159,7 @@
     "channel": "Samsung South Africa",
     "channel_url": "https://www.youtube.com/@SamsungSouthAfricaChannel",
     "avatar": "https://yt3.googleusercontent.com/Mv-O666KFYEhsB8V2ClU1-Jz7pPfHfAFL9NWC0Qw-T63_q1aehrAYwoEdJYxF1h2W9xKV8PzUg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "121K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/LikpiOOXH8I/maxresdefault.jpg"
   },
   "youtube:NVByyGbqXrs": {
@@ -146,6 +167,7 @@
     "channel": "YES24",
     "channel_url": "https://www.youtube.com/@yes24_official",
     "avatar": "https://yt3.googleusercontent.com/5seHieWMJAZN6N4_xBB10uPL6ZZGu4Ls1MnwajAltBiqliQnRz_C6V14Zt408QQEMEsgdqfpM2U=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "218K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/NVByyGbqXrs/maxresdefault.jpg"
   },
   "youtube:NuNH4S-FhEY": {
@@ -153,6 +175,7 @@
     "channel": "Simon Ton",
     "channel_url": "https://www.youtube.com/@SimonTonMusic",
     "avatar": "https://yt3.googleusercontent.com/fZi5rUzgb9zXaksxzCRH28bL1B99tc1GZaJSHIIKy4tTK9tBEXpG98s2AyHTcTQroy3AeGQA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "135 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/NuNH4S-FhEY/maxresdefault.jpg"
   },
   "youtube:PqucN9NYDQI": {
@@ -160,6 +183,7 @@
     "channel": "YikeZ",
     "channel_url": "https://www.youtube.com/@YikeZGG",
     "avatar": "https://yt3.googleusercontent.com/j-xFRnWRo0XRiKEMT1syvpkNqtL7d-EwwQx4n9Rk9GqRxpWWPdE1151oloSyJ9oBztyDGAzZ=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "81.5K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/PqucN9NYDQI/maxresdefault.jpg"
   },
   "youtube:QHrYMzyKp3E": {
@@ -167,6 +191,7 @@
     "channel": "Samsung US",
     "channel_url": "https://www.youtube.com/@SamsungUS",
     "avatar": "https://yt3.googleusercontent.com/xJPfc5kK9teARIBAF-KS240-JRYVWM_eMYOaMVzrkLQz3lreQ8kntvYZw9L5dBGoPwY_VAoF=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "2.05M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/QHrYMzyKp3E/maxresdefault.jpg"
   },
   "youtube:Qv9T7aJQnBk": {
@@ -174,6 +199,7 @@
     "channel": "Samsung Singapore",
     "channel_url": "https://www.youtube.com/@samsungsingapore",
     "avatar": "https://yt3.googleusercontent.com/VB_UQ8lf07A-yZCQMEMIie5rVqd7C9RovZ7EJAVnqJN2Mq4xlYmOGupYdIL5fUT0EZJ-qJZZHjg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "89.6K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/Qv9T7aJQnBk/maxresdefault.jpg"
   },
   "youtube:SK8_C7mJrcI": {
@@ -181,6 +207,7 @@
     "channel": "대상 DAESANG ",
     "channel_url": "https://www.youtube.com/@DAESANG",
     "avatar": "https://yt3.googleusercontent.com/UGJpLrZkEdbCDTFulkdMEeaHyBDTnRM1TU5pJhRspBolEQsh8AfP8MRTTYveqmUlXIF4y156=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "18.3K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/SK8_C7mJrcI/maxresdefault.jpg"
   },
   "youtube:SnZZl90N8nc": {
@@ -188,6 +215,7 @@
     "channel": "Samyangfoods삼양식품",
     "channel_url": "https://www.youtube.com/@samyangfoods",
     "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_l4o6EV2Hs-eL5p5zyb87w2KeE4_GL4ESjbJr9Wqg4sahE=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "20K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/SnZZl90N8nc/maxresdefault.jpg"
   },
   "youtube:U7yiPyXRC4A": {
@@ -195,6 +223,7 @@
     "channel": "Samsung",
     "channel_url": "https://www.youtube.com/@Samsung",
     "avatar": "https://yt3.googleusercontent.com/Ul4xFDiUAHZT1h8P7dDrNpW5RrVqff3b0-yKgZxSgn6QLXzkOJSmJnYsZS7l2L5LcfXXN7o-kw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "10.2M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/U7yiPyXRC4A/sddefault.jpg"
   },
   "youtube:WZxreUl8h5k": {
@@ -202,6 +231,7 @@
     "channel": "Samsung US",
     "channel_url": "https://www.youtube.com/@SamsungUS",
     "avatar": "https://yt3.googleusercontent.com/xJPfc5kK9teARIBAF-KS240-JRYVWM_eMYOaMVzrkLQz3lreQ8kntvYZw9L5dBGoPwY_VAoF=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "2.05M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/WZxreUl8h5k/maxresdefault.jpg"
   },
   "youtube:WrpPZtBcuHY": {
@@ -209,6 +239,7 @@
     "channel": "Samsung SriLanka",
     "channel_url": "https://www.youtube.com/@SamsungSriLanka",
     "avatar": "https://yt3.googleusercontent.com/yL5AJspsDdg2vzrkjJG17sjRpTi4Zb5MF97N1K0xkcQpTu_yUDSMDAY_t9k0Gpro9U4w2ao8wQ=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "17K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/WrpPZtBcuHY/maxresdefault.jpg"
   },
   "youtube:Z3vF5nhInFI": {
@@ -216,6 +247,7 @@
     "channel": "Speevil",
     "channel_url": "https://www.youtube.com/@Speevil",
     "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_l6AFa1FIy6nMLPgKSCpng295CP-cqyNTDonZow7wHfJM4=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "8.22K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/Z3vF5nhInFI/maxresdefault.jpg"
   },
   "youtube:ZPWJC6_Lur4": {
@@ -223,6 +255,7 @@
     "channel": "아리수TV",
     "channel_url": "https://www.youtube.com/@LovelyArisu1",
     "avatar": "https://yt3.googleusercontent.com/Xfl1G5_XEa_Yu57HpCeY-7PbKwUXNRLTRLlijCaF50NykQkX-vrNa8TYy3XC4roOtt_fEdn_kw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "79.9K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/ZPWJC6_Lur4/maxresdefault.jpg"
   },
   "youtube:_xHyjUXMn8I": {
@@ -230,6 +263,7 @@
     "channel": "Samsung Singapore",
     "channel_url": "https://www.youtube.com/@samsungsingapore",
     "avatar": "https://yt3.googleusercontent.com/VB_UQ8lf07A-yZCQMEMIie5rVqd7C9RovZ7EJAVnqJN2Mq4xlYmOGupYdIL5fUT0EZJ-qJZZHjg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "89.6K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/_xHyjUXMn8I/maxresdefault.jpg"
   },
   "youtube:duztpH7AyBM": {
@@ -237,6 +271,7 @@
     "channel": "EXO",
     "channel_url": "https://www.youtube.com/@weareoneEXO",
     "avatar": "https://yt3.googleusercontent.com/ZIWDibI1WCGGUofjbvShKijqEDTwNOz3L38-LA90vUisU7sOfTXsAYVTf5h3SL2_k0Yx0-7QYg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "9.94M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/duztpH7AyBM/maxresdefault.jpg"
   },
   "youtube:eYSY5EUgacc": {
@@ -244,6 +279,7 @@
     "channel": "Samsung Indonesia",
     "channel_url": "https://www.youtube.com/@Samsungindonesia",
     "avatar": "https://yt3.googleusercontent.com/KuB7fUWvvoB1LvmXKp3A_GPyM8slsmuC4mTFag2RAcFawxEtbjUN7PixV2SQYdMEuOsrlzw4xw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "3.03M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/eYSY5EUgacc/maxresdefault.jpg"
   },
   "youtube:g3QOE4A8tfU": {
@@ -251,6 +287,7 @@
     "channel": "쏘카",
     "channel_url": "https://www.youtube.com/@socar.official",
     "avatar": "https://yt3.googleusercontent.com/tdu1TKq1rCEs3rdAu6uWK2o_SCSQ4k0a5dE8i4Ogkf6YyQjSQzGbYMcc5MjW-pyaSleCBFPJ=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "12.7K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/g3QOE4A8tfU/maxresdefault.jpg"
   },
   "youtube:i2OJ8GNNE0w": {
@@ -258,6 +295,7 @@
     "channel": "Samsung South Africa",
     "channel_url": "https://www.youtube.com/@SamsungSouthAfricaChannel",
     "avatar": "https://yt3.googleusercontent.com/Mv-O666KFYEhsB8V2ClU1-Jz7pPfHfAFL9NWC0Qw-T63_q1aehrAYwoEdJYxF1h2W9xKV8PzUg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "121K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/i2OJ8GNNE0w/maxresdefault.jpg"
   },
   "youtube:i9vjVECxz-0": {
@@ -265,6 +303,7 @@
     "channel": "Samsung Singapore",
     "channel_url": "https://www.youtube.com/@samsungsingapore",
     "avatar": "https://yt3.googleusercontent.com/VB_UQ8lf07A-yZCQMEMIie5rVqd7C9RovZ7EJAVnqJN2Mq4xlYmOGupYdIL5fUT0EZJ-qJZZHjg=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "89.6K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/i9vjVECxz-0/maxresdefault.jpg"
   },
   "youtube:lI9ucT2mVpo": {
@@ -272,6 +311,7 @@
     "channel": "eat boy",
     "channel_url": "https://www.youtube.com/@eatboy666",
     "avatar": "https://yt3.googleusercontent.com/86lbs-KZnFsMHZ77ioZdnugFhQuY3Cr0HuRy1PvAMx-7jfQ3dOl50IrtA-HWH51ZT63YiAzGsw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "1.42K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/lI9ucT2mVpo/sddefault.jpg"
   },
   "youtube:ovkaJM6ixyc": {
@@ -279,6 +319,7 @@
     "channel": "모비스라이브",
     "channel_url": "https://www.youtube.com/@MOBISLIVE",
     "avatar": "https://yt3.googleusercontent.com/eHS1umvkeFb6YjF9lsP5FrmB7EzfviwwNYzNmHnv2yFTvUDuJCNs6WPoGHuMHanCxI-JE36t7Q=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "110K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/ovkaJM6ixyc/maxresdefault.jpg"
   },
   "youtube:qOTPJz7hgrY": {
@@ -286,6 +327,7 @@
     "channel": "Samsung",
     "channel_url": "https://www.youtube.com/@Samsung",
     "avatar": "https://yt3.googleusercontent.com/Ul4xFDiUAHZT1h8P7dDrNpW5RrVqff3b0-yKgZxSgn6QLXzkOJSmJnYsZS7l2L5LcfXXN7o-kw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "10.2M subscribers",
     "thumbnail": "https://i.ytimg.com/vi/qOTPJz7hgrY/maxresdefault.jpg"
   },
   "youtube:rNc1lUHK00k": {
@@ -293,6 +335,7 @@
     "channel": "Samsung Canada",
     "channel_url": "https://www.youtube.com/@samsungcanada",
     "avatar": "https://yt3.googleusercontent.com/swFv-d7gfaFA3oZnsebXpae8fiGqKotSupKEuVhZOcpPfiwVNLhdQUXB-ZABuqf8nJISlOZG=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "72.1K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/rNc1lUHK00k/maxresdefault.jpg"
   },
   "youtube:rlwBuD_JXBM": {
@@ -300,6 +343,7 @@
     "channel": "Samsung New Zealand",
     "channel_url": "https://www.youtube.com/@samsungnewzealand",
     "avatar": "https://yt3.googleusercontent.com/Hp6G2Pc87oWo3Ec_vOqZGdEzcCAlPZIJbT4RqftRFzwOj-OcgfVl1YllUO7MknRf8k_a4t8C=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "46.2K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/rlwBuD_JXBM/maxresdefault.jpg"
   },
   "youtube:tfu-dDVQ468": {
@@ -307,6 +351,7 @@
     "channel": "MediaKlaskyCsupoLogoEditor2025",
     "channel_url": "https://www.youtube.com/@klaskycsupo1998fan",
     "avatar": "https://yt3.googleusercontent.com/iez3SG8XSz0JVZ52gOMZH3fN-iWFXRVU78qqkhduRG1_BC39vO4HdfrHLrlCJFqt0pZ6m6bxyw=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "2.14K subscribers",
     "thumbnail": "https://i.ytimg.com/vi/tfu-dDVQ468/maxresdefault.jpg"
   },
   "youtube:wKpqX4wYb5o": {
@@ -314,6 +359,7 @@
     "channel": "Samsung Climate Solutions",
     "channel_url": "https://www.youtube.com/@samsungclimatesolutions",
     "avatar": "https://yt3.googleusercontent.com/VD19uTpmr1dQowoZV4qv0L0xgdWNVLZQ8XQv_4lXpo6StrFpi2v-j6dMv402kqERIzxEShO5=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "385 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/wKpqX4wYb5o/maxresdefault.jpg"
   },
   "youtube:ylephfHDY50": {
@@ -321,6 +367,7 @@
     "channel": "Simon Ton",
     "channel_url": "https://www.youtube.com/@SimonTonMusic",
     "avatar": "https://yt3.googleusercontent.com/fZi5rUzgb9zXaksxzCRH28bL1B99tc1GZaJSHIIKy4tTK9tBEXpG98s2AyHTcTQroy3AeGQA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "135 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/ylephfHDY50/maxresdefault.jpg"
   },
   "youtube:zViIw9R6Yj8": {
@@ -328,6 +375,7 @@
     "channel": "잭링크스코리아",
     "channel_url": "https://www.youtube.com/@jacklinks_korea",
     "avatar": "https://yt3.googleusercontent.com/Gm__wqH2D5U0l-e42WK-gLm8AyDIPAeeQnFkYwQvwjchTyg4qAAd_OlBSLTd35JH_TM9iRRHtA=s88-c-k-c0x00ffffff-no-rj",
+    "subscribers": "341 subscribers",
     "thumbnail": "https://i.ytimg.com/vi/zViIw9R6Yj8/maxresdefault.jpg"
   }
 }

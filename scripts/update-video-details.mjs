@@ -74,11 +74,13 @@ const https = (url) => (url || "").replace(/^\/\//, "https://").replace(/^http:\
 
 async function youtube(id) {
     const info = await (await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + id)}`)).json();
-    let avatar = "";
+    let avatar = "", subscribers = "";
     try {
         const page = await (await get(info.author_url)).text();
         const match = page.match(/<meta property="og:image" content="([^"]+)"/);
         if (match) avatar = match[1].replace(/=s\d+-/, "=s88-");
+        const count = page.match(/"content":"([^"]*\bsubscribers?)"/);
+        if (count) subscribers = count[1];
     } catch (error) {
         console.warn(`  no channel picture: ${error.message}`);
     }
@@ -87,7 +89,7 @@ async function youtube(id) {
         const candidate = `https://i.ytimg.com/vi/${id}/${name}.jpg`;
         if (await exists(candidate)) { thumbnail = candidate; break; }
     }
-    return { title: info.title, channel: info.author_name, channel_url: info.author_url, avatar, thumbnail };
+    return { title: info.title, channel: info.author_name, channel_url: info.author_url, avatar, subscribers, thumbnail };
 }
 
 async function vimeo(id) {
@@ -100,6 +102,9 @@ async function vimeo(id) {
         thumbnail: (info.thumbnail_large || "").replace(/-d_\d+(x\d+)?/, "-d_1280"),
     };
 }
+
+// Bilibili's player writes counts from ten thousand up as, for example, 1.2万.
+const bilibiliCount = (n) => (n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, "")}万` : String(n || 0));
 
 async function bilibili(id) {
     const page = await (await get(`https://www.bilibili.com/video/${id}/`)).text();
@@ -114,6 +119,8 @@ async function bilibili(id) {
         avatar: https(video.owner.face),
         thumbnail: https(video.pic),
         duration: video.duration,
+        likes: bilibiliCount(video.stat.like),
+        replies: bilibiliCount(video.stat.reply),
     };
 }
 
