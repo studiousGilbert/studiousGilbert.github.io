@@ -36,6 +36,16 @@
     cursor: pointer;
 }
 
+/* The theme paints every hovered or focused button with its accent color
+   ("button:hover, button:focus"). This matches that specificity and loads later,
+   so it cancels the theme while each provider's own ":hover" rules still win. */
+:where(.video-facade) button:is(:hover, :focus, :active) {
+    border-color: transparent;
+    color: inherit;
+    background: none;
+    outline: 0;
+}
+
 :where(.video-facade) svg {
     display: block;
 }
